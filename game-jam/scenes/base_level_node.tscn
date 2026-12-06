@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://t46hshy42em8"]
+
+[ext_resource type="PackedScene" uid="uid://d18hnh82j8erh" path="res://scenes/player.tscn" id="1_3tutj"]
+[ext_resource type="PackedScene" uid="uid://r6u6lvsawuht" path="res://scenes/ui.tscn" id="2_8t01y"]
+[ext_resource type="PackedScene" uid="uid://b20phryhvd3vp" path="res://scenes/pause_menu.tscn" id="3_8t01y"]
+
+[sub_resource type="PhysicalSkyMaterial" id="PhysicalSkyMaterial_yx3kr"]
+rayleigh_color = Color(0.28435537, 0.64760864, 0.89664143, 1)
+
+[sub_resource type="Sky" id="Sky_8t01y"]
+sky_material = SubResource("PhysicalSkyMaterial_yx3kr")
+
+[sub_resource type="Environment" id="Environment_3xd07"]
+background_mode = 2
+sky = SubResource("Sky_8t01y")
+fog_enabled = true
+
+[node name="BaseLevelNode" type="Node3D" unique_id=1538832259]
+
+[node name="Player" parent="." unique_id=314783364 instance=ExtResource("1_3tutj")]
+
+[node name="UI" parent="." unique_id=944712072 node_paths=PackedStringArray("player") instance=ExtResource("2_8t01y")]
+player = NodePath("../Player")
+
+[node name="PauseMenu" parent="." unique_id=30207885 instance=ExtResource("3_8t01y")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1967865460]
+environment = SubResource("Environment_3xd07")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1724710328]
+transform = Transform3D(1, 0, 0, 0, 0.25881907, 0.9659258, 0, -0.9659258, 0.25881907, 0, 0, 0)
+light_energy = 0.1

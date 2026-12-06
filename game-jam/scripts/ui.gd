@@ -17,10 +17,15 @@ func _process(_delta: float) -> void:
 			grapple_line.visible = false
 		
 		var grapple_line_point
-		player.grapple_line_raycast.global_position = get_viewport().get_camera_3d().project_position(viewmodel_grapple.position, 0.1)
-		player.grapple_line_raycast.target_position = player.grapple_line_raycast.global_position - player.grappled_to
-		if player.grapple_line_raycast.is_colliding():
-			grapple_line_point = player.grapple_line_raycast.get_collision_point()
+		player.grapple_line_raycast.global_position = player.camera.global_position
+		player.grapple_line_raycast.target_position = get_viewport().get_camera_3d().project_position(viewmodel_grapple.position, 0.1)
+		if !player.grapple_line_raycast.is_colliding():
+			player.grapple_line_raycast.global_position = get_viewport().get_camera_3d().project_position(viewmodel_grapple.position, 0.1)
+			player.grapple_line_raycast.target_position = player.grapple_line_raycast.global_position - player.grappled_to
+			if player.grapple_line_raycast.is_colliding():
+				grapple_line_point = player.grapple_line_raycast.get_collision_point()
+			else:
+				grapple_line_point = player.grappled_to
 		else:
 			grapple_line_point = player.grappled_to
 		

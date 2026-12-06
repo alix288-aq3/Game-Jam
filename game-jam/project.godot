@@ -29,6 +29,7 @@ window/stretch/aspect="expand"
 folder_colors={
 "res://assets/": "blue",
 "res://scenes/": "orange",
+"res://scenes/levels/": "red",
 "res://scripts/": "green",
 "res://shaders/": "purple"
 }

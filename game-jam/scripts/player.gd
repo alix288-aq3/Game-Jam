@@ -1,7 +1,7 @@
 extends CharacterBody3D
 
 @onready var camera: Camera3D = $Camera3D
-@onready var raycast: RayCast3D = $Camera3D/Raycast
+@onready var raycast: RayCast3D = $Camera3D/GrappleRaycast
 @onready var grapple_line_raycast: RayCast3D = $Camera3D/GrappleLineRaycast
 
 const SPEED = 8.0
@@ -12,6 +12,7 @@ const AIR_ACCELERATION_MODIFIER = 0.3
 const AIR_DECELERATION_MODIFIER = 0.0
 const GRAPPLE_MAX_SPEED = 50.0
 const GRAPPLE_ACCELERATION = 1.0
+const GRAPPLE_REACH = 50
 
 var camera_sensitivity := 0.0015
 var camera_rotation := Vector2(0,0)
@@ -21,14 +22,13 @@ var grapple_speed := 0.0
 
 func _ready() -> void:
 	raycast.add_exception(self)
+	raycast.target_position = Vector3(0, 0, -GRAPPLE_REACH)
 	grapple_line_raycast.add_exception(self)
 	
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	get_window().grab_focus()
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("esc"):
-		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	if event is InputEventMouseButton:
 		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	if event is InputEventMouseMotion:
