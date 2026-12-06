@@ -1,0 +1,48 @@
+
+name: Discord Notifications
+
+on:
+  push:
+  pull_request:
+    types: [opened, reopened, closed]
+  issues:
+    types: [opened, closed]
+  release:
+    types: [published]
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Send Discord notification
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          EVENT: ${{ github.event_name }}
+          ACTOR: ${{ github.actor }}
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
+          COMMIT: ${{ github.event.head_commit.message }}
+          TITLE: ${{ github.event.pull_request.title || github.event.issue.title || github.event.release.name }}
+          URL: ${{ github.event.pull_request.html_url || github.event.issue.html_url || github.event.release.html_url || github.event.compare }}
+          ACTION: ${{ github.event.action }}
+        run: |
+          case "$EVENT" in
+            push)
+              MESSAGE="📦 **New Push!**"$'\n'"👤 $ACTOR"$'\n'"🌿 $BRANCH"$'\n'"💬 $COMMIT"
+              ;;
+            pull_request)
+              MESSAGE="🔀 **Pull Request: $ACTION**"$'\n'"👤 $ACTOR"$'\n'"📌 $TITLE"$'\n'"🔗 $URL"
+              ;;
+            issues)
+              MESSAGE="📋 **Issue: $ACTION**"$'\n'"👤 $ACTOR"$'\n'"📌 $TITLE"$'\n'"🔗 $URL"
+              ;;
+            release)
+              MESSAGE="🚀 **New Release!**"$'\n'"📌 $TITLE"$'\n'"🔗 $URL"
+              ;;
+          esac
+
+          PAYLOAD=$(jq -n --arg content "$MESSAGE" '{content: $content}')
+
+          curl -sS -f -H "Content-Type: application/json" \
+            -d "$PAYLOAD" "$WEBHOOK"
