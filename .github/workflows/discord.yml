@@ -20,25 +20,22 @@ jobs:
           WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
           EVENT: ${{ github.event_name }}
           ACTOR: ${{ github.actor }}
-          REPO: ${{ github.repository }}
-          BRANCH: ${{ github.ref_name }}
           COMMIT: ${{ github.event.head_commit.message }}
           TITLE: ${{ github.event.pull_request.title || github.event.issue.title || github.event.release.name }}
-          URL: ${{ github.event.pull_request.html_url || github.event.issue.html_url || github.event.release.html_url || github.event.compare }}
           ACTION: ${{ github.event.action }}
         run: |
           case "$EVENT" in
             push)
-              MESSAGE="📦 **New Push!**"$'\n'"👤 $ACTOR"$'\n'"🌿 $BRANCH"$'\n'"💬 $COMMIT"
+              MESSAGE="📦 **New Push!**"$'\n'"👤 $ACTOR"$'\n'"💬 $COMMIT"
               ;;
             pull_request)
-              MESSAGE="🔀 **Pull Request: $ACTION**"$'\n'"👤 $ACTOR"$'\n'"📌 $TITLE"$'\n'"🔗 $URL"
+              MESSAGE="🔀 **Pull Request: $ACTION**"$'\n'"👤 $ACTOR"$'\n'"📌 $TITLE"
               ;;
             issues)
-              MESSAGE="📋 **Issue: $ACTION**"$'\n'"👤 $ACTOR"$'\n'"📌 $TITLE"$'\n'"🔗 $URL"
+              MESSAGE="📋 **Issue: $ACTION**"$'\n'"👤 $ACTOR"$'\n'"📌 $TITLE"
               ;;
             release)
-              MESSAGE="🚀 **New Release!**"$'\n'"📌 $TITLE"$'\n'"🔗 $URL"
+              MESSAGE="🚀 **New Release!**"$'\n'"📌 $TITLE"
               ;;
           esac
 
