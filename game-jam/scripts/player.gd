@@ -1,7 +1,8 @@
 extends CharacterBody3D
 
 @onready var camera: Camera3D = $Camera3D
-@onready var raycast: RayCast3D = $Camera3D/RayCast3D
+@onready var raycast: RayCast3D = $Camera3D/Raycast
+@onready var grapple_line_raycast: RayCast3D = $Camera3D/GrappleLineRaycast
 
 const SPEED = 8.0
 const ACCELERATION = 100
@@ -20,6 +21,7 @@ var grapple_speed := 0.0
 
 func _ready() -> void:
 	raycast.add_exception(self)
+	grapple_line_raycast.add_exception(self)
 	
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	get_window().grab_focus()
