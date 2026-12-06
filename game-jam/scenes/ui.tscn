@@ -3,12 +3,25 @@
 [ext_resource type="Shader" uid="uid://2qi8fvl2buw6" path="res://shaders/deepfry.gdshader" id="1_nt7q6"]
 [ext_resource type="Script" uid="uid://75abykh8dsbh" path="res://scripts/ui.gd" id="1_yev5y"]
 [ext_resource type="Texture2D" uid="uid://c1oiqfl5ksryu" path="res://assets/icon.svg" id="3_gdt2y"]
+[ext_resource type="Texture2D" uid="uid://iapbppktoo7f" path="res://assets/knob.png" id="4_8dubc"]
+[ext_resource type="Script" uid="uid://kbmf8msss5bh" path="res://scripts/chaos_bar.gd" id="5_ktti3"]
+[ext_resource type="Texture2D" uid="uid://bk8hyx5lsfr2b" path="res://assets/dial.png" id="5_p7vwb"]
+[ext_resource type="Texture2D" uid="uid://cmeygrs4pkevq" path="res://assets/overlay.png" id="6_ktti3"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ktti3"]
+noise_type = 5
+frequency = 0.2
+fractal_octaves = 1
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_p7vwb"]
+noise = SubResource("FastNoiseLite_ktti3")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3xd07"]
 shader = ExtResource("1_nt7q6")
-shader_parameter/contrast = 1.5000000223518
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_p7vwb")
+shader_parameter/contrast = 2.0
 shader_parameter/contrast_cutoff = 0.5
-shader_parameter/contrast_noise = 0.0
+shader_parameter/contrast_noise = 0.1
 shader_parameter/pixelate_size = 3.0
 shader_parameter/pixelate_overlay = 1.0
 shader_parameter/color_multiplier = Vector3(1, 1, 1)
@@ -74,34 +87,30 @@ grow_vertical = 0
 pivot_offset_ratio = Vector2(0, 1)
 texture = ExtResource("3_gdt2y")
 
-[node name="delete this" type="Control" parent="." unique_id=1058209306]
-z_index = 11
+[node name="ChaosBar" type="TextureRect" parent="." unique_id=1283795195]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Label" type="Label" parent="delete this" unique_id=1791319792]
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_top = -23.0
-offset_right = 40.0
-grow_vertical = 0
-text = "PUT WEAPON HERE"
-
-[node name="Label2" type="Label" parent="delete this" unique_id=1747669296]
-layout_mode = 1
-anchors_preset = 3
+anchors_preset = 1
 anchor_left = 1.0
-anchor_top = 1.0
 anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -149.0
-offset_top = -23.0
+offset_left = -535.00006
+offset_top = -25.999998
+offset_right = 19.0
+offset_bottom = 528.0
 grow_horizontal = 0
-grow_vertical = 0
-text = "PUT GRAPPLE HERE"
+scale = Vector2(0.4, 0.4)
+pivot_offset_ratio = Vector2(1, 0)
+texture = ExtResource("4_8dubc")
+script = ExtResource("5_ktti3")
+
+[node name="Dial" type="TextureRect" parent="ChaosBar" unique_id=129710903]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+pivot_offset_ratio = Vector2(0.5, 0.51)
+texture = ExtResource("5_p7vwb")
+
+[node name="Overlay" type="TextureRect" parent="ChaosBar" unique_id=1037910996]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("6_ktti3")
