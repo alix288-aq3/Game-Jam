@@ -28,6 +28,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.832108, 0)
 shape = SubResource("BoxShape3D_3xd07")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D" unique_id=915253272]
+transform = Transform3D(0.9995892, 0.013008402, 0.025538629, -0.014158634, 0.9988691, 0.045386706, -0.024919333, -0.045729656, 0.99864304, 0, 0, 0)
 mesh = SubResource("BoxMesh_3tutj")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1928439461]

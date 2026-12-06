@@ -1,0 +1,153 @@
+[gd_scene format=3 uid="uid://dt81pb4vtsfl1"]
+
+[ext_resource type="Script" uid="uid://bdbkc6ol7xaa8" path="res://scripts/explode_area.gd" id="1_oji0g"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_slbg3"]
+radius = 3.3545442
+
+[sub_resource type="Curve" id="Curve_bsqso"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.6351352, 0.79775286), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_16qqs"]
+curve = SubResource("Curve_bsqso")
+
+[sub_resource type="Curve" id="Curve_83vvd"]
+_data = [Vector2(0, 0.011235952), 0.0, 0.0, 0, 0, Vector2(0.2702703, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_bsqso"]
+curve = SubResource("Curve_83vvd")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_30475"]
+emission_shape = 1
+emission_sphere_radius = 1.0
+direction = Vector3(0, -1, 0)
+initial_velocity_min = 1.0
+initial_velocity_max = 2.0
+gravity = Vector3(0, 5, 0)
+scale_min = 0.5
+scale_max = 1.5
+scale_curve = SubResource("CurveTexture_bsqso")
+color = Color(0.3053879, 0.30501977, 0.28412166, 1)
+alpha_curve = SubResource("CurveTexture_16qqs")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qwm0u"]
+transparency = 1
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_slbg3"]
+material = SubResource("StandardMaterial3D_qwm0u")
+radial_segments = 8
+rings = 4
+
+[sub_resource type="Gradient" id="Gradient_16qqs"]
+offsets = PackedFloat32Array(0, 0.114754096, 0.27868852, 0.4262295, 0.75409836, 0.9672131)
+colors = PackedColorArray(1, 1, 0.043137256, 1, 1, 0.78594965, 0.09609818, 1, 1, 0.6835777, 0.12142731, 1, 1, 0.61960787, 0.13725491, 1, 0.87608933, 0.31840962, 0.102941185, 1, 0.72156864, 0.1254902, 0.0627451, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_bsqso"]
+gradient = SubResource("Gradient_16qqs")
+
+[sub_resource type="Curve" id="Curve_ilx8t"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 2), 0.0, 0.0, 0, 0, Vector2(1, 1.0112361), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_30475"]
+curve = SubResource("Curve_ilx8t")
+
+[sub_resource type="Curve" id="Curve_oji0g"]
+_data = [Vector2(0, 0.011235952), 0.0, 0.0, 0, 0, Vector2(0.2702703, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_83vvd"]
+curve = SubResource("Curve_oji0g")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_oji0g"]
+emission_shape = 1
+emission_sphere_radius = 1.0
+direction = Vector3(0, -1, 0)
+spread = 90.0
+initial_velocity_min = 2.0
+initial_velocity_max = 4.0
+gravity = Vector3(0, 5, 0)
+scale_min = 0.5
+scale_max = 1.5
+scale_curve = SubResource("CurveTexture_83vvd")
+color = Color(0.9372549, 0.83137256, 0, 1)
+color_ramp = SubResource("GradientTexture1D_bsqso")
+emission_curve = SubResource("CurveTexture_30475")
+
+[sub_resource type="Curve" id="Curve_16qqs"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.6621622, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_oji0g"]
+curve = SubResource("Curve_16qqs")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_16qqs"]
+particle_flag_align_y = true
+spread = 180.0
+initial_velocity_min = 12.0
+initial_velocity_max = 14.0
+scale_min = 0.5
+scale_max = 1.5
+scale_curve = SubResource("CurveTexture_oji0g")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ccpts"]
+albedo_color = Color(0.921114, 0.3438602, 3.85046e-07, 1)
+emission_enabled = true
+emission = Color(0.92156863, 0.34509805, 0, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_dvqhn"]
+material = SubResource("StandardMaterial3D_ccpts")
+top_radius = 0.1
+bottom_radius = 0.0
+
+[node name="ExplodeArea" type="Area3D" unique_id=672513408]
+script = ExtResource("1_oji0g")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2078672103]
+shape = SubResource("SphereShape3D_slbg3")
+
+[node name="Effect" type="Node3D" parent="." unique_id=1312189292]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8929973, 0)
+
+[node name="Smoke" type="GPUParticles3D" parent="Effect" unique_id=211480828]
+emitting = false
+amount = 12
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_30475")
+draw_pass_1 = SubResource("SphereMesh_slbg3")
+
+[node name="Fire" type="GPUParticles3D" parent="Effect" unique_id=1161832784]
+emitting = false
+amount = 12
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_oji0g")
+draw_pass_1 = SubResource("SphereMesh_slbg3")
+
+[node name="Debris" type="GPUParticles3D" parent="Effect" unique_id=605912215]
+transform = Transform3D(0.8, 0, 0, 0, 0.7, 0, 0, 0, 1, 0, 0, 0)
+emitting = false
+amount = 24
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_16qqs")
+draw_pass_1 = SubResource("CylinderMesh_dvqhn")
+
+[node name="DeleteTimer" type="Timer" parent="." unique_id=1530705609]
+wait_time = 2.0
+one_shot = true
+autostart = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="DeleteTimer" to="." method="_on_delete_timer_timeout"]

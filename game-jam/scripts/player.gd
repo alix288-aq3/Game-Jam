@@ -8,7 +8,7 @@ signal weapon_changed
 @onready var grapple_line_raycast: RayCast3D = $Camera3D/GrappleLineRaycast
 @onready var attack_raycast: RayCast3D = $Camera3D/AttackRaycast
 @onready var attack_timer: Timer = $AttackTimer
-
+@onready var weapon_change_timer: Timer = $WeaponChangeTimer
 
 const SPEED = 8.0
 const ACCELERATION = 100
@@ -19,6 +19,8 @@ const AIR_DECELERATION_MODIFIER = 0.0
 const GRAPPLE_MAX_SPEED = 50.0
 const GRAPPLE_ACCELERATION = 1.0
 const GRAPPLE_REACH = 50
+
+const WEAPON_TNT_SCENE: PackedScene = preload("res://scenes/tnt_weapon.tscn")
 
 var camera_sensitivity := 0.0015
 var camera_rotation := Vector2(0,0)
@@ -34,7 +36,7 @@ var max_health: float = 10.0
 var damage: float = 1.0
 var attack_cooldown = 0.2
 var can_attack := true
-enum weapons {HAND, GUN}
+enum weapons {HAND, GUN, TNT}
 var weapon = weapons.HAND
 var enemies_killed: int = 0
 
@@ -46,13 +48,15 @@ func change_weapon():
 			weapon = weapons.GUN
 			anim = "switch_gun"
 		weapons.GUN:
+			weapon = weapons.TNT
+			anim = "switch_gun"
+		weapons.TNT:
 			weapon = weapons.HAND
 			anim = "switch_gun"
 			reverse = true
 	weapon_changed.emit(anim, reverse)
 
 func _ready() -> void:
-	Global.player = self
 	raycast.add_exception(self)
 	raycast.target_position = Vector3(0, 0, -GRAPPLE_REACH)
 	grapple_line_raycast.add_exception(self)
@@ -162,14 +166,22 @@ func attack() -> void:
 					var collider = attack_raycast.get_collider()
 					if collider is Enemy:
 						collider.update_enemy_health(damage)
-
-	
+			weapons.TNT:
+				var tnt_instance = WEAPON_TNT_SCENE.instantiate()
+				get_tree().current_scene.add_child(tnt_instance)
+				var direction = -camera.global_transform.basis.z
+				tnt_instance.global_position = camera.global_position + direction * 2
+				tnt_instance.throw(direction)
+				can_attack = false
+				attack_timer.start(attack_cooldown)
+				player_attack.emit("tnt")
+				
 
 func update_player_health(amount: float) -> void:
 	current_health -= amount
 	print(current_health)
 	if current_health <= 0:
-		get_tree().quit()
+		get_tree().change_scene_to_file("res://scenes/game_over.tscn")
 	
 
 func _on_attack_timer_timeout() -> void:

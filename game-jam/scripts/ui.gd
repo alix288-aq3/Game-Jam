@@ -12,6 +12,8 @@ extends Control
 @onready var health_bar: TextureProgressBar = $HealthBar
 @onready var tracer: Line2D = $Tracer
 @onready var tracer_timer: Timer = $Tracer/Timer
+@onready var weapon_change_bar: TextureProgressBar = $WeaponChangeBar
+
 
 func _ready() -> void:
 	player.player_attack.connect(play_weapon_animation)
@@ -28,6 +30,10 @@ func play_weapon_animation(anim_name, reverse: bool = false):
 		animation_player.play(anim_name)
 
 func _process(_delta: float) -> void:
+	
+	#weapon change clock
+	weapon_change_bar.value = player.weapon_change_timer.time_left
+	
 	# Healthbar
 	health_bar.max_value = player.max_health
 	health_bar.value = player.current_health

@@ -9,8 +9,11 @@
 [ext_resource type="Script" uid="uid://kbmf8msss5bh" path="res://scripts/chaos_bar.gd" id="5_ktti3"]
 [ext_resource type="Texture2D" uid="uid://bk8hyx5lsfr2b" path="res://assets/dial.png" id="5_p7vwb"]
 [ext_resource type="Texture2D" uid="uid://cmeygrs4pkevq" path="res://assets/overlay.png" id="6_ktti3"]
+[ext_resource type="Texture2D" uid="uid://b7eqvdn0achxd" path="res://assets/enemy/tnt.png" id="6_qsv74"]
 [ext_resource type="Texture2D" uid="uid://eoo1ovdudpgl" path="res://assets/attack/water_gun.png" id="6_vdcm2"]
 [ext_resource type="Texture2D" uid="uid://biho6i005img8" path="res://assets/heart.png" id="10_7dvkv"]
+[ext_resource type="Texture2D" uid="uid://cr3puaxeajw45" path="res://assets/clock.webp" id="12_6rmj2"]
+[ext_resource type="Texture2D" uid="uid://bh23jwmstdvx3" path="res://assets/clock_fill.png" id="13_vsj0x"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_ktti3"]
 noise_type = 5
@@ -95,7 +98,7 @@ tracks/4/keys = {
 
 [sub_resource type="Animation" id="Animation_cgfq5"]
 resource_name = "punch"
-length = 0.19999999999999998
+length = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -120,10 +123,34 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector2(-26, 414), Vector2(-10, 399), Vector2(-26, 414)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:texture")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("4_ktti3")]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:flip_h")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="Animation" id="Animation_vdcm2"]
 resource_name = "shoot"
-length = 0.19999999999999998
+length = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -249,12 +276,77 @@ tracks/4/keys = {
 "values": [false, false, true, true]
 }
 
+[sub_resource type="Animation" id="Animation_h1mc3"]
+resource_name = "tnt"
+length = 0.19999999999999998
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("6_qsv74")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 392), Vector2(0, 324), Vector2(1, 392)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.6, 0.6), Vector2(0.8, 0.8), Vector2(0.6, 0.6)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".:flip_h")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_7dvkv"]
 _data = {
 &"RESET": SubResource("Animation_ktti3"),
 &"punch": SubResource("Animation_cgfq5"),
 &"shoot": SubResource("Animation_vdcm2"),
-&"switch_gun": SubResource("Animation_6rmj2")
+&"switch_gun": SubResource("Animation_6rmj2"),
+&"tnt": SubResource("Animation_h1mc3")
 }
 
 [node name="UI" type="Control" unique_id=944712072]
@@ -386,5 +478,19 @@ offset_bottom = 16.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_cgfq5")
+
+[node name="WeaponChangeBar" type="TextureProgressBar" parent="." unique_id=1527173671]
+layout_mode = 0
+offset_left = -16.0
+offset_top = 20.000002
+offset_right = 752.0
+offset_bottom = 788.0
+rotation = -0.34906584
+scale = Vector2(0.2, 0.2)
+max_value = 30.0
+value = 30.0
+fill_mode = 4
+texture_under = ExtResource("12_6rmj2")
+texture_progress = ExtResource("13_vsj0x")
 
 [connection signal="timeout" from="Tracer/Timer" to="." method="_on_tracer_timer_timeout"]
