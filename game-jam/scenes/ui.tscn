@@ -71,12 +71,12 @@ offset_left = -40.0
 offset_top = -40.0
 grow_horizontal = 0
 grow_vertical = 0
-scale = Vector2(0.6, 0.6)
+scale = Vector2(0.7, 0.7)
 pivot_offset_ratio = Vector2(1, 1)
 texture = ExtResource("3_ktti3")
 
 [node name="GrappleLine" type="Line2D" parent="ViewmodelGrapple" unique_id=611170935]
-position = Vector2(161.33331, 42.33337)
+position = Vector2(160, 42)
 points = PackedVector2Array(0, 0, 0, 0)
 default_color = Color(0.40832943, 0.4083295, 0.40832937, 1)
 

@@ -22,3 +22,6 @@ func unpause():
 
 func _on_resume_button_pressed() -> void:
 	unpause()
+
+func _on_quit_button_pressed() -> void:
+	get_tree().quit()
