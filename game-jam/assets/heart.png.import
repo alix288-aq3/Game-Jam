@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://jm7et7lwxwhj"
-path="res://.godot/imported/grap.webp-9bdee7447bf730487baafe94ff8f1e19.ctex"
+uid="uid://biho6i005img8"
+path="res://.godot/imported/heart.png-9a2fa56e49d8a002fed7c28ce07513e0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/grap.webp"
-dest_files=["res://.godot/imported/grap.webp-9bdee7447bf730487baafe94ff8f1e19.ctex"]
+source_file="res://assets/heart.png"
+dest_files=["res://.godot/imported/heart.png-9a2fa56e49d8a002fed7c28ce07513e0.ctex"]
 
 [params]
 

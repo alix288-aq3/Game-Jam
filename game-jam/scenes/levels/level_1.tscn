@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bqv1rilv7db2c"]
 
 [ext_resource type="PackedScene" uid="uid://t46hshy42em8" path="res://scenes/base_level_node.tscn" id="1_ksju7"]
-[ext_resource type="PackedScene" uid="uid://ctluvo5xha2jc" path="res://scenes/enemies/enemy.tscn" id="2_6iamk"]
+[ext_resource type="PackedScene" uid="uid://ctluvo5xha2jc" path="res://scenes/enemies/blahaj.tscn" id="2_6iamk"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_3xd07"]
 size = Vector3(10, 1, 10)
@@ -38,4 +38,4 @@ shape = SubResource("BoxShape3D_6iamk")
 mesh = SubResource("BoxMesh_nsrm0")
 
 [node name="Enemy" parent="." unique_id=1650092824 instance=ExtResource("2_6iamk")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08177686, 1.1453401, 2.8893714)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.532626, 1.1453401, 2.8893714)

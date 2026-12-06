@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dhbds0vc8sulk"
-path="res://.godot/imported/grappled.webp-ed61ad15ad2286480a289c93686fc1fc.ctex"
+uid="uid://ki5yh1i3du30"
+path="res://.godot/imported/rubiks.png-349505fc567d4a5e7556995de7fe89fb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/grappled.webp"
-dest_files=["res://.godot/imported/grappled.webp-ed61ad15ad2286480a289c93686fc1fc.ctex"]
+source_file="res://assets/rubiks.png"
+dest_files=["res://.godot/imported/rubiks.png-349505fc567d4a5e7556995de7fe89fb.ctex"]
 
 [params]
 

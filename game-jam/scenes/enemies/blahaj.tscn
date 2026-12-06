@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://ctluvo5xha2jc"]
+
+[ext_resource type="Script" uid="uid://dhfnqasa16tpd" path="res://scripts/enemies/blahaj.gd" id="1_7vwap"]
+[ext_resource type="Texture2D" uid="uid://dwi3eodh0u786" path="res://assets/enemy/Blahaj.png" id="2_7vwap"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_6iamk"]
+radius = 2.0
+
+[node name="Blahaj" type="CharacterBody3D" unique_id=1650092824]
+motion_mode = 1
+script = ExtResource("1_7vwap")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=356252091]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 1.5, 0)
+billboard = 1
+texture = ExtResource("2_7vwap")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1041207338]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("SphereShape3D_6iamk")
+
+[node name="Timer" type="Timer" parent="." unique_id=698959358]
+one_shot = true
+
+[node name="AttackTimer" type="Timer" parent="." unique_id=1143408662]
+one_shot = true
+autostart = true

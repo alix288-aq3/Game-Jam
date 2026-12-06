@@ -6,14 +6,38 @@ extends Control
 @onready var viewmodel_weapon: TextureRect = $ViewmodelWeapon
 @onready var grapple_line: Line2D = $ViewmodelGrapple/GrappleLine
 @onready var shader_overlay: ColorRect = $ShaderOverlay
+@onready var chaos_timer: Timer = $ShaderOverlay/ChaosTimer
 @onready var chaos_bar: TextureRect = $ChaosBar
+@onready var animation_player: AnimationPlayer = $ViewmodelWeapon/AnimationPlayer
+@onready var crosshair: TextureRect = $Crosshair
+@onready var health_bar: TextureProgressBar = $HealthBar
+@onready var tracer: Line2D = $Tracer
+@onready var tracer_timer: Timer = $Tracer/Timer
+
+func _ready() -> void:
+	player.player_attack.connect(play_weapon_animation)
+	player.weapon_changed.connect(play_weapon_animation)
+
+func play_weapon_animation(anim_name, reverse: bool = false):
+	if anim_name == "shoot":
+		tracer.show()
+		tracer_timer.start()
+	animation_player.stop(false)
+	if reverse:
+		animation_player.play_backwards(anim_name)
+	else:
+		animation_player.play(anim_name)
 
 func _process(_delta: float) -> void:
+	# Healthbar
+	health_bar.max_value = player.max_health
+	health_bar.value = player.current_health
+	
 	# Drawing grapple line
 	if player.grappled:
-		viewmodel_grapple.texture = load("res://assets/grappled.webp")
+		viewmodel_grapple.texture = load("res://assets/grappled.png")
 		grapple_line.visible = true
-		if get_viewport().get_camera_3d().is_position_behind(player.grappled_to):
+		if get_viewport().get_camera_3d().is_position_behind(player.grapple_goal):
 			grapple_line.visible = false
 		
 		var grapple_line_point
@@ -21,20 +45,26 @@ func _process(_delta: float) -> void:
 		player.grapple_line_raycast.target_position = get_viewport().get_camera_3d().project_position(grapple_line.global_position, 0.1)
 		if !player.grapple_line_raycast.is_colliding():
 			player.grapple_line_raycast.global_position = get_viewport().get_camera_3d().project_position(grapple_line.global_position, 0.1)
-			player.grapple_line_raycast.target_position = player.grapple_line_raycast.global_position - player.grappled_to
+			player.grapple_line_raycast.target_position = player.grapple_line_raycast.global_position - player.grapple_goal
 			if player.grapple_line_raycast.is_colliding():
 				grapple_line_point = player.grapple_line_raycast.get_collision_point()
 			else:
-				grapple_line_point = player.grappled_to
+				grapple_line_point = player.grapple_goal
 		else:
-			grapple_line_point = player.grappled_to
+			grapple_line_point = player.grapple_goal
 		
 		var grapple_line_target = get_viewport().get_camera_3d().unproject_position(grapple_line_point)
 		grapple_line_target = grapple_line.to_local(grapple_line_target)
 		grapple_line.points = PackedVector2Array([Vector2(0,0), grapple_line_target])
 	else:
-		viewmodel_grapple.texture = load("res://assets/grap.webp")
+		viewmodel_grapple.texture = load("res://assets/grap.png")
 		grapple_line.visible = false
+	
+	# Crosshair
+	if player.can_grapple:
+		crosshair.texture = load("res://assets/rubiks.png")
+	else:
+		crosshair.texture = load("res://assets/rubiks2.png")
 	
 	# Chaos
 	chaos = clamp(chaos, 0, 11)
@@ -60,4 +90,6 @@ func _process(_delta: float) -> void:
 	shader_overlay.material.set("shader_parameter/pixelate_size", pixelate_size)
 	shader_overlay.material.set("shader_parameter/pixelate_overlay", pixelate_overlay)
 	shader_overlay.material.set("shader_parameter/color_multiplier", color_multiplier)
-	
+
+func _on_tracer_timer_timeout() -> void:
+	tracer.hide()
