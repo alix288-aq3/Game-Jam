@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://clyecr8qjpwbs"
-path="res://.godot/imported/punch.png-ea70749fc570e981b91bdd8e9e285fcd.ctex"
+uid="uid://b7eqvdn0achxd"
+path="res://.godot/imported/tnt.png-486589486846c94a15428ab47dc1bc10.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/attack/punch.png"
-dest_files=["res://.godot/imported/punch.png-ea70749fc570e981b91bdd8e9e285fcd.ctex"]
+source_file="res://assets/enemy/tnt.png"
+dest_files=["res://.godot/imported/tnt.png-486589486846c94a15428ab47dc1bc10.ctex"]
 
 [params]
 

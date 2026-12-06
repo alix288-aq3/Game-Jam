@@ -26,3 +26,13 @@ debug_color = Color(1, 0, 0, 0.41960785)
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=212895497]
 omni_range = 15.287011
+
+[node name="AttackTimer" type="Timer" parent="." unique_id=1757709571]
+one_shot = true
+
+[node name="WeaponChangeTimer" type="Timer" parent="." unique_id=295462633]
+wait_time = 30.0
+autostart = true
+
+[connection signal="timeout" from="AttackTimer" to="." method="_on_attack_timer_timeout"]
+[connection signal="timeout" from="WeaponChangeTimer" to="." method="_on_weapon_change_timer_timeout"]

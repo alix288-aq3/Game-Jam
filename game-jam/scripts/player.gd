@@ -1,9 +1,13 @@
 extends CharacterBody3D
 
+signal player_attack
+signal weapon_changed
+
 @onready var camera: Camera3D = $Camera3D
 @onready var raycast: RayCast3D = $Camera3D/GrappleRaycast
 @onready var grapple_line_raycast: RayCast3D = $Camera3D/GrappleLineRaycast
 @onready var attack_raycast: RayCast3D = $Camera3D/AttackRaycast
+@onready var attack_timer: Timer = $AttackTimer
 
 
 const SPEED = 8.0
@@ -20,11 +24,32 @@ var camera_sensitivity := 0.0015
 var camera_rotation := Vector2(0,0)
 var grappled := false
 var grappled_to: Vector3
+var grappled_enemy : CharacterBody3D
 var grapple_speed := 0.0
+var grapple_goal : Vector3
+var can_grapple := false
 
 var current_health: float = 10.0
 var max_health: float = 10.0
 var damage: float = 1.0
+var attack_cooldown = 0.2
+var can_attack := true
+enum weapons {HAND, GUN}
+var weapon = weapons.HAND
+var enemies_killed: int = 0
+
+func change_weapon():
+	var anim
+	var reverse = false
+	match weapon:
+		weapons.HAND:
+			weapon = weapons.GUN
+			anim = "switch_gun"
+		weapons.GUN:
+			weapon = weapons.HAND
+			anim = "switch_gun"
+			reverse = true
+	weapon_changed.emit(anim, reverse)
 
 func _ready() -> void:
 	Global.player = self
@@ -45,7 +70,6 @@ func _input(event: InputEvent) -> void:
 		grapple()
 	if event.is_action_pressed("shoot"):
 		attack()
-		
 
 func grapple() -> void:
 	if grappled:
@@ -53,11 +77,16 @@ func grapple() -> void:
 		grapple_speed = 0.0
 		return
 	
-	grappled = raycast.is_colliding()
-	if grappled:
-		grappled_to = raycast.get_collision_point()
+	grappled = can_grapple
+	var collider = raycast.get_collider()
+	if collider is Enemy:
+		grappled_enemy = collider
 	else:
-		grapple_speed = 0.0
+		grappled_enemy = null
+		if grappled:
+			grappled_to = raycast.get_collision_point()
+		else:
+			grapple_speed = 0.0
 
 func rotate_camera(movement: Vector2) -> void:
 	if !Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
@@ -73,6 +102,8 @@ func rotate_camera(movement: Vector2) -> void:
 	camera.rotate_object_local(Vector3(1,0,0), -camera_rotation.y)
 
 func _physics_process(delta: float) -> void:
+	can_grapple = raycast.is_colliding()
+	
 	if !is_on_floor():
 		velocity += get_gravity() * delta
 	
@@ -88,13 +119,18 @@ func _physics_process(delta: float) -> void:
 		real_acceleration *=  AIR_ACCELERATION_MODIFIER
 		real_deceleration *=  AIR_DECELERATION_MODIFIER
 	
+	grapple_goal = grappled_to
+	if grappled_enemy:
+		grapple_goal = grappled_enemy.global_position
+		grappled_to = grappled_enemy.global_position
+	
 	if grappled:
-		if global_position.distance_to(grappled_to) < 1.5:
-			velocity = velocity.move_toward(grappled_to - global_position, GRAPPLE_MAX_SPEED)
+		if global_position.distance_to(grapple_goal) < 1.5:
+			velocity = velocity.move_toward(grapple_goal - global_position, GRAPPLE_MAX_SPEED)
 		else:
 			grapple_speed += GRAPPLE_ACCELERATION * delta
 			grapple_speed = clamp(grapple_speed, -GRAPPLE_MAX_SPEED, GRAPPLE_MAX_SPEED)
-			velocity += (grappled_to  - global_position).normalized() * grapple_speed
+			velocity += (grapple_goal  - global_position).normalized() * grapple_speed
 
 	if direction:
 		velocity.x = move_toward(velocity.x, direction.x * SPEED, real_acceleration * delta)
@@ -106,14 +142,39 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func attack() -> void:
-	if attack_raycast.is_colliding():
-		var collider = attack_raycast.get_collider()
-		if collider is Enemy:
-			collider.update_enemy_health(damage)
+	if can_attack:
+		match weapon:
+			weapons.HAND:
+				attack_raycast.target_position = Vector3(0,0,-3)
+				if attack_raycast.is_colliding():
+					var collider = attack_raycast.get_collider()
+					if collider is Enemy:
+						collider.update_enemy_health(damage)
+						can_attack = false
+						attack_timer.start(attack_cooldown)
+						player_attack.emit("punch")
+			weapons.GUN:
+				attack_raycast.target_position = Vector3(0,0,-100)
+				can_attack = false
+				attack_timer.start(attack_cooldown)
+				player_attack.emit("shoot")
+				if attack_raycast.is_colliding():
+					var collider = attack_raycast.get_collider()
+					if collider is Enemy:
+						collider.update_enemy_health(damage)
+
 	
 
 func update_player_health(amount: float) -> void:
 	current_health -= amount
+	print(current_health)
 	if current_health <= 0:
-		queue_free()
+		get_tree().quit()
 	
+
+func _on_attack_timer_timeout() -> void:
+	can_attack = true
+
+
+func _on_weapon_change_timer_timeout() -> void:
+	change_weapon()

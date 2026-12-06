@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://6g7y0ylxixf6"
-path="res://.godot/imported/hand_punch.webp-28845b42164045ffd508c0af0b55ea41.ctex"
+uid="uid://1v8jd01favy7"
+path="res://.godot/imported/tnttop.png-d6e1993938ea8f41a78d77367bf8162b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/attack/hand_punch.webp"
-dest_files=["res://.godot/imported/hand_punch.webp-28845b42164045ffd508c0af0b55ea41.ctex"]
+source_file="res://assets/enemy/tnttop.png"
+dest_files=["res://.godot/imported/tnttop.png-d6e1993938ea8f41a78d77367bf8162b.ctex"]
 
 [params]
 
