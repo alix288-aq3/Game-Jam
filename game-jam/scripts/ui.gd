@@ -6,7 +6,6 @@ extends Control
 @onready var viewmodel_weapon: TextureRect = $ViewmodelWeapon
 @onready var grapple_line: Line2D = $ViewmodelGrapple/GrappleLine
 @onready var shader_overlay: ColorRect = $ShaderOverlay
-@onready var chaos_timer: Timer = $ShaderOverlay/ChaosTimer
 @onready var chaos_bar: TextureRect = $ChaosBar
 @onready var animation_player: AnimationPlayer = $ViewmodelWeapon/AnimationPlayer
 @onready var crosshair: TextureRect = $Crosshair
@@ -67,7 +66,9 @@ func _process(_delta: float) -> void:
 		crosshair.texture = load("res://assets/rubiks2.png")
 	
 	# Chaos
+	chaos = floor(player.enemies_killed / 5)
 	chaos = clamp(chaos, 0, 11)
+	
 	chaos_bar.value = chaos
 	var contrast = chaos/10 + 1.5
 	var contrast_noise = chaos/25
