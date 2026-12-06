@@ -8,7 +8,7 @@ const ACCELERATION = 100
 const DECELERATION = 150
 const JUMP_VELOCITY = 4.5
 const AIR_ACCELERATION_MODIFIER = 0.3
-const AIR_DECELERATION_MODIFIER = 0.05
+const AIR_DECELERATION_MODIFIER = 0.0
 const GRAPPLE_MAX_SPEED = 50.0
 const GRAPPLE_ACCELERATION = 1.0
 
@@ -19,6 +19,8 @@ var grappled_to: Vector3
 var grapple_speed := 0.0
 
 func _ready() -> void:
+	raycast.add_exception(self)
+	
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	get_window().grab_focus()
 

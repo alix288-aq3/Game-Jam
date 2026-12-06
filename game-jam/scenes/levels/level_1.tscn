@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bqv1rilv7db2c"]
 
 [ext_resource type="PackedScene" uid="uid://d18hnh82j8erh" path="res://scenes/player.tscn" id="1_ksju7"]
+[ext_resource type="PackedScene" uid="uid://r6u6lvsawuht" path="res://scenes/ui.tscn" id="2_6iamk"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_3xd07"]
 size = Vector3(10, 1, 10)
@@ -37,3 +38,8 @@ shape = SubResource("BoxShape3D_ksju7")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D2" unique_id=106423613]
 mesh = SubResource("BoxMesh_6iamk")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1388185469]
+
+[node name="UI" parent="CanvasLayer" unique_id=944712072 node_paths=PackedStringArray("player") instance=ExtResource("2_6iamk")]
+player = NodePath("../../Player")

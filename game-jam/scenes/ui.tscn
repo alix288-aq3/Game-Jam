@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://r6u6lvsawuht"]
+
+[ext_resource type="Shader" uid="uid://2qi8fvl2buw6" path="res://shaders/deepfry.gdshader" id="1_nt7q6"]
+[ext_resource type="Script" uid="uid://75abykh8dsbh" path="res://scripts/ui.gd" id="1_yev5y"]
+[ext_resource type="Texture2D" uid="uid://c1oiqfl5ksryu" path="res://assets/icon.svg" id="3_gdt2y"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3xd07"]
+shader = ExtResource("1_nt7q6")
+shader_parameter/contrast = 1.5000000223518
+shader_parameter/contrast_cutoff = 0.5
+shader_parameter/contrast_noise = 0.0
+shader_parameter/pixelate_size = 3.0
+shader_parameter/pixelate_overlay = 1.0
+shader_parameter/color_multiplier = Vector3(1, 1, 1)
+
+[node name="UI" type="Control" unique_id=944712072]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_yev5y")
+
+[node name="ShaderOverlay" type="ColorRect" parent="." unique_id=390185327]
+z_index = 10
+material = SubResource("ShaderMaterial_3xd07")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Crosshair" type="ColorRect" parent="." unique_id=1678068403]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1.0
+offset_top = -1.0
+offset_right = 1.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ViewmodelGrapple" type="TextureRect" parent="." unique_id=1402247895]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+pivot_offset_ratio = Vector2(1, 1)
+texture = ExtResource("3_gdt2y")
+
+[node name="GrappleLine" type="Line2D" parent="ViewmodelGrapple" unique_id=611170935]
+points = PackedVector2Array(0, 0, 0, 0)
+
+[node name="ViewmodelWeapon" type="TextureRect" parent="." unique_id=673983543]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -128.0
+offset_right = 128.0
+grow_vertical = 0
+pivot_offset_ratio = Vector2(0, 1)
+texture = ExtResource("3_gdt2y")
+
+[node name="delete this" type="Control" parent="." unique_id=1058209306]
+z_index = 11
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="delete this" unique_id=1791319792]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -23.0
+offset_right = 40.0
+grow_vertical = 0
+text = "PUT WEAPON HERE"
+
+[node name="Label2" type="Label" parent="delete this" unique_id=1747669296]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -149.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "PUT GRAPPLE HERE"

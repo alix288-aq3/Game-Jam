@@ -29,7 +29,8 @@ window/stretch/aspect="expand"
 folder_colors={
 "res://assets/": "blue",
 "res://scenes/": "orange",
-"res://scripts/": "green"
+"res://scripts/": "green",
+"res://shaders/": "purple"
 }
 
 [input]
@@ -82,3 +83,4 @@ esc={
 
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="mobile"
+environment/defaults/default_clear_color=Color(0.21168539, 0.57500607, 0.624087, 1)
