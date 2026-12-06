@@ -8,15 +8,32 @@ size = Vector3(10, 1, 10)
 [sub_resource type="BoxMesh" id="BoxMesh_3xd07"]
 size = Vector3(10, 1, 10)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_ksju7"]
+size = Vector3(10, 1, 3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6iamk"]
+size = Vector3(10, 1, 3)
+
 [node name="Level1" type="Node3D" unique_id=1193611959]
-
-[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=890617981]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=2051175987]
-shape = SubResource("BoxShape3D_3xd07")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=915253272]
-mesh = SubResource("BoxMesh_3xd07")
 
 [node name="Player" parent="." unique_id=314783364 instance=ExtResource("1_ksju7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2382387, 0)
+
+[node name="LevelGeometry" type="Node3D" parent="." unique_id=847218447]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="LevelGeometry" unique_id=890617981]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=2051175987]
+shape = SubResource("BoxShape3D_3xd07")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D" unique_id=915253272]
+mesh = SubResource("BoxMesh_3xd07")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="LevelGeometry" unique_id=1341670586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.7444696, -12.380308)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D2" unique_id=336569623]
+shape = SubResource("BoxShape3D_ksju7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D2" unique_id=106423613]
+mesh = SubResource("BoxMesh_6iamk")
