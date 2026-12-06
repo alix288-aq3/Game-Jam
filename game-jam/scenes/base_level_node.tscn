@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://t46hshy42em8"]
 
 [ext_resource type="PackedScene" uid="uid://d18hnh82j8erh" path="res://scenes/player.tscn" id="1_3tutj"]
+[ext_resource type="Script" uid="uid://38jsh6d5t0tt" path="res://scripts/base_level_node.gd" id="1_yx3kr"]
 [ext_resource type="PackedScene" uid="uid://r6u6lvsawuht" path="res://scenes/ui.tscn" id="2_8t01y"]
 [ext_resource type="PackedScene" uid="uid://b20phryhvd3vp" path="res://scenes/pause_menu.tscn" id="3_8t01y"]
 
@@ -16,6 +17,7 @@ sky = SubResource("Sky_8t01y")
 fog_enabled = true
 
 [node name="BaseLevelNode" type="Node3D" unique_id=1538832259]
+script = ExtResource("1_yx3kr")
 
 [node name="Player" parent="." unique_id=314783364 instance=ExtResource("1_3tutj")]
 

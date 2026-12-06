@@ -3,6 +3,8 @@ extends CharacterBody3D
 @onready var camera: Camera3D = $Camera3D
 @onready var raycast: RayCast3D = $Camera3D/GrappleRaycast
 @onready var grapple_line_raycast: RayCast3D = $Camera3D/GrappleLineRaycast
+@onready var attack_raycast: RayCast3D = $Camera3D/AttackRaycast
+
 
 const SPEED = 8.0
 const ACCELERATION = 100
@@ -20,7 +22,12 @@ var grappled := false
 var grappled_to: Vector3
 var grapple_speed := 0.0
 
+var current_health: float = 10.0
+var max_health: float = 10.0
+var damage: float = 1.0
+
 func _ready() -> void:
+	Global.player = self
 	raycast.add_exception(self)
 	raycast.target_position = Vector3(0, 0, -GRAPPLE_REACH)
 	grapple_line_raycast.add_exception(self)
@@ -36,8 +43,9 @@ func _input(event: InputEvent) -> void:
 		rotate_camera(mouse_event)
 	if event.is_action_pressed("grapple"):
 		grapple()
-	
-
+	if event.is_action_pressed("shoot"):
+		attack()
+		
 
 func grapple() -> void:
 	if grappled:
@@ -65,11 +73,6 @@ func rotate_camera(movement: Vector2) -> void:
 	camera.rotate_object_local(Vector3(1,0,0), -camera_rotation.y)
 
 func _physics_process(delta: float) -> void:
-	# handle focus
-	if !Window.get_focused_window():
-		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
-	
-	
 	if !is_on_floor():
 		velocity += get_gravity() * delta
 	
@@ -101,3 +104,16 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0, real_deceleration * delta)
 	
 	move_and_slide()
+
+func attack() -> void:
+	if attack_raycast.is_colliding():
+		var collider = attack_raycast.get_collider()
+		if collider is Enemy:
+			collider.update_enemy_health(damage)
+	
+
+func update_player_health(amount: float) -> void:
+	current_health -= amount
+	if current_health <= 0:
+		queue_free()
+	

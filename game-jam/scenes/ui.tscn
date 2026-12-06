@@ -2,8 +2,9 @@
 
 [ext_resource type="Shader" uid="uid://2qi8fvl2buw6" path="res://shaders/deepfry.gdshader" id="1_nt7q6"]
 [ext_resource type="Script" uid="uid://75abykh8dsbh" path="res://scripts/ui.gd" id="1_yev5y"]
-[ext_resource type="Texture2D" uid="uid://c1oiqfl5ksryu" path="res://assets/icon.svg" id="3_gdt2y"]
+[ext_resource type="Texture2D" uid="uid://jm7et7lwxwhj" path="res://assets/grap.webp" id="3_ktti3"]
 [ext_resource type="Texture2D" uid="uid://iapbppktoo7f" path="res://assets/knob.png" id="4_8dubc"]
+[ext_resource type="Texture2D" uid="uid://6g7y0ylxixf6" path="res://assets/attack/hand_punch.webp" id="4_ktti3"]
 [ext_resource type="Script" uid="uid://kbmf8msss5bh" path="res://scripts/chaos_bar.gd" id="5_ktti3"]
 [ext_resource type="Texture2D" uid="uid://bk8hyx5lsfr2b" path="res://assets/dial.png" id="5_p7vwb"]
 [ext_resource type="Texture2D" uid="uid://cmeygrs4pkevq" path="res://assets/overlay.png" id="6_ktti3"]
@@ -70,13 +71,17 @@ offset_left = -40.0
 offset_top = -40.0
 grow_horizontal = 0
 grow_vertical = 0
+scale = Vector2(0.6, 0.6)
 pivot_offset_ratio = Vector2(1, 1)
-texture = ExtResource("3_gdt2y")
+texture = ExtResource("3_ktti3")
 
 [node name="GrappleLine" type="Line2D" parent="ViewmodelGrapple" unique_id=611170935]
+position = Vector2(161.33331, 42.33337)
 points = PackedVector2Array(0, 0, 0, 0)
+default_color = Color(0.40832943, 0.4083295, 0.40832937, 1)
 
 [node name="ViewmodelWeapon" type="TextureRect" parent="." unique_id=673983543]
+custom_maximum_size = Vector2(256, 256)
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -85,7 +90,7 @@ offset_top = -128.0
 offset_right = 128.0
 grow_vertical = 0
 pivot_offset_ratio = Vector2(0, 1)
-texture = ExtResource("3_gdt2y")
+texture = ExtResource("4_ktti3")
 
 [node name="ChaosBar" type="TextureRect" parent="." unique_id=1283795195]
 layout_mode = 1
