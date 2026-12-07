@@ -32,3 +32,6 @@ environment = SubResource("Environment_3xd07")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1724710328]
 transform = Transform3D(1, 0, 0, 0, 0.25881907, 0.9659258, 0, -0.9659258, 0.25881907, 0, 0, 0)
 light_energy = 0.1
+
+[node name="Enemies" type="Node3D" parent="." unique_id=1429796633]
+editor_description = "used as a parent object for all instantiated enemies"

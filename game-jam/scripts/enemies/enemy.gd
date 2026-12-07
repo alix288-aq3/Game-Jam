@@ -8,7 +8,7 @@ var attack_cooldown: float = 0.5
 var can_attack := true
 
 @onready var base_level = get_tree().current_scene.get_node("BaseLevelNode")
-@onready var player = base_level.player
+@onready var player: Player = base_level.player
 @onready var timer: Timer = $Timer
 @onready var attack_timer: Timer = $AttackTimer
 @onready var sprite: Sprite3D = $Sprite3D

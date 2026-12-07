@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cmwovwtoq23bv"]
 
 [ext_resource type="Script" uid="uid://msuyod62xot5" path="res://scripts/tnt_weapon.gd" id="1_b74ie"]
+[ext_resource type="Texture2D" uid="uid://1v8jd01favy7" path="res://assets/enemy/tnttop.png" id="2_b74ie"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_6iamk"]
 rough = true
@@ -15,39 +16,33 @@ uv1_triplanar_sharpness = 3.8637433
 
 [sub_resource type="BoxMesh" id="BoxMesh_slbg3"]
 material = SubResource("StandardMaterial3D_b74ie")
+size = Vector3(0.8, 0.8, 0.8)
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_oaf62"]
-load_path = "res://.godot/imported/tnt.png-486589486846c94a15428ab47dc1bc10.s3tc.ctex"
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gl6nf"]
-albedo_texture = SubResource("CompressedTexture2D_oaf62")
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oaf62"]
+albedo_texture = ExtResource("2_b74ie")
 uv1_scale = Vector3(3, 2, 1)
 uv1_triplanar_sharpness = 3.8637433
 
-[sub_resource type="BoxMesh" id="BoxMesh_vske5"]
-material = SubResource("StandardMaterial3D_gl6nf")
-size = Vector3(0.99, 1.01, 0.99)
+[sub_resource type="BoxMesh" id="BoxMesh_gl6nf"]
+material = SubResource("StandardMaterial3D_oaf62")
+size = Vector3(0.799, 0.801, 0.799)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_6iamk"]
-size = Vector3(0.8432617, 0.7652283, 0.7994995)
+size = Vector3(0.8, 0.8, 0.8)
 
 [node name="TNTWeapon" type="RigidBody3D" unique_id=1870808651]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.16100892, 0)
 physics_material_override = SubResource("PhysicsMaterial_6iamk")
 linear_damp = 2.0
 angular_damp = 3.0
 script = ExtResource("1_b74ie")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=827971146]
-transform = Transform3D(0.82184255, 0, 0, 0, 0.75254023, 0, 0, 0, 0.79600143, 0.0017126859, 0.60678107, 0.00049537397)
 mesh = SubResource("BoxMesh_slbg3")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=878083786]
-transform = Transform3D(0.82184255, 0, 0, 0, 0.75254023, 0, 0, 0, 0.79600143, 0.00016748306, 0.57309306, 5.626699e-05)
-mesh = SubResource("BoxMesh_vske5")
+[node name="TopMeshInstance3D" type="MeshInstance3D" parent="." unique_id=549905153]
+mesh = SubResource("BoxMesh_gl6nf")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1284934]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0036621094, 0.595297, -0.002166748)
 shape = SubResource("BoxShape3D_6iamk")
 
 [node name="ExplosionTimer" type="Timer" parent="." unique_id=12309064]

@@ -1,3 +1,4 @@
+class_name Player
 extends CharacterBody3D
 
 signal player_attack
@@ -49,11 +50,10 @@ func change_weapon():
 			anim = "switch_gun"
 		weapons.GUN:
 			weapon = weapons.TNT
-			anim = "switch_gun"
+			anim = "switch_tnt"
 		weapons.TNT:
 			weapon = weapons.HAND
-			anim = "switch_gun"
-			reverse = true
+			anim = "switch_hand"
 	weapon_changed.emit(anim, reverse)
 
 func _ready() -> void:
@@ -74,6 +74,12 @@ func _input(event: InputEvent) -> void:
 		grapple()
 	if event.is_action_pressed("shoot"):
 		attack()
+	
+	# DEBUG BINDS
+	if OS.is_debug_build():
+		if event.is_action_pressed("debug_switch_weapons"):
+			change_weapon()
+			
 
 func grapple() -> void:
 	if grappled:
@@ -106,7 +112,22 @@ func rotate_camera(movement: Vector2) -> void:
 	camera.rotate_object_local(Vector3(1,0,0), -camera_rotation.y)
 
 func _physics_process(delta: float) -> void:
-	can_grapple = raycast.is_colliding()
+	# FIX THIS!! this should make that if an enemy is grappled and dies it ungrapples but IT DOESNT WORK
+#	if grappled && !is_instance_valid(grappled_enemy) && grappled_enemy is Enemy:
+#		grappled = false
+#		grappled_enemy = null
+	print("fix in player.gd line 115 please")
+	
+	var grapple_colliding = raycast.is_colliding()
+	var grapple_collider = raycast.get_collider()
+	
+	if grapple_colliding && is_instance_valid(grapple_collider):
+		if "ungrappleable" in grapple_collider:
+			can_grapple = false
+		else:
+			can_grapple = true
+	else:
+		can_grapple = false
 	
 	if !is_on_floor():
 		velocity += get_gravity() * delta
@@ -171,7 +192,7 @@ func attack() -> void:
 				get_tree().current_scene.add_child(tnt_instance)
 				var direction = -camera.global_transform.basis.z
 				tnt_instance.global_position = camera.global_position + direction * 2
-				tnt_instance.throw(direction)
+				tnt_instance.throw(direction, velocity)
 				can_attack = false
 				attack_timer.start(attack_cooldown)
 				player_attack.emit("tnt")
