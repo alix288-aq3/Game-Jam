@@ -112,12 +112,6 @@ func rotate_camera(movement: Vector2) -> void:
 	camera.rotate_object_local(Vector3(1,0,0), -camera_rotation.y)
 
 func _physics_process(delta: float) -> void:
-	# FIX THIS!! this should make that if an enemy is grappled and dies it ungrapples but IT DOESNT WORK
-#	if grappled && !is_instance_valid(grappled_enemy) && grappled_enemy is Enemy:
-#		grappled = false
-#		grappled_enemy = null
-	print("fix in player.gd line 115 please")
-	
 	var grapple_colliding = raycast.is_colliding()
 	var grapple_collider = raycast.get_collider()
 	

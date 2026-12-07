@@ -27,6 +27,9 @@ func update_enemy_health(amount: float) -> void:
 	timer.start(0.1)
 	if enemy_health <= 0:
 		player.enemies_killed += 1
+		if player.grappled:
+			player.grappled = false
+			player.grappled_enemy = null
 		queue_free()
 
 func _on_timer_timeout() -> void:
