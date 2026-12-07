@@ -1,0 +1,22 @@
+extends Enemy
+class_name EyeEnemy
+
+const IRIS_SHOOT: PackedScene = preload("res://scenes/enemies/iris_shoot.tscn")
+
+func _ready() -> void:
+	attack_cooldown = 2.0
+	
+
+func _process(delta: float) -> void:
+	attack_player(2)
+	
+
+func attack_player(amount: float):
+	if can_attack:
+		var iris_instance = IRIS_SHOOT.instantiate()
+		iris_instance.global_position = global_position
+		get_tree().current_scene.add_child(iris_instance)
+		can_attack = false
+		attack_timer.timeout.connect(_on_attack_timer_timeout)
+		attack_timer.start(attack_cooldown)
+		

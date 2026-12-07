@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://djaj0pnn5206j"]
+
+[ext_resource type="Texture2D" uid="uid://uc7b5v231ghm" path="res://assets/enemy/eye_enemy.webp" id="1_4o5ow"]
+[ext_resource type="Script" uid="uid://byxkko1ms7euj" path="res://scripts/enemies/eye_enemy.gd" id="1_urq1n"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_urq1n"]
+radius = 2.7759356
+
+[node name="EyeEnemy" type="CharacterBody3D" unique_id=400309562]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.202556, 0)
+script = ExtResource("1_urq1n")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1075130586]
+billboard = 1
+texture = ExtResource("1_4o5ow")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=307072715]
+shape = SubResource("SphereShape3D_urq1n")
+
+[node name="Timer" type="Timer" parent="." unique_id=1994657374]
+one_shot = true
+
+[node name="AttackTimer" type="Timer" parent="." unique_id=1447630071]
+one_shot = true
+autostart = true

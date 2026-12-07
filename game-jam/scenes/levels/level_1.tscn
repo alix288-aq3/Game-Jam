@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://t46hshy42em8" path="res://scenes/base_level_node.tscn" id="1_ksju7"]
 [ext_resource type="PackedScene" uid="uid://smj24h6pqegq" path="res://scenes/enemy_spawner.tscn" id="2_6iamk"]
 [ext_resource type="PackedScene" uid="uid://ctluvo5xha2jc" path="res://scenes/enemies/blahaj.tscn" id="3_nsrm0"]
+[ext_resource type="PackedScene" uid="uid://djaj0pnn5206j" path="res://scenes/enemies/eye_enemy.tscn" id="4_x42e6"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_3xd07"]
 size = Vector3(10, 1, 10)
@@ -43,3 +44,6 @@ mesh = SubResource("BoxMesh_nsrm0")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.858114, 0, 3.804472)
 enemy_scene = ExtResource("3_nsrm0")
 spawn_interval = 10.0
+
+[node name="EyeEnemy" parent="." unique_id=400309562 instance=ExtResource("4_x42e6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.190567, 15.939072)
