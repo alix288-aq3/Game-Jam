@@ -5,6 +5,7 @@ extends Marker3D
 @export var spawn_signal : Signal
 @export var max_spawns : int = -1
 @export var spawning := true
+@export var initial_spawn_delay : float = 0.0
 @onready var timer: Timer = $Timer
 @onready var enemy_parent_node: Node3D = get_tree().current_scene.get_node("BaseLevelNode/Enemies")
 var spawned: int = 0
@@ -13,8 +14,7 @@ func _ready() -> void:
 	if spawn_signal:
 		spawn_signal.connect(spawn_enemy)
 	if spawning:
-		spawn_enemy()
-		start_timer()
+		timer.start(initial_spawn_delay)
 
 func start_timer() -> void:
 	timer.start(spawn_interval)

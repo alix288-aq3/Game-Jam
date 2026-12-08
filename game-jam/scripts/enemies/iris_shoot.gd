@@ -5,16 +5,10 @@ extends Area3D
 @export var speed: float = 120.0
 
 @onready var player = get_tree().current_scene.get_node("BaseLevelNode/Player")
-
-var direction: Vector3 = Vector3.ZERO
-
-func _ready() -> void:
-	direction = (player.global_position - global_position).normalized()
-	
+@onready var direction: Vector3 = Vector3.ZERO
 
 func _physics_process(delta: float) -> void:
 	global_position += direction * speed * delta
-	
 
 func _on_body_entered(body: Node3D) -> void:
 	if body is Player:
@@ -24,4 +18,6 @@ func _on_body_entered(body: Node3D) -> void:
 		if body is Enemy:
 			return
 		queue_free()
-		
+
+func _on_free_timer_timeout() -> void:
+	queue_free()

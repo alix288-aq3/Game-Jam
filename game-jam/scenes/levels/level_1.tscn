@@ -47,6 +47,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.231405, 8.290671, 14.03632
 [node name="EnemySpawner" parent="." unique_id=1701562457 instance=ExtResource("2_6iamk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.668083, 0, -0.62919235)
 enemy_scene = ExtResource("3_nsrm0")
+initial_spawn_delay = 2.0
 
 [node name="EyeEnemy" parent="." unique_id=400309562 instance=ExtResource("4_x42e6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.096326, 41.739014)

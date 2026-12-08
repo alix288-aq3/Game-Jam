@@ -18,7 +18,6 @@ func _physics_process(delta: float) -> void:
 
 func move(delta) -> void:
 	velocity = global_position.direction_to(player.global_position) * mv_speed * delta
-	
 
 func update_enemy_health(amount: float) -> void:
 	enemy_health -= amount
@@ -31,7 +30,6 @@ func update_enemy_health(amount: float) -> void:
 			player.grappled = false
 			player.grappled_enemy = null
 		queue_free()
-	
 
 func _on_timer_timeout() -> void:
 	sprite.offset.y = 0

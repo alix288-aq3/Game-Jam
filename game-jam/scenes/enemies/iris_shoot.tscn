@@ -4,19 +4,23 @@
 [ext_resource type="Texture2D" uid="uid://1qt8njhgqoi3" path="res://assets/enemy/iris_shoot.webp" id="1_pfgdl"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_pfgdl"]
-radius = 0.96888256
+radius = 1.146901
 
 [node name="IrisShoot" type="Area3D" unique_id=642335012]
 script = ExtResource("1_5jj71")
 speed = 80.0
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=2011221052]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2459955, 0)
 billboard = 1
 texture = ExtResource("1_pfgdl")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=411825768]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0541463, 0)
 shape = SubResource("SphereShape3D_pfgdl")
 
+[node name="FreeTimer" type="Timer" parent="." unique_id=1118104255]
+wait_time = 30.0
+one_shot = true
+autostart = true
+
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="FreeTimer" to="." method="_on_free_timer_timeout"]

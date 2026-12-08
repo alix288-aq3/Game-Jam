@@ -7,7 +7,6 @@
 radius = 2.7759356
 
 [node name="EyeEnemy" type="CharacterBody3D" unique_id=400309562]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.202556, 0)
 script = ExtResource("1_urq1n")
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=1075130586]

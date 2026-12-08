@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bobc02wsp4mpy"]
 
-[ext_resource type="Script" uid="uid://bkxjfvoi1cqpi" path="res://scenes/enemies/pig_explode_area.gd" id="1_ugv7u"]
+[ext_resource type="Script" uid="uid://bkxjfvoi1cqpi" path="res://scripts/enemies/pig_explode_area.gd" id="1_ugv7u"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_ugv7u"]
 radius = 3.3545442
