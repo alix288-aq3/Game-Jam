@@ -32,8 +32,8 @@ var grapple_speed := 0.0
 var grapple_goal : Vector3
 var can_grapple := false
 
-var current_health: float = 10.0
-var max_health: float = 10.0
+var current_health: float = 20
+var max_health: float = 20
 var damage: float = 1.0
 var attack_cooldown = 0.2
 var can_attack := true
@@ -164,7 +164,7 @@ func attack() -> void:
 	if can_attack:
 		match weapon:
 			weapons.HAND:
-				attack_raycast.target_position = Vector3(0,0,-3)
+				attack_raycast.target_position = Vector3(0,0,-4)
 				if attack_raycast.is_colliding():
 					var collider = attack_raycast.get_collider()
 					if collider is Enemy:

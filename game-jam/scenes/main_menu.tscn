@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://gcn8je72ormi"]
+
+[ext_resource type="Script" uid="uid://jgkmm5x08ylh" path="res://scripts/spritefall.gd" id="1_bqqt6"]
+[ext_resource type="Texture2D" uid="uid://drch6cpnoaqoe" path="res://assets/bg.jpg" id="1_ekxnf"]
+[ext_resource type="Shader" uid="uid://2qi8fvl2buw6" path="res://shaders/deepfry.gdshader" id="2_bqqt6"]
+[ext_resource type="Script" uid="uid://op73klqnbmhf" path="res://scripts/buttons.gd" id="3_wu84c"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_6fhyq"]
+noise_type = 2
+frequency = 0.0131
+fractal_octaves = 1
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_jq8tk"]
+noise = SubResource("FastNoiseLite_6fhyq")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3xd07"]
+shader = ExtResource("2_bqqt6")
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_jq8tk")
+shader_parameter/contrast = 3.0000000447036
+shader_parameter/contrast_cutoff = 0.5
+shader_parameter/contrast_noise = 1.0
+shader_parameter/pixelate_size = 4.0000000447036
+shader_parameter/pixelate_overlay = 0.80000001192096
+shader_parameter/color_multiplier = Vector3(1, 0.7, 0.5)
+
+[node name="MainMenu" type="Node2D" unique_id=185474905]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1400953962]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=331228713]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="TextureRect" parent="CanvasLayer/Control" unique_id=313390670]
+z_index = -5
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_ekxnf")
+expand_mode = 1
+
+[node name="Shader" type="ColorRect" parent="CanvasLayer/Control" unique_id=270555025]
+z_index = -1
+material = SubResource("ShaderMaterial_3xd07")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Buttons" type="VBoxContainer" parent="CanvasLayer/Control" unique_id=587912190]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+script = ExtResource("3_wu84c")
+
+[node name="Play" type="Button" parent="CanvasLayer/Control/Buttons" unique_id=748974656]
+layout_mode = 2
+text = "Play"
+
+[node name="Endless" type="Button" parent="CanvasLayer/Control/Buttons" unique_id=1994202185]
+layout_mode = 2
+text = "Endless (maybe in the future??)"
+
+[node name="Quit" type="Button" parent="CanvasLayer/Control/Buttons" unique_id=319080889]
+layout_mode = 2
+text = "Quit"
+
+[node name="Spritefall" type="Node2D" parent="CanvasLayer" unique_id=1216052622]
+z_index = -3
+script = ExtResource("1_bqqt6")
+
+[node name="Timer" type="Timer" parent="CanvasLayer/Spritefall" unique_id=1061404617]
+wait_time = 0.05
+autostart = true
+
+[connection signal="pressed" from="CanvasLayer/Control/Buttons/Play" to="CanvasLayer/Control/Buttons" method="_on_play_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/Buttons/Quit" to="CanvasLayer/Control/Buttons" method="_on_quit_pressed"]
+[connection signal="timeout" from="CanvasLayer/Spritefall/Timer" to="CanvasLayer/Spritefall" method="_on_timer_timeout"]

@@ -22,13 +22,16 @@ func move(delta) -> void:
 func update_enemy_health(amount: float) -> void:
 	enemy_health -= amount
 	sprite.offset.y = 20
-	timer.timeout.connect(_on_timer_timeout)
+	if sprite.offset.y == 0:
+		timer.timeout.connect(_on_timer_timeout)
 	timer.start(0.1)
 	if enemy_health <= 0:
 		player.enemies_killed += 1
 		if player.grappled:
 			player.grappled = false
 			player.grappled_enemy = null
+		player.current_health += 1
+		player.current_health = clamp(player.current_health, -1, player.max_health)
 		queue_free()
 
 func _on_timer_timeout() -> void:

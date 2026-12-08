@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://smj24h6pqegq"]
 
-[ext_resource type="Script" uid="uid://dggdh1htiwoev" path="res://enemy_spawner.gd" id="1_ks1gq"]
+[ext_resource type="Script" uid="uid://dggdh1htiwoev" path="res://scripts/enemy_spawner.gd" id="1_ks1gq"]
 
 [node name="EnemySpawner" type="Marker3D" unique_id=1701562457]
 gizmo_extents = 0.5

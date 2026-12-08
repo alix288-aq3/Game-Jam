@@ -78,11 +78,11 @@ func _process(_delta: float) -> void:
 	chaos_bar.value = chaos
 	var contrast = chaos/10 + 1.5
 	var contrast_noise = chaos/25
-	var pixelate_size = chaos/4 + 3
+	var pixelate_size = chaos/4 + 4
 	var pixelate_overlay = 1
 	var color_multiplier: Vector3 = Vector3(1,1,1)
-	color_multiplier.x = chaos/20 + 1
-	color_multiplier.z = 1 - chaos/20
+	color_multiplier.x = chaos/20 + 1.2
+	color_multiplier.z = 0.8 - chaos/20
 	
 	if chaos > 10:
 		chaos_bar.value = 11

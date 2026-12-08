@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cwke2jcl43arc"]
+
+[ext_resource type="Texture2D" uid="uid://bw4edm4iss3ap" path="res://assets/ground.webp" id="1_7j3mk"]
+
+[resource]
+albedo_texture = ExtResource("1_7j3mk")
+uv1_scale = Vector3(2, 2, 2)

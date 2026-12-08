@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://dwtggaag8jj3d"]
+
+[ext_resource type="Texture2D" uid="uid://drch6cpnoaqoe" path="res://assets/bg.jpg" id="1_rif6e"]
+[ext_resource type="Shader" uid="uid://2qi8fvl2buw6" path="res://shaders/deepfry.gdshader" id="2_chg43"]
+[ext_resource type="Script" uid="uid://clnbil6hjbwhg" path="res://scripts/level_select.gd" id="3_r77uv"]
+[ext_resource type="Script" uid="uid://jgkmm5x08ylh" path="res://scripts/spritefall.gd" id="4_4nqmc"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_7plkq"]
+noise_type = 2
+frequency = 0.0131
+fractal_octaves = 1
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_jq8tk"]
+noise = SubResource("FastNoiseLite_7plkq")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ckc44"]
+shader = ExtResource("2_chg43")
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_jq8tk")
+shader_parameter/contrast = 3.0000000447036
+shader_parameter/contrast_cutoff = 0.5
+shader_parameter/contrast_noise = 1.0
+shader_parameter/pixelate_size = 4.0000000447036
+shader_parameter/pixelate_overlay = 0.80000001192096
+shader_parameter/color_multiplier = Vector3(1, 0.7, 0.5)
+
+[node name="LevelSelect" type="Node2D" unique_id=1721073393]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=313448107]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1191493285]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="TextureRect" parent="CanvasLayer/Control" unique_id=364134355]
+z_index = -5
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_rif6e")
+expand_mode = 1
+
+[node name="Shader" type="ColorRect" parent="CanvasLayer/Control" unique_id=331582875]
+z_index = -1
+material = SubResource("ShaderMaterial_ckc44")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/Control" unique_id=299978165]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -218.0
+offset_top = -166.0
+offset_right = 218.0
+offset_bottom = 166.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/PanelContainer" unique_id=148213517]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="GridContainer" type="GridContainer" parent="CanvasLayer/Control/PanelContainer/MarginContainer" unique_id=1303479616]
+layout_mode = 2
+script = ExtResource("3_r77uv")
+
+[node name="Button" type="Button" parent="CanvasLayer/Control/PanelContainer/MarginContainer/GridContainer" unique_id=761700172]
+custom_minimum_size = Vector2(64, 64)
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 2
+text = "1"
+
+[node name="Spritefall" type="Node2D" parent="CanvasLayer" unique_id=919824766]
+z_index = -3
+script = ExtResource("4_4nqmc")
+
+[node name="Timer" type="Timer" parent="CanvasLayer/Spritefall" unique_id=1071536648]
+wait_time = 0.05
+autostart = true
+
+[connection signal="pressed" from="CanvasLayer/Control/PanelContainer/MarginContainer/GridContainer/Button" to="CanvasLayer/Control/PanelContainer/MarginContainer/GridContainer" method="_on_button_pressed"]
+[connection signal="timeout" from="CanvasLayer/Spritefall/Timer" to="CanvasLayer/Spritefall" method="_on_timer_timeout"]

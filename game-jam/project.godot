@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Game jam"
-run/main_scene="uid://bqv1rilv7db2c"
+run/main_scene="uid://gcn8je72ormi"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://assets/icon.svg"
 
@@ -28,6 +28,7 @@ window/stretch/aspect="expand"
 
 folder_colors={
 "res://assets/": "blue",
+"res://materials/": "teal",
 "res://scenes/": "orange",
 "res://scenes/levels/": "red",
 "res://scripts/": "green",

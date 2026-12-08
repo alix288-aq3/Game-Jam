@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://1qt8njhgqoi3" path="res://assets/enemy/iris_shoot.webp" id="1_pfgdl"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_pfgdl"]
-radius = 1.146901
+radius = 1.1334293
 
 [node name="IrisShoot" type="Area3D" unique_id=642335012]
 script = ExtResource("1_5jj71")

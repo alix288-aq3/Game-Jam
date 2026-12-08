@@ -5,7 +5,7 @@ const EXPLODE_AREA_SCENE: PackedScene = preload("res://scenes/enemies/pig_explod
 
 func _ready() -> void:
 	mv_speed = 300
-	
+	enemy_health = 4.0
 
 func _process(_delta: float) -> void:
 	if global_position.distance_to(player.global_position) < 5:
