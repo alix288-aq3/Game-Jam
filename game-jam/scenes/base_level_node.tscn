@@ -35,3 +35,4 @@ light_energy = 0.1
 
 [node name="Enemies" type="Node3D" parent="." unique_id=1429796633]
 editor_description = "used as a parent object for all instantiated enemies"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1000, 0, 0)
