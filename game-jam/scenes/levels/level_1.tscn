@@ -1873,6 +1873,14 @@ pixel_size = 0.007
 billboard = 2
 text = "Find all 5 keys and don't die :P"
 
+[node name="Label3D3" type="Label3D" parent="Tutorial" unique_id=833944801]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 50.5, -5)
+pixel_size = 0.007
+billboard = 2
+text = "Keys are scattered around the level
+Some may only be visible when it gets HOT
+Kill enemies to make it hotter"
+
 [node name="Label3D2" type="Label3D" parent="Tutorial" unique_id=706048442]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34191716, 50.5, -13.99)
 pixel_size = 0.01
