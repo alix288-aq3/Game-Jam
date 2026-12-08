@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://smj24h6pqegq" path="res://scenes/enemy_spawner.tscn" id="2_6iamk"]
 [ext_resource type="PackedScene" uid="uid://ctluvo5xha2jc" path="res://scenes/enemies/blahaj.tscn" id="3_nsrm0"]
 [ext_resource type="PackedScene" uid="uid://djaj0pnn5206j" path="res://scenes/enemies/eye_enemy.tscn" id="4_x42e6"]
+[ext_resource type="PackedScene" uid="uid://l3rronrgq70s" path="res://scenes/enemies/pig_enemy.tscn" id="5_6761a"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_3xd07"]
 size = Vector3(10, 1, 10)
@@ -40,10 +41,12 @@ shape = SubResource("BoxShape3D_6iamk")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D2" unique_id=200767131]
 mesh = SubResource("BoxMesh_nsrm0")
 
+[node name="PigEnemy" parent="." unique_id=979583446 instance=ExtResource("5_6761a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.231405, 8.290671, 14.036322)
+
 [node name="EnemySpawner" parent="." unique_id=1701562457 instance=ExtResource("2_6iamk")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.858114, 0, 3.804472)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.668083, 0, -0.62919235)
 enemy_scene = ExtResource("3_nsrm0")
-spawn_interval = 10.0
 
 [node name="EyeEnemy" parent="." unique_id=400309562 instance=ExtResource("4_x42e6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.190567, 15.939072)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.096326, 41.739014)

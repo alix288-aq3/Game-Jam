@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://bobc02wsp4mpy"]
+
+[ext_resource type="Script" uid="uid://bkxjfvoi1cqpi" path="res://scenes/enemies/pig_explode_area.gd" id="1_ugv7u"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ugv7u"]
+radius = 3.3545442
+
+[sub_resource type="Curve" id="Curve_ugv7u"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.6621622, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_oji0g"]
+curve = SubResource("Curve_ugv7u")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_kuv7m"]
+particle_flag_align_y = true
+spread = 180.0
+initial_velocity_min = 12.0
+initial_velocity_max = 14.0
+scale_min = 0.5
+scale_max = 1.5
+scale_curve = SubResource("CurveTexture_oji0g")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_16prb"]
+albedo_color = Color(1, 0.92941177, 0.06666667, 1)
+
+[sub_resource type="TubeTrailMesh" id="TubeTrailMesh_kuv7m"]
+material = SubResource("StandardMaterial3D_16prb")
+sections = 2
+section_length = 0.05
+
+[node name="PigExplodeArea" type="Area3D" unique_id=1977951466]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+script = ExtResource("1_ugv7u")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2001488153]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+shape = SubResource("SphereShape3D_ugv7u")
+
+[node name="Coins" type="GPUParticles3D" parent="." unique_id=1459290636]
+transform = Transform3D(0.7366661, 0, 0, 0, 0.54555696, 0, 0, 0, 0.6407267, 0, 0, 0)
+emitting = false
+amount = 24
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_kuv7m")
+draw_pass_1 = SubResource("TubeTrailMesh_kuv7m")
+
+[node name="DeleteTimer" type="Timer" parent="." unique_id=1795532532]
+one_shot = true
+autostart = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="DeleteTimer" to="." method="_on_delete_timer_timeout"]

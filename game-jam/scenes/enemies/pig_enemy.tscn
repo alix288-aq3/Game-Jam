@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://l3rronrgq70s"]
+
+[ext_resource type="Texture2D" uid="uid://ce40wwa7jkku2" path="res://assets/enemy/pig.png" id="1_j8d6s"]
+[ext_resource type="Script" uid="uid://c1jyio8dfyaa0" path="res://scripts/enemies/pig_enemy.gd" id="1_vgpv2"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_vgpv2"]
+radius = 2.0
+
+[node name="PigEnemy" type="CharacterBody3D" unique_id=979583446]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6985924, 0)
+script = ExtResource("1_vgpv2")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=853897813]
+transform = Transform3D(0.61960936, 0, 0, 0, 0.65590554, 0, 0, 0, 1, 0, -0.56650376, 0)
+billboard = 1
+texture = ExtResource("1_j8d6s")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1732956328]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.67620206, 0)
+shape = SubResource("SphereShape3D_vgpv2")
+
+[node name="Timer" type="Timer" parent="." unique_id=1970538635]
+one_shot = true
+
+[node name="AttackTimer" type="Timer" parent="." unique_id=2076807533]

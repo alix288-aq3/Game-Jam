@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://bqv1rilv7db2c"]
+
+[ext_resource type="PackedScene" uid="uid://t46hshy42em8" path="res://scenes/base_level_node.tscn" id="1_ksju7"]
+[ext_resource type="PackedScene" uid="uid://smj24h6pqegq" path="res://scenes/enemy_spawner.tscn" id="2_6iamk"]
+[ext_resource type="PackedScene" uid="uid://ctluvo5xha2jc" path="res://scenes/enemies/blahaj.tscn" id="3_nsrm0"]
+[ext_resource type="PackedScene" uid="uid://djaj0pnn5206j" path="res://scenes/enemies/eye_enemy.tscn" id="4_x42e6"]
+[ext_resource type="PackedScene" uid="uid://l3rronrgq70s" path="res://scenes/enemies/pig_enemy.tscn" id="5_6761a"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3xd07"]
+size = Vector3(10, 1, 10)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3tutj"]
+size = Vector3(10, 1, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6iamk"]
+size = Vector3(5, 10, 5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_nsrm0"]
+size = Vector3(5, 10, 5)
+
+[node name="Level1" type="Node3D" unique_id=1193611959]
+
+[node name="BaseLevelNode" parent="." unique_id=1538832259 instance=ExtResource("1_ksju7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.832108, 0)
+
+[node name="LevelGeometry" type="Node3D" parent="." unique_id=847218447]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="LevelGeometry" unique_id=890617981]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=2051175987]
+shape = SubResource("BoxShape3D_3xd07")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D" unique_id=915253272]
+transform = Transform3D(0.9995892, 0.013008402, 0.025538629, -0.014158634, 0.9988691, 0.045386706, -0.024919333, -0.045729656, 0.99864304, 0, 0, 0)
+mesh = SubResource("BoxMesh_3tutj")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1928439461]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.2588024, -14.222088)
+shape = SubResource("BoxShape3D_6iamk")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D2" unique_id=200767131]
+mesh = SubResource("BoxMesh_nsrm0")
+
+[node name="EnemySpawner" parent="." unique_id=1701562457 instance=ExtResource("2_6iamk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.858114, 0, 3.804472)
+enemy_scene = ExtResource("3_nsrm0")
+spawn_interval = 10.0
+
+[node name="EyeEnemy" parent="." unique_id=400309562 instance=ExtResource("4_x42e6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.190567, 15.939072)
+
+[node name="PigEnemy" parent="." unique_id=979583446 instance=ExtResource("5_6761a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.20257, 3.6985924, 7.046727)

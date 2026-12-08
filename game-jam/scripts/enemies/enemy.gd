@@ -31,6 +31,7 @@ func update_enemy_health(amount: float) -> void:
 			player.grappled = false
 			player.grappled_enemy = null
 		queue_free()
+	
 
 func _on_timer_timeout() -> void:
 	sprite.offset.y = 0
@@ -43,7 +44,7 @@ func attack_player(amount: float):
 		can_attack = false
 		attack_timer.timeout.connect(_on_attack_timer_timeout)
 		attack_timer.start(attack_cooldown)
-
+	
 
 func _on_attack_timer_timeout():
 	can_attack = true
