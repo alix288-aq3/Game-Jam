@@ -41,6 +41,8 @@ enum weapons {HAND, GUN, TNT}
 var weapon = weapons.HAND
 var enemies_killed: int = 0
 
+var keys: int = 0
+
 func change_weapon():
 	var anim
 	var reverse = false

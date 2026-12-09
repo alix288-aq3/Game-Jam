@@ -9,6 +9,7 @@
 [ext_resource type="Material" uid="uid://pyjuxuuyvofk" path="res://materials/wall_material.tres" id="3_qxy0u"]
 [ext_resource type="Texture2D" uid="uid://bvhnh1aebhyo8" path="res://assets/rmb.png" id="3_x42e6"]
 [ext_resource type="PackedScene" uid="uid://djaj0pnn5206j" path="res://scenes/enemies/eye_enemy.tscn" id="4_x42e6"]
+[ext_resource type="PackedScene" uid="uid://cbv21xrfpaomg" path="res://scenes/key.tscn" id="10_qxy0u"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_6iamk"]
 size = Vector3(10, 1, 20)
@@ -1895,3 +1896,6 @@ texture = ExtResource("2_nsrm0")
 [node name="Sprite3D2" type="Sprite3D" parent="Tutorial" unique_id=1486022693]
 transform = Transform3D(0.035, 0, 0, 0, 0.035, 0, 0, 0, 0.035, 0, 50.24506, -13.99)
 texture = ExtResource("3_x42e6")
+
+[node name="Key" parent="." unique_id=976174367 instance=ExtResource("10_qxy0u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6194348, 50.406532, -11.174278)

@@ -1,0 +1,1901 @@
+[gd_scene format=3 uid="uid://bqv1rilv7db2c"]
+
+[ext_resource type="PackedScene" uid="uid://t46hshy42em8" path="res://scenes/base_level_node.tscn" id="1_ksju7"]
+[ext_resource type="PackedScene" uid="uid://smj24h6pqegq" path="res://scenes/enemy_spawner.tscn" id="2_6iamk"]
+[ext_resource type="Texture2D" uid="uid://brwwldteme05u" path="res://assets/lmb.png" id="2_nsrm0"]
+[ext_resource type="Script" uid="uid://fmep16yistlq" path="res://scripts/add_texture.gd" id="2_s8va5"]
+[ext_resource type="Material" uid="uid://cwke2jcl43arc" path="res://materials/grass_material.tres" id="3_dga24"]
+[ext_resource type="PackedScene" uid="uid://ctluvo5xha2jc" path="res://scenes/enemies/blahaj.tscn" id="3_nsrm0"]
+[ext_resource type="Material" uid="uid://pyjuxuuyvofk" path="res://materials/wall_material.tres" id="3_qxy0u"]
+[ext_resource type="Texture2D" uid="uid://bvhnh1aebhyo8" path="res://assets/rmb.png" id="3_x42e6"]
+[ext_resource type="PackedScene" uid="uid://djaj0pnn5206j" path="res://scenes/enemies/eye_enemy.tscn" id="4_x42e6"]
+[ext_resource type="PackedScene" uid="uid://cbv21xrfpaomg" path="res://scenes/key.tscn" id="10_qxy0u"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6iamk"]
+size = Vector3(10, 1, 20)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3xd07"]
+size = Vector3(10, 1, 20)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ksju7"]
+size = Vector3(1, 5, 20)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6iamk"]
+size = Vector3(1, 5, 20)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x42e6"]
+size = Vector3(1, 5, 15)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6761a"]
+size = Vector3(1, 5, 15)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nsrm0"]
+size = Vector3(8, 5, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x42e6"]
+size = Vector3(8, 5, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sk5k4"]
+size = Vector3(9, 5, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_oc4kc"]
+size = Vector3(9, 5, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3xd07"]
+size = Vector3(200, 1, 200)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ksju7"]
+size = Vector3(200, 1, 200)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_jq8tk"]
+radius = 100.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_dwbtc"]
+radius = 100.0
+height = 200.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jq8tk"]
+size = Vector3(10, 10, 10)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6fhyq"]
+size = Vector3(10, 10, 10)
+
+[node name="Level1" type="Node3D" unique_id=1193611959]
+
+[node name="BaseLevelNode" parent="." unique_id=1538832259 instance=ExtResource("1_ksju7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 50, 0)
+
+[node name="LevelGeometry" type="Node3D" parent="." unique_id=847218447]
+script = ExtResource("2_s8va5")
+new_material = ExtResource("3_qxy0u")
+
+[node name="TutorialHall" type="StaticBody3D" parent="LevelGeometry" unique_id=890617981]
+metadata/_edit_group_ = true
+
+[node name="Floor" type="CollisionShape3D" parent="LevelGeometry/TutorialHall" unique_id=1928439461]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 48, -5)
+shape = SubResource("BoxShape3D_6iamk")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="LevelGeometry/TutorialHall/Floor" unique_id=1853316631]
+material_override = ExtResource("3_dga24")
+mesh = SubResource("BoxMesh_3xd07")
+
+[node name="Ceiling" type="CollisionShape3D" parent="LevelGeometry/TutorialHall" unique_id=632646739]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 54, -5)
+shape = SubResource("BoxShape3D_6iamk")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="LevelGeometry/TutorialHall/Ceiling" unique_id=1496211215]
+mesh = SubResource("BoxMesh_3xd07")
+
+[node name="Wall1" type="CollisionShape3D" parent="LevelGeometry/TutorialHall" unique_id=1273460568]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 51, -5)
+shape = SubResource("BoxShape3D_ksju7")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="LevelGeometry/TutorialHall/Wall1" unique_id=296526452]
+mesh = SubResource("BoxMesh_6iamk")
+
+[node name="Wall2" type="CollisionShape3D" parent="LevelGeometry/TutorialHall" unique_id=623403566]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 51, -2.5)
+shape = SubResource("BoxShape3D_x42e6")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="LevelGeometry/TutorialHall/Wall2" unique_id=385569697]
+mesh = SubResource("BoxMesh_6761a")
+
+[node name="Wall3" type="CollisionShape3D" parent="LevelGeometry/TutorialHall" unique_id=1758670122]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 51, 4.5)
+shape = SubResource("BoxShape3D_nsrm0")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="LevelGeometry/TutorialHall/Wall3" unique_id=1527324119]
+mesh = SubResource("BoxMesh_x42e6")
+
+[node name="Wall4" type="CollisionShape3D" parent="LevelGeometry/TutorialHall" unique_id=1493123179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 51, -14.5)
+shape = SubResource("BoxShape3D_sk5k4")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="LevelGeometry/TutorialHall/Wall4" unique_id=1208757755]
+mesh = SubResource("BoxMesh_oc4kc")
+
+[node name="MapBounds" type="StaticBody3D" parent="LevelGeometry" unique_id=667490265]
+metadata/_edit_group_ = true
+metadata/_edit_lock_ = true
+
+[node name="Y-" type="CollisionShape3D" parent="LevelGeometry/MapBounds" unique_id=2051175987]
+shape = SubResource("BoxShape3D_3xd07")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/MapBounds/Y-" unique_id=386840555]
+mesh = SubResource("BoxMesh_ksju7")
+
+[node name="Y+" type="CollisionShape3D" parent="LevelGeometry/MapBounds" unique_id=19763809]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 100, 0)
+shape = SubResource("BoxShape3D_3xd07")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/MapBounds/Y+" unique_id=1454606078]
+mesh = SubResource("BoxMesh_ksju7")
+
+[node name="Z+" type="CollisionShape3D" parent="LevelGeometry/MapBounds" unique_id=339398971]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 100, 100)
+shape = SubResource("BoxShape3D_3xd07")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/MapBounds/Z+" unique_id=1922593313]
+mesh = SubResource("BoxMesh_ksju7")
+
+[node name="Z-" type="CollisionShape3D" parent="LevelGeometry/MapBounds" unique_id=2033188039]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 100, -100)
+shape = SubResource("BoxShape3D_3xd07")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/MapBounds/Z-" unique_id=635307866]
+mesh = SubResource("BoxMesh_ksju7")
+
+[node name="X+" type="CollisionShape3D" parent="LevelGeometry/MapBounds" unique_id=1267717692]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 100, 100, 0)
+shape = SubResource("BoxShape3D_3xd07")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/MapBounds/X+" unique_id=450654220]
+mesh = SubResource("BoxMesh_ksju7")
+
+[node name="X-" type="CollisionShape3D" parent="LevelGeometry/MapBounds" unique_id=632798924]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -100, 100, 0)
+shape = SubResource("BoxShape3D_3xd07")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/MapBounds/X-" unique_id=1387415127]
+mesh = SubResource("BoxMesh_ksju7")
+
+[node name="MapSpheres" type="StaticBody3D" parent="LevelGeometry" unique_id=64121299]
+metadata/_edit_group_ = true
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LevelGeometry/MapSpheres" unique_id=1580436741]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.509651, -13.260017, 165.35197)
+shape = SubResource("SphereShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/MapSpheres/CollisionShape3D" unique_id=654572853]
+mesh = SubResource("SphereMesh_dwbtc")
+
+[node name="CollisionShape3D10" type="CollisionShape3D" parent="LevelGeometry/MapSpheres" unique_id=237728157]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.596333, -88.38487, 27.358475)
+shape = SubResource("SphereShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/MapSpheres/CollisionShape3D10" unique_id=238334215]
+mesh = SubResource("SphereMesh_dwbtc")
+
+[node name="CollisionShape3D11" type="CollisionShape3D" parent="LevelGeometry/MapSpheres" unique_id=1060801663]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.48196, -88.38487, 63.864826)
+shape = SubResource("SphereShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/MapSpheres/CollisionShape3D11" unique_id=1701414136]
+mesh = SubResource("SphereMesh_dwbtc")
+
+[node name="CollisionShape3D12" type="CollisionShape3D" parent="LevelGeometry/MapSpheres" unique_id=2079115263]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.837814, -88.38487, 53.11882)
+shape = SubResource("SphereShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/MapSpheres/CollisionShape3D12" unique_id=349258863]
+mesh = SubResource("SphereMesh_dwbtc")
+
+[node name="CollisionShape3D13" type="CollisionShape3D" parent="LevelGeometry/MapSpheres" unique_id=1148373563]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.837814, -88.38487, -23.725708)
+shape = SubResource("SphereShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/MapSpheres/CollisionShape3D13" unique_id=1856502334]
+mesh = SubResource("SphereMesh_dwbtc")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="LevelGeometry/MapSpheres" unique_id=3748618]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 97.45285, 112.09133, 128.57593)
+shape = SubResource("SphereShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/MapSpheres/CollisionShape3D2" unique_id=800819199]
+mesh = SubResource("SphereMesh_dwbtc")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="LevelGeometry/MapSpheres" unique_id=2072024211]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 162.1751, 91.777115, -7.365364)
+shape = SubResource("SphereShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/MapSpheres/CollisionShape3D3" unique_id=1796264295]
+mesh = SubResource("SphereMesh_dwbtc")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="LevelGeometry/MapSpheres" unique_id=560426348]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 140.1759, 15.758392, -134.96025)
+shape = SubResource("SphereShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/MapSpheres/CollisionShape3D4" unique_id=2078661172]
+mesh = SubResource("SphereMesh_dwbtc")
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="LevelGeometry/MapSpheres" unique_id=1963955179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.477509, 99.09071, -159.26917)
+shape = SubResource("SphereShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/MapSpheres/CollisionShape3D5" unique_id=1486859346]
+mesh = SubResource("SphereMesh_dwbtc")
+
+[node name="CollisionShape3D6" type="CollisionShape3D" parent="LevelGeometry/MapSpheres" unique_id=93641917]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -158.69185, 99.09071, 51.623642)
+shape = SubResource("SphereShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/MapSpheres/CollisionShape3D6" unique_id=1900204547]
+mesh = SubResource("SphereMesh_dwbtc")
+
+[node name="CollisionShape3D8" type="CollisionShape3D" parent="LevelGeometry/MapSpheres" unique_id=1001835566]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -109.17061, -39.30237, -21.259949)
+shape = SubResource("SphereShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/MapSpheres/CollisionShape3D8" unique_id=1973268373]
+mesh = SubResource("SphereMesh_dwbtc")
+
+[node name="CollisionShape3D9" type="CollisionShape3D" parent="LevelGeometry/MapSpheres" unique_id=324634267]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9804382, -73.57174, -64.09787)
+shape = SubResource("SphereShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/MapSpheres/CollisionShape3D9" unique_id=217220886]
+mesh = SubResource("SphereMesh_dwbtc")
+
+[node name="CollisionShape3D7" type="CollisionShape3D" parent="LevelGeometry/MapSpheres" unique_id=1848776637]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59.657887, 158.86143, 51.623642)
+shape = SubResource("SphereShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/MapSpheres/CollisionShape3D7" unique_id=1470713822]
+mesh = SubResource("SphereMesh_dwbtc")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="LevelGeometry" unique_id=1857567179]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=339665227]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.151004, 51.173275, -12.30761)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D" unique_id=1896971963]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=5081324]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.454716, 44.832676, 3.9596386)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D2" unique_id=902540134]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1779610079]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.413614, 32.470295, 3.9596386)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D3" unique_id=1218271244]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=159672311]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.0553837, 49.212673, 11.636151)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D4" unique_id=1629861668]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1589418675]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.779648, 42.601555, 22.992252)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D5" unique_id=2110282645]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D6" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=60289802]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.472403, 30.217445, 29.725967)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D6" unique_id=613290420]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D7" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1635169852]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.615438, 64.12311, 2.965291)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D7" unique_id=1720080941]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D8" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1975437846]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.263638, 89.06715, -67.85775)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D8" unique_id=632679485]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D69" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1482010677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.077015, 73.45144, -84.03983)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D69" unique_id=2048288283]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D9" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=723844699]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.99683, 85.80235, -51.5905)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D9" unique_id=1328353952]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D10" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=368983136]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.00103, 73.43997, -51.5905)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D10" unique_id=2028189241]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D31" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=242093183]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2097855, 80.98196, -60.24284)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D31" unique_id=1456927283]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D11" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=608917067]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.35926, 92.59109, -44.591805)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D11" unique_id=1311976621]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D12" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1631815350]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.166122, 71.18712, -31.74002)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D12" unique_id=123264331]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D13" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=371754718]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.54548, 79.41398, -65.142006)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D13" unique_id=1500868641]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D65" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1961750333]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -77.7854, 85.80235, -49.69407)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D65" unique_id=1873216835]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D66" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=617598027]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -55.998352, 80.98196, -60.24284)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D66" unique_id=1938281900]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D68" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=441279932]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -71.79266, 84.27144, -69.281006)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D68" unique_id=1448511554]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D67" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1829383185]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -84.334045, 79.41398, -78.058235)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D67" unique_id=56797525]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D26" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1757718408]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.545858, 63.206734, -59.724087)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D26" unique_id=354884796]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D27" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1387512551]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7209492, 56.866142, -43.456837)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D27" unique_id=918557945]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D28" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=2133198409]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.283251, 75.490944, -43.456837)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D28" unique_id=348914544]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D29" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1113238221]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.641481, 63.654877, -36.458145)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D29" unique_id=324348728]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D40" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1189099255]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.986538, 75.4574, -21.746956)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D40" unique_id=800831853]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D41" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1927638022]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.585289, 78.783485, -17.495853)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D41" unique_id=1601077501]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D42" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=2012156194]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1543288, 65.168045, -31.69103)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D42" unique_id=815436510]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D43" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1041961939]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1543288, 67.45303, -14.946231)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D43" unique_id=178447040]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D30" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=749299695]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8277016, 50.477768, -57.008343)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D30" unique_id=988053920]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D14" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=616514042]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65.47589, 58.664017, 36.811405)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D14" unique_id=697852040]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D15" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1130280143]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.21991, 43.31409, 48.361313)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D15" unique_id=39477919]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D16" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1086838416]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.672897, 39.961044, 41.607124)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D16" unique_id=814195960]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D17" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1925495836]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.66401, 55.75436, 47.558098)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D17" unique_id=1610135703]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D18" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1176504656]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.66945, 37.70819, 59.16867)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D18" unique_id=864132286]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D19" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1603875680]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.430687, 45.93505, 28.055618)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D19" unique_id=1612387241]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D20" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1559600844]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.744179, 60.61565, -22.000685)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D20" unique_id=767160287]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D54" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1167298373]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.247267, 48.30402, -43.456837)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D54" unique_id=312240771]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D55" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=157769334]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51.609695, 63.654877, -36.458145)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D55" unique_id=2007510819]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D56" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=483322154]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.50055, 56.68853, -25.194237)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D56" unique_id=2114238144]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D57" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1030787913]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.80132, 52.36683, -56.036842)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D57" unique_id=711769085]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D70" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=8964696]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -77.826935, 43.10857, -60.824165)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D70" unique_id=824102765]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D71" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1097460589]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50.206673, 35.128185, -88.80823)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D71" unique_id=1583224657]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D72" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=707154813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50.181118, 35.57633, -65.54229)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D72" unique_id=1856279941]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D73" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=450684928]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.488514, 22.39922, -86.09248)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D73" unique_id=1133177438]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D74" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=930881956]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -65.90808, 28.787594, -72.540985)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D74" unique_id=1130253374]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D75" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=487781980]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.27051, 35.57633, -65.54229)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D75" unique_id=1046649960]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D176" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=6455157]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.47938, 42.588493, -46.39947)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D176" unique_id=1283178248]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D179" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=624362091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.064661, 31.31277, -32.283684)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D179" unique_id=280073052]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D180" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=811247717]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4760017, 39.743336, -32.445362)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D180" unique_id=1225541069]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D177" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1113022623]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.541102, 43.10857, -49.893288)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D177" unique_id=2138247661]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D178" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=540306850]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.559822, 35.57633, -65.54229)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D178" unique_id=1768826838]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D76" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=19670733]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -78.46213, 24.28828, -85.12099)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D76" unique_id=509387894]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D58" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=452323139]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56.712395, 60.61565, -22.000685)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D58" unique_id=636638091]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D32" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1619653729]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.103525, 65.156296, -7.781725)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D32" unique_id=808223096]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D33" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1184904743]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.740547, 54.96576, 4.774704)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D33" unique_id=321287674]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D21" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1045053845]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.86882, 59.768494, -2.968071)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D21" unique_id=934598485]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D22" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1971847259]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.176065, 46.00042, 3.765644)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D22" unique_id=367246535]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D23" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1808349092]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.975571, 49.937664, 19.914442)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D23" unique_id=1645358931]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D34" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=244096449]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.355026, 57.28771, 19.914442)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D34" unique_id=76640441]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D35" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1049591591]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.749447, 70.838905, 12.831585)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D35" unique_id=678872713]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D36" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=251362130]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.288258, 70.838905, -2.2133255)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D36" unique_id=117388111]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D37" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1702906298]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.541391, 70.838905, -22.135815)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D37" unique_id=574771706]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D38" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=512412213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.678566, 70.8389, -18.200628)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D38" unique_id=487361788]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D39" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=844243813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56.243652, 8.849478, 90.77397)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D39" unique_id=1836518049]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D24" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1161892130]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.984459, 71.53734, 21.597775)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D24" unique_id=1872142025]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D25" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1517033946]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7822189, 61.718025, 2.095295)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D25" unique_id=299769203]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D44" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=720446600]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.26165, 16.49868, 72.232025)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D44" unique_id=41614406]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D45" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1380370726]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7015953, 37.96273, 33.13369)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D45" unique_id=1657828048]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D46" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=406916359]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.42056, 38.99592, 22.386675)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D46" unique_id=1376144219]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D47" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1153118540]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.05758, 28.805382, 34.943104)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D47" unique_id=954186522]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D48" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=441898283]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64.18585, 33.608116, 27.200329)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D48" unique_id=1294044279]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D49" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=716794878]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -49.4931, 19.840042, 33.934044)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D49" unique_id=1508946843]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D50" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1535027350]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.292603, 23.777287, 50.082844)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D50" unique_id=1005663692]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D51" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=2011508044]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51.67206, 31.12733, 50.082844)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D51" unique_id=5681922]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D59" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=212915183]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60.410206, 67.05856, -61.959194)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D59" unique_id=1015116761]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D60" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1034318998]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -55.047226, 84.15609, -31.739319)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D60" unique_id=2008401367]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D104" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1182704554]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67.952866, 89.731224, -28.502117)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D104" unique_id=2124884434]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D87" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=37691314]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.060915, 61.545776, 71.28358)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D87" unique_id=1165441806]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D88" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=2095312478]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.32772, 58.280983, 87.55083)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D88" unique_id=1530266579]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D89" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=382916475]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.11477, 53.460587, 78.89848)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D89" unique_id=177197484]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D90" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=547256794]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.965292, 65.06972, 94.54952)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D90" unique_id=152742605]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D91" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=472407271]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.779072, 51.89261, 73.99932)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D91" unique_id=559838843]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D92" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=259989023]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.460848, 58.280983, 87.55083)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D92" unique_id=594398338]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D93" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1428297502]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3262005, 53.460587, 78.89848)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D93" unique_id=355344581]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D94" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=977903715]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.468111, 56.75007, 69.86032)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D94" unique_id=461878468]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D95" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=605078963]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.009493, 51.89261, 61.08309)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D95" unique_id=1480358376]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D96" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=2020642008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.1649, 56.63472, 89.73856)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D96" unique_id=1468989788]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D79" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=772693522]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.781822, 44.474438, -60.91308)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D79" unique_id=1968725829]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D80" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=478224643]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55.968445, 28.85873, -77.09516)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D80" unique_id=2029540042]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D81" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=475785023]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75.04863, 41.209644, -44.64583)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D81" unique_id=257384516]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D82" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1843386139]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68.499985, 34.82127, -58.197334)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D82" unique_id=957649688]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D83" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=778428447]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.047108, 36.389248, -53.29817)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D83" unique_id=785999086]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D147" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1827201574]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.33904, 28.871075, 28.310612)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D147" unique_id=1240261115]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D148" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1261894727]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75.356415, 8.468954, 10.363793)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D148" unique_id=816218230]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D152" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=564259443]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.69865, 11.522644, 23.873621)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D152" unique_id=527624252]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D149" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=464445601]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 88.60585, 25.606281, 44.57786)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D149" unique_id=1462805583]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D173" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1368416117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82.62047, 18.939909, 58.097973)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D173" unique_id=1542763861]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D150" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=367205613]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82.057205, 19.217907, 31.026356)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D150" unique_id=158293438]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D151" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1181223046]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55.60433, 20.785885, 35.92552)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D151" unique_id=1186474625]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D84" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1540405038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.252796, 39.67873, -62.336334)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D84" unique_id=1992863725]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D85" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1927484687]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.711414, 34.82127, -71.11356)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D85" unique_id=965940858]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D86" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1291514297]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.998234, 39.56338, -42.45809)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D86" unique_id=883611938]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D97" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1067522106]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.781822, 44.474438, -5.350606)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D97" unique_id=497095720]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D98" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=891297764]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55.968445, 28.85873, -28.80089)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D98" unique_id=1925029542]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D99" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=574864560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75.04863, 41.209644, 3.6484432)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D99" unique_id=1429138589]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D169" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1338394651]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.415512, 82.4434, -68.275116)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D169" unique_id=1868998900]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D170" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=783639584]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68.68232, 79.178604, -52.007866)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D170" unique_id=1943576858]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D171" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=220297696]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.133675, 72.79023, -65.55937)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D171" unique_id=1477040732]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D172" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1840974421]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 83.071205, 94.78197, -80.470726)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D172" unique_id=131662480]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D100" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=544298708]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68.499985, 34.82127, -9.903063)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D100" unique_id=1445971983]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D101" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=2075284987]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.047108, 28.580044, -14.47411)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D101" unique_id=121597587]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D102" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=574955739]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.252796, 39.67873, -14.042063)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D102" unique_id=1103036045]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D103" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1842173537]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.998234, 39.56338, 5.8361797)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D103" unique_id=1499304157]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D61" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1990190918]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -86.1755, 61.670765, -57.14554)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D61" unique_id=91865226]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D62" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=624191029]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -71.48274, 47.90269, -48.97479)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D62" unique_id=1019829946]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D105" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1213348834]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -83.05619, 74.59534, -40.35837)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D105" unique_id=1245112956]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D123" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1504477597]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.701042, 16.603737, 7.9141273)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D123" unique_id=681450813]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D124" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=725864208]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.080517, 23.667747, -14.316177)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D124" unique_id=2102458013]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D125" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=642564664]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.398424, 18.910236, -6.5116463)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D125" unique_id=1147096834]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D126" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1547994739]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.500317, 22.236324, -15.652866)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D126" unique_id=1688274447]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D127" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=312098337]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.239935, 19.933662, 2.4776115)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D127" unique_id=326991912]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D128" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=854066106]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65.47589, 25.93522, 9.809685)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D128" unique_id=860173154]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D129" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=2066315308]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.66401, 20.520084, 20.556377)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D129" unique_id=1635091730]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D130" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=321440227]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.98208, 17.636925, 9.642117)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D130" unique_id=2082642587]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D131" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=245192521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3361588, 23.319534, 30.255428)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D131" unique_id=1357530487]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D132" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=671565300]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.202652, 23.319534, 15.210518)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D132" unique_id=444515909]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D133" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1216551237]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.627, 14.291744, -4.7119713)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D133" unique_id=1859579571]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D134" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1972605858]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70.764175, 14.291737, -0.7767849)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D134" unique_id=1267510302]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D153" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1883078928]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70.764175, 7.6472588, -24.331745)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D153" unique_id=1619120339]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D154" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=583543555]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82.37834, 11.713357, -14.549229)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D154" unique_id=334773292]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D155" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=135081778]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.958195, 7.399556, -5.041458)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D155" unique_id=268498466]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D163" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=816992056]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64.16608, 52.95675, -26.542048)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D163" unique_id=1796825640]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D164" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=937950834]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.856773, 73.06784, -51.37995)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D164" unique_id=1913053197]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D165" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=218997177]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.510708, 61.09153, -28.991713)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D165" unique_id=2006553619]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D166" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=332498901]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.0496, 64.421455, -34.42823)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D166" unique_id=49517717]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D167" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1506311601]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.436665, 58.779537, -41.617813)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D167" unique_id=1770534481]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D168" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1756072016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.76786, 51.88735, -41.947296)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D168" unique_id=187455717]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D156" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=503265109]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82.7202, 7.399555, -36.062874)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D156" unique_id=558588109]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D135" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=520123076]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.101147, 14.990177, 39.021618)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D135" unique_id=1236579939]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D136" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=290398926]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.060915, 26.3115, 44.281857)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D136" unique_id=1397805478]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D137" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1160386286]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.32772, 23.046707, 60.549107)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D137" unique_id=1821355821]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D138" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=899694522]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.11477, 18.22631, 51.896763)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D138" unique_id=640506566]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D145" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=2004067625]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.76331, 14.171288, 39.2385)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D145" unique_id=2084125528]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D146" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1732999781]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.81075, 20.754288, 24.583916)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D146" unique_id=976001306]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D139" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=172111997]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.965292, 15.711601, 67.547806)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D139" unique_id=1539361402]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D140" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1895031011]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.460848, 17.950657, 60.549107)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D140" unique_id=1865765370]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D141" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1113994469]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3262005, 13.13026, 51.896763)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D141" unique_id=928748580]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D142" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1958027033]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.468111, 21.515793, 42.8586)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D142" unique_id=1358735332]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D143" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=351342565]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.1649, 16.304394, 62.736843)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D143" unique_id=2136417423]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D144" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1138490104]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.77757645, 27.075966, -22.934528)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D144" unique_id=237547542]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D106" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=799202211]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -91.404755, 93.15753, -36.679745)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D106" unique_id=675856891]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D157" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=679666911]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54.264526, 89.06715, 6.529333)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D157" unique_id=235098700]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D158" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1066027711]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.742762, 85.80235, 24.693014)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D158" unique_id=898807338]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D159" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=683322441]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.529808, 80.98196, 14.144243)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D159" unique_id=1556076240]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D160" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1626308370]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.735498, 84.27144, 5.106077)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D160" unique_id=1081137932]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D161" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=354659121]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.194117, 79.41398, -3.671152)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D161" unique_id=1262975934]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D162" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=357353931]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1234074, 93.15753, 37.707336)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D162" unique_id=716211326]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D107" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=564312851]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -76.712, 79.38946, -28.508995)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D107" unique_id=1304412235]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D108" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1215090882]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -77.7854, 17.75446, 49.988106)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D108" unique_id=1895803390]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D109" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=590740499]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -83.05619, 6.5474434, 59.323803)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D109" unique_id=220948302]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D110" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=933302795]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -91.404755, 25.109638, 63.00243)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D110" unique_id=1418493026]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D111" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1879692466]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -76.712, 11.341564, 71.17318)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D111" unique_id=2100450027]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D63" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=474174208]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -58.28225, 44.235153, -34.263023)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D63" unique_id=536358276]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D64" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1715284258]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -73.661705, 59.18998, -34.263023)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D64" unique_id=30731125]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D52" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=661897495]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.476566, 38.831635, 49.690998)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D52" unique_id=972249899]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D77" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=165491701]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.42056, 26.60418, -22.946365)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D77" unique_id=1975353827]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D78" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=71469201]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.301493, 32.98522, 6.433133)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D78" unique_id=322888470]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D53" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=751407757]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.534815, 35.557648, 32.263695)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D53" unique_id=678594640]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D174" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=741945782]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.534815, 53.33665, 36.534595)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D174" unique_id=1061107490]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D175" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=206585626]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.7038765, 51.443565, 36.534595)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D175" unique_id=90157789]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D117" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=952303619]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.752392, 34.379215, 58.143574)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D117" unique_id=1144532825]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D118" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=939594412]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9564638, 40.1323, 51.28213)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D118" unique_id=1795683890]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D119" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1655051803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.479056, 31.166962, 50.27307)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D119" unique_id=1240753867]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D120" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1248569028]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2785597, 35.104206, 66.421875)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D120" unique_id=320487988]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D121" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1184823063]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.537477, 50.158554, 66.03003)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D121" unique_id=1221606906]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D122" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=416853009]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.479228, 46.884567, 48.602722)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D122" unique_id=636942371]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D112" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1111153739]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59.310932, 37.2587, 66.34979)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D112" unique_id=676236559]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D113" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1552966299]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75.74645, 28.293362, 65.34073)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D113" unique_id=1379590788]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D114" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1545571675]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62.545956, 32.230606, 81.48953)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D114" unique_id=1654918495]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D115" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1494139922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -77.925415, 39.58065, 81.48953)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D115" unique_id=206453674]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="CollisionShape3D116" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1642548436]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.78817, 44.010967, 63.670383)
+shape = SubResource("BoxShape3D_jq8tk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D116" unique_id=1874461534]
+mesh = SubResource("BoxMesh_6fhyq")
+
+[node name="Spawners" type="Node3D" parent="." unique_id=14396987]
+
+[node name="BlahajSpawner1" parent="Spawners" unique_id=1701562457 instance=ExtResource("2_6iamk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.117275, 16.636452, 0)
+enemy_scene = ExtResource("3_nsrm0")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="BlahajSpawner2" parent="Spawners" unique_id=1007338096 instance=ExtResource("2_6iamk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.936752, 38.49313, -6.033634)
+enemy_scene = ExtResource("3_nsrm0")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="BlahajSpawner3" parent="Spawners" unique_id=2010884936 instance=ExtResource("2_6iamk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.936752, 38.49313, -70.29189)
+enemy_scene = ExtResource("3_nsrm0")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="BlahajSpawner4" parent="Spawners" unique_id=718969048 instance=ExtResource("2_6iamk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7477798, 38.49313, -59.90896)
+enemy_scene = ExtResource("3_nsrm0")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="BlahajSpawner5" parent="Spawners" unique_id=2086130611 instance=ExtResource("2_6iamk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7477798, 48.995197, -34.88408)
+enemy_scene = ExtResource("3_nsrm0")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="BlahajSpawner6" parent="Spawners" unique_id=1699937318 instance=ExtResource("2_6iamk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.742165, 36.83959, -21.202206)
+enemy_scene = ExtResource("3_nsrm0")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="BlahajSpawner7" parent="Spawners" unique_id=1219287027 instance=ExtResource("2_6iamk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.742165, 65.853134, -21.202206)
+enemy_scene = ExtResource("3_nsrm0")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="BlahajSpawner8" parent="Spawners" unique_id=917876418 instance=ExtResource("2_6iamk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -53.50343, 43.494823, 40.446472)
+enemy_scene = ExtResource("3_nsrm0")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="BlahajSpawner9" parent="Spawners" unique_id=1899008445 instance=ExtResource("2_6iamk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.078686, 23.822842, 66.09584)
+enemy_scene = ExtResource("3_nsrm0")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="BlahajSpawner10" parent="Spawners" unique_id=136392447 instance=ExtResource("2_6iamk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.637749, 23.227924, 54.736706)
+enemy_scene = ExtResource("3_nsrm0")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="BlahajSpawner11" parent="Spawners" unique_id=959692954 instance=ExtResource("2_6iamk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.01163, 23.227924, 46.986664)
+enemy_scene = ExtResource("3_nsrm0")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="BlahajSpawner12" parent="Spawners" unique_id=622480369 instance=ExtResource("2_6iamk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.548332, 55.812904, 23.796139)
+enemy_scene = ExtResource("3_nsrm0")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="BlahajSpawner13" parent="Spawners" unique_id=538130570 instance=ExtResource("2_6iamk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.904325, 86.69992, 16.424719)
+enemy_scene = ExtResource("3_nsrm0")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="BlahajSpawner14" parent="Spawners" unique_id=819771705 instance=ExtResource("2_6iamk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.399641, 86.69992, -27.69355)
+enemy_scene = ExtResource("3_nsrm0")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="EyeSpawner1" parent="Spawners" unique_id=159454318 instance=ExtResource("2_6iamk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.7576, 86.69992, -27.69355)
+enemy_scene = ExtResource("4_x42e6")
+max_spawns = 5
+min_player_dist = 25.0
+max_player_dist = 60.0
+
+[node name="EyeSpawner2" parent="Spawners" unique_id=789696852 instance=ExtResource("2_6iamk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.82573, 86.69992, -6.620158)
+enemy_scene = ExtResource("4_x42e6")
+max_spawns = 5
+min_player_dist = 25.0
+max_player_dist = 60.0
+
+[node name="EyeSpawner3" parent="Spawners" unique_id=437120182 instance=ExtResource("2_6iamk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.456692, 46.798233, -2.7338927)
+enemy_scene = ExtResource("4_x42e6")
+max_spawns = 5
+min_player_dist = 25.0
+max_player_dist = 60.0
+
+[node name="EyeSpawner4" parent="Spawners" unique_id=511423631 instance=ExtResource("2_6iamk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.994896, 46.798233, 50.721287)
+enemy_scene = ExtResource("4_x42e6")
+max_spawns = 5
+min_player_dist = 25.0
+max_player_dist = 60.0
+
+[node name="EyeSpawner5" parent="Spawners" unique_id=648097705 instance=ExtResource("2_6iamk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64.53801, 46.798233, -2.8293877)
+enemy_scene = ExtResource("4_x42e6")
+max_spawns = 5
+min_player_dist = 25.0
+max_player_dist = 60.0
+
+[node name="EyeSpawner6" parent="Spawners" unique_id=226473961 instance=ExtResource("2_6iamk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.934576, 57.898834, -7.487769)
+enemy_scene = ExtResource("4_x42e6")
+max_spawns = 5
+min_player_dist = 25.0
+max_player_dist = 60.0
+
+[node name="EyeSpawner7" parent="Spawners" unique_id=1098703842 instance=ExtResource("2_6iamk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.47644, 50.33168, -22.94685)
+enemy_scene = ExtResource("4_x42e6")
+max_spawns = 5
+min_player_dist = 25.0
+max_player_dist = 60.0
+
+[node name="EyeSpawner8" parent="Spawners" unique_id=1485697221 instance=ExtResource("2_6iamk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.47644, 32.101593, 60.113888)
+enemy_scene = ExtResource("4_x42e6")
+max_spawns = 5
+min_player_dist = 25.0
+max_player_dist = 60.0
+
+[node name="Tutorial" type="Node3D" parent="." unique_id=107524421]
+
+[node name="Label3D" type="Label3D" parent="Tutorial" unique_id=1976427734]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 50.5, -12)
+pixel_size = 0.007
+billboard = 2
+text = "Find all 5 keys and don't die :P"
+
+[node name="Label3D3" type="Label3D" parent="Tutorial" unique_id=833944801]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 50.5, -5)
+pixel_size = 0.007
+billboard = 2
+text = "Keys are scattered around the level
+Some may only be visible when it gets HOT
+Kill enemies to make it hotter"
+
+[node name="Label3D2" type="Label3D" parent="Tutorial" unique_id=706048442]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34191716, 50.5, -13.99)
+pixel_size = 0.01
+text = "Attack
+Grapple"
+horizontal_alignment = 0
+
+[node name="Sprite3D" type="Sprite3D" parent="Tutorial" unique_id=1254212641]
+transform = Transform3D(0.035, 0, 0, 0, 0.035, 0, 0, 0, 0.035, 0, 50.7, -13.99)
+texture = ExtResource("2_nsrm0")
+
+[node name="Sprite3D2" type="Sprite3D" parent="Tutorial" unique_id=1486022693]
+transform = Transform3D(0.035, 0, 0, 0, 0.035, 0, 0, 0, 0.035, 0, 50.24506, -13.99)
+texture = ExtResource("3_x42e6")
+
+[node name="Key" parent="." unique_id=976174367 instance=ExtResource("10_qxy0u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6194348, 50.406532, -11.174278)
