@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://cbv21xrfpaomg" path="res://scenes/key.tscn" id="10_qxy0u"]
 [ext_resource type="PackedScene" uid="uid://bjbuqxxvy47kp" path="res://scenes/next_level.tscn" id="11_iav0o"]
 [ext_resource type="PackedScene" uid="uid://gcn8je72ormi" path="res://scenes/main_menu.tscn" id="12_dnkej"]
+[ext_resource type="PackedScene" uid="uid://sdadtr6r8t6p" path="res://scenes/enemies/birdeye.tscn" id="13_dnkej"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_6iamk"]
 size = Vector3(10, 1, 20)
@@ -1865,6 +1866,14 @@ max_player_dist = 60.0
 [node name="EyeSpawner8" parent="Spawners" unique_id=1485697221 instance=ExtResource("2_6iamk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.47644, 32.101593, 60.113888)
 enemy_scene = ExtResource("4_x42e6")
+max_spawns = 5
+min_player_dist = 40.0
+max_player_dist = 60.0
+
+[node name="BirdEyeSpawner" parent="Spawners" unique_id=1414839283 instance=ExtResource("2_6iamk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.068024, 32.101593, 60.113888)
+enemy_scene = ExtResource("13_dnkej")
+spawn_interval = 4.0
 max_spawns = 5
 min_player_dist = 40.0
 max_player_dist = 60.0

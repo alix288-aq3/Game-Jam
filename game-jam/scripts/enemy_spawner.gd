@@ -11,6 +11,8 @@ extends Marker3D
 @onready var timer: Timer = $Timer
 @onready var enemy_parent_node: Node3D = get_tree().current_scene.get_node("BaseLevelNode/Enemies")
 @onready var player: Node3D = get_tree().current_scene.get_node("BaseLevelNode/Player")
+@onready var ui: Control = get_tree().current_scene.get_node("BaseLevelNode/UI")
+
 var spawned: int = 0
 
 func _ready() -> void:
@@ -29,6 +31,9 @@ func set_collision_disable(node, collision_disable):
 		set_collision_disable(child, collision_disable)
 
 func spawn_enemy():
+	if enemy_scene == load("res://scenes/enemies/birdeye.tscn"):
+		if ui.chaos != 11:
+			return
 	var enemy = enemy_scene.instantiate()
 	set_collision_disable(enemy, true)
 	enemy_parent_node.add_child(enemy)
