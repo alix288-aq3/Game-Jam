@@ -1,7 +1,20 @@
-[gd_resource type="StandardMaterial3D" format=3 uid="uid://cwke2jcl43arc"]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cwke2jcl43arc"]
 
 [ext_resource type="Texture2D" uid="uid://bw4edm4iss3ap" path="res://assets/ground.webp" id="1_7j3mk"]
+[ext_resource type="Shader" uid="uid://cuijec6xnyord" path="res://shaders/wobble.gdshader" id="1_dhl3a"]
 
 [resource]
-albedo_texture = ExtResource("1_7j3mk")
-uv1_scale = Vector3(2, 2, 2)
+render_priority = 0
+shader = ExtResource("1_dhl3a")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/texture_albedo = ExtResource("1_7j3mk")
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 0.0
+shader_parameter/roughness = 0.0
+shader_parameter/metallic_texture_channel = Vector4(1, 0, 0, 0)
+shader_parameter/specular = 0.0
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(2, 2, 2)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(1, 1, 1)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)

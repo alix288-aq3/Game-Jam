@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://blxwvkdnyyadi"]
+
+[ext_resource type="PackedScene" uid="uid://t46hshy42em8" path="res://scenes/base_level_node.tscn" id="1_jbqir"]
+[ext_resource type="Material" uid="uid://cknf7b2agilar" path="res://materials/wall_material_static.tres" id="2_yautc"]
+[ext_resource type="PackedScene" uid="uid://sdadtr6r8t6p" path="res://scenes/enemies/birdeye.tscn" id="3_fr1um"]
+[ext_resource type="PackedScene" uid="uid://smj24h6pqegq" path="res://scenes/enemy_spawner.tscn" id="3_v45ci"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3xd07"]
+size = Vector3(25, 1, 25)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jq8tk"]
+size = Vector3(25, 1, 25)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yautc"]
+size = Vector3(8, 12, 10)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fr1um"]
+size = Vector3(8, 12, 10)
+
+[node name="TestLevel" type="Node3D" unique_id=1569583160]
+
+[node name="BaseLevelNode" parent="." unique_id=1538832259 instance=ExtResource("1_jbqir")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0759664, 0)
+
+[node name="LevelGeometry" type="Node3D" parent="." unique_id=773436478]
+metadata/_edit_lock_ = true
+metadata/_edit_group_ = true
+
+[node name="StaticBody3D" type="StaticBody3D" parent="LevelGeometry" unique_id=993237000]
+
+[node name="Floor" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=643394345]
+shape = SubResource("BoxShape3D_3xd07")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/Floor" unique_id=292681262]
+mesh = SubResource("BoxMesh_jq8tk")
+
+[node name="Box" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1260462621]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.870972, 12.698891, 0.9832907)
+shape = SubResource("BoxShape3D_yautc")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/Box" unique_id=794933840]
+material_override = ExtResource("2_yautc")
+mesh = SubResource("BoxMesh_fr1um")
+
+[node name="EnemySpawner" parent="." unique_id=1701562457 instance=ExtResource("3_v45ci")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.38929, 4.4960766, -0.5515747)
+enemy_scene = ExtResource("3_fr1um")
