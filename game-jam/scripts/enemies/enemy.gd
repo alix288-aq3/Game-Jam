@@ -22,6 +22,9 @@ func move(delta) -> void:
 func update_enemy_health(amount: float) -> void:
 	enemy_health -= amount
 	sprite.offset.y = 20
+	sprite.modulate = Color.BLACK
+	await get_tree().create_timer(0.1).timeout
+	sprite.modulate = Color.WHITE
 	if sprite.offset.y == 0:
 		timer.timeout.connect(_on_timer_timeout)
 	timer.start(0.1)

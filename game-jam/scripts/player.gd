@@ -37,9 +37,10 @@ var max_health: float = 20
 var damage: float = 1.0
 var attack_cooldown = 0.2
 var can_attack := true
-enum weapons {HAND, GUN, TNT}
+enum weapons {HAND, GUN, TNT, LASER}
 var weapon = weapons.HAND
 var enemies_killed: int = 0
+var using_laser: bool = false
 
 var keys: int = 0
 
@@ -54,6 +55,9 @@ func change_weapon():
 			weapon = weapons.TNT
 			anim = "switch_tnt"
 		weapons.TNT:
+			weapon = weapons.LASER
+			anim = "switch_laser"
+		weapons.LASER:
 			weapon = weapons.HAND
 			anim = "switch_hand"
 	weapon_changed.emit(anim, reverse)
@@ -75,8 +79,13 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("grapple"):
 		grapple()
 	if event.is_action_pressed("shoot"):
-		attack()
-	
+		if weapon == weapons.LASER:
+			using_laser = true
+			player_attack.emit("laser_gun")
+		else:
+			attack()
+	if event.is_action_released("shoot"):
+		using_laser = false
 	# DEBUG BINDS
 	if OS.is_debug_build():
 		if event.is_action_pressed("debug_switch_weapons"):
@@ -114,6 +123,9 @@ func rotate_camera(movement: Vector2) -> void:
 	camera.rotate_object_local(Vector3(1,0,0), -camera_rotation.y)
 
 func _physics_process(delta: float) -> void:
+	if using_laser:
+		attack()
+	
 	var grapple_colliding = raycast.is_colliding()
 	var grapple_collider = raycast.get_collider()
 	
@@ -192,7 +204,14 @@ func attack() -> void:
 				can_attack = false
 				attack_timer.start(attack_cooldown)
 				player_attack.emit("tnt")
-				
+			weapons.LASER:
+				attack_raycast.target_position = Vector3(0,0,-100)
+				can_attack = false
+				attack_timer.start(attack_cooldown)
+				if attack_raycast.is_colliding():
+					var collider = attack_raycast.get_collider()
+					if collider is Enemy:
+						collider.update_enemy_health(damage)
 
 func update_player_health(amount: float) -> void:
 	current_health -= amount

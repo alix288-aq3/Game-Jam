@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://hp12cwalnpol" path="res://assets/grap.png" id="3_p7vwb"]
 [ext_resource type="Texture2D" uid="uid://iapbppktoo7f" path="res://assets/knob.png" id="4_8dubc"]
 [ext_resource type="Texture2D" uid="uid://c51e1dj62q6xm" path="res://assets/attack/hand_punch.png" id="4_ktti3"]
+[ext_resource type="Texture2D" uid="uid://b1jutwlyc6y5s" path="res://assets/attack/laser_gun.png" id="5_h1mc3"]
 [ext_resource type="Script" uid="uid://kbmf8msss5bh" path="res://scripts/chaos_bar.gd" id="5_ktti3"]
 [ext_resource type="Texture2D" uid="uid://bk8hyx5lsfr2b" path="res://assets/dial.png" id="5_p7vwb"]
 [ext_resource type="Texture2D" uid="uid://cmeygrs4pkevq" path="res://assets/overlay.png" id="6_ktti3"]
@@ -94,6 +95,70 @@ tracks/4/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_f7tlh"]
+resource_name = "laser_gun"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("5_h1mc3"), ExtResource("5_h1mc3")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:flip_h")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.03, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.19198622, -0.040142573, 0.19198622]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.03, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-42.999996, 415), Vector2(-57, 362.99994), Vector2(-42.999996, 415)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1)]
 }
 
 [sub_resource type="Animation" id="Animation_cgfq5"]
@@ -276,7 +341,7 @@ tracks/4/keys = {
 "values": [false, false, true, true]
 }
 
-[sub_resource type="Animation" id="Animation_cof4p"]
+[sub_resource type="Animation" id="Animation_8k7j3"]
 resource_name = "switch_hand"
 length = 0.5
 tracks/0/type = "value"
@@ -286,10 +351,10 @@ tracks/0/path = NodePath(".:texture")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.26666668),
+"times": PackedFloat32Array(0, 0.27193812),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [ExtResource("6_qsv74"), ExtResource("4_ktti3")]
+"values": [ExtResource("5_h1mc3"), ExtResource("4_ktti3")]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -301,7 +366,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.24, 0.5),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector2(0, 390), Vector2(21, 627), Vector2(-26, 414)]
+"values": [Vector2(-43, 415), Vector2(21, 627), Vector2(-26, 414)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -313,7 +378,71 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0, 0.24, 0.5),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [0.0, 0.62831855, 0.0]
+"values": [0.19198621771937624, 0.62831855, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:scale")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.21, 0.26666668),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".:flip_h")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_cof4p"]
+resource_name = "switch_laser"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.26836),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("6_qsv74"), ExtResource("5_h1mc3")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.24, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 390), Vector2(21, 627), Vector2(-43, 415)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:rotation")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.24, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.62831855, 0.19198621771937624]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -471,10 +600,12 @@ tracks/4/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_7dvkv"]
 _data = {
 &"RESET": SubResource("Animation_ktti3"),
+&"laser_gun": SubResource("Animation_f7tlh"),
 &"punch": SubResource("Animation_cgfq5"),
 &"shoot": SubResource("Animation_vdcm2"),
 &"switch_gun": SubResource("Animation_6rmj2"),
-&"switch_hand": SubResource("Animation_cof4p"),
+&"switch_hand": SubResource("Animation_8k7j3"),
+&"switch_laser": SubResource("Animation_cof4p"),
 &"switch_tnt": SubResource("Animation_qsv74"),
 &"tnt": SubResource("Animation_h1mc3")
 }
@@ -527,6 +658,14 @@ default_color = Color(0, 1, 1, 1)
 [node name="Timer" type="Timer" parent="Tracer" unique_id=2101127588]
 wait_time = 0.05
 one_shot = true
+
+[node name="Laser" type="Line2D" parent="." unique_id=1774201350]
+visible = false
+position = Vector2(235.80083, 472.5645)
+scale = Vector2(0.59016806, 0.4683773)
+points = PackedVector2Array(-11.690155, 1.6049805, 580, -320)
+width = 20.0
+default_color = Color(0.73215014, 0, 0.049196526, 1)
 
 [node name="ViewmodelWeapon" type="TextureRect" parent="." unique_id=673983543]
 custom_maximum_size = Vector2(256, 256)

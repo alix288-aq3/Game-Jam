@@ -11,9 +11,9 @@ extends Control
 @onready var crosshair: TextureRect = $Crosshair
 @onready var health_bar: TextureProgressBar = $HealthBar
 @onready var tracer: Line2D = $Tracer
+@onready var laser: Line2D = $Laser
 @onready var tracer_timer: Timer = $Tracer/Timer
 @onready var weapon_change_bar: TextureProgressBar = $WeaponChangeBar
-
 
 func _ready() -> void:
 	player.player_attack.connect(play_weapon_animation)
@@ -30,6 +30,8 @@ func play_weapon_animation(anim_name, reverse: bool = false):
 		animation_player.play(anim_name)
 
 func _process(_delta: float) -> void:
+	#show laser line
+	laser.visible = player.using_laser and player.weapon == player.weapons.LASER
 	
 	#weapon change clock
 	weapon_change_bar.value = player.weapon_change_timer.time_left
