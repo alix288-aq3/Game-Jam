@@ -15,7 +15,7 @@ func _ready() -> void:
 	effect.queue_free()
 
 func _on_body_entered(body: Node3D) -> void:
-	if body is Enemy:
+	if body is Enemy || body is God:
 		body.update_enemy_health(explode_damage)
 		
 

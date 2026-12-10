@@ -1,11 +1,20 @@
 [gd_scene format=3 uid="uid://co7k5snam4v7y"]
 
 [ext_resource type="Texture2D" uid="uid://drdkevdlndx80" path="res://assets/enemy/rock.png" id="1_cv8oo"]
+[ext_resource type="Script" uid="uid://hdxnxblbrhqf" path="res://scripts/enemies/rock_projectile.gd" id="1_uukbg"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_uukbg"]
+friction = 0.5
+bounce = 0.7
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_3xd07"]
 radius = 0.63087565
 
 [node name="RockProjectile" type="RigidBody3D" unique_id=387438545]
+physics_material_override = SubResource("PhysicsMaterial_uukbg")
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("1_uukbg")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1326538280]
 shape = SubResource("SphereShape3D_3xd07")
@@ -14,3 +23,9 @@ shape = SubResource("SphereShape3D_3xd07")
 transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
 billboard = 1
 texture = ExtResource("1_cv8oo")
+
+[node name="Timer" type="Timer" parent="." unique_id=730912235]
+one_shot = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

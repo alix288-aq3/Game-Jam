@@ -25,4 +25,4 @@ shape = SubResource("BoxShape3D_jq8tk")
 mesh = SubResource("BoxMesh_3xd07")
 
 [node name="God" parent="." unique_id=1359554185 instance=ExtResource("2_1f70w")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.227623, 17.363754, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.044464, 17.363756, -33.86699)

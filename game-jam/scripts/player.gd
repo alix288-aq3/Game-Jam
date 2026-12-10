@@ -104,7 +104,7 @@ func grapple() -> void:
 	
 	grappled = can_grapple
 	var collider = raycast.get_collider()
-	if collider is Enemy:
+	if collider is Enemy || collider is God:
 		grappled_enemy = collider
 	else:
 		grappled_enemy = null
@@ -134,7 +134,7 @@ func _physics_process(delta: float) -> void:
 	var grapple_collider = raycast.get_collider()
 	
 	if grapple_colliding && is_instance_valid(grapple_collider):
-		if "ungrappleable" in grapple_collider:
+		if "ungrappleable" in grapple_collider && grapple_collider.ungrappleable:
 			can_grapple = false
 		else:
 			can_grapple = true
@@ -185,7 +185,7 @@ func attack() -> void:
 				attack_raycast.target_position = Vector3(0,0,-4)
 				if attack_raycast.is_colliding():
 					var collider = attack_raycast.get_collider()
-					if collider is Enemy:
+					if collider is Enemy || collider is God:
 						collider.update_enemy_health(damage)
 						can_attack = false
 						attack_timer.start(attack_cooldown)
@@ -197,7 +197,7 @@ func attack() -> void:
 				player_attack.emit("shoot")
 				if attack_raycast.is_colliding():
 					var collider = attack_raycast.get_collider()
-					if collider is Enemy:
+					if collider is Enemy || collider is God:
 						collider.update_enemy_health(damage)
 			weapons.TNT:
 				var tnt_instance = WEAPON_TNT_SCENE.instantiate()
@@ -214,7 +214,7 @@ func attack() -> void:
 				attack_timer.start(attack_cooldown)
 				if attack_raycast.is_colliding():
 					var collider = attack_raycast.get_collider()
-					if collider is Enemy:
+					if collider is Enemy || collider is God:
 						collider.update_enemy_health(damage)
 
 func update_player_health(amount: float) -> void:

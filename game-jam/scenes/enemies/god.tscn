@@ -4,9 +4,10 @@
 [ext_resource type="Script" uid="uid://c2j5fhmuo7sfw" path="res://scripts/enemies/god.gd" id="1_pf7d4"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_3xd07"]
-radius = 11.96157
+radius = 12.0
 
 [node name="God" type="CharacterBody3D" unique_id=1359554185]
+motion_mode = 1
 script = ExtResource("1_pf7d4")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2043750498]
@@ -16,3 +17,9 @@ shape = SubResource("SphereShape3D_3xd07")
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
 billboard = 1
 texture = ExtResource("1_fxjws")
+
+[node name="Timer" type="Timer" parent="." unique_id=1235052146]
+wait_time = 10.0
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
