@@ -45,3 +45,5 @@ mesh = SubResource("BoxMesh_fr1um")
 [node name="EnemySpawner" parent="." unique_id=1701562457 instance=ExtResource("3_v45ci")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.38929, 4.4960766, -0.5515747)
 enemy_scene = ExtResource("3_fr1um")
+spawn_interval = 5.0
+min_player_dist = 0.0

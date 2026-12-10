@@ -34,6 +34,9 @@ func spawn_enemy():
 	if enemy_scene == load("res://scenes/enemies/birdeye.tscn"):
 		if ui.chaos != 11:
 			return
+		if enemy_parent_node.find_child("Birdeye"):
+			return
+		print("BE SCARED")
 	var enemy = enemy_scene.instantiate()
 	set_collision_disable(enemy, true)
 	enemy_parent_node.add_child(enemy)

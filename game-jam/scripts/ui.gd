@@ -2,6 +2,8 @@ extends Control
 
 @export var player: CharacterBody3D
 @export var chaos: float = 0
+@export var chaos_offset: float = 0
+@export var noise: float = 0
 @onready var viewmodel_grapple: TextureRect = $ViewmodelGrapple
 @onready var viewmodel_weapon: TextureRect = $ViewmodelWeapon
 @onready var grapple_line: Line2D = $ViewmodelGrapple/GrappleLine
@@ -14,6 +16,7 @@ extends Control
 @onready var laser: Line2D = $Laser
 @onready var tracer_timer: Timer = $Tracer/Timer
 @onready var weapon_change_bar: TextureProgressBar = $WeaponChangeBar
+var noise_current := noise
 
 func _ready() -> void:
 	player.player_attack.connect(play_weapon_animation)
@@ -73,8 +76,13 @@ func _process(_delta: float) -> void:
 	else:
 		crosshair.texture = load("res://assets/rubiks2.png")
 	
+	# Noise
+	noise_current = move_toward(noise_current, noise, 0.02)
+	shader_overlay.material.set("shader_parameter/noise_overlay", noise_current)
+	
 	# Chaos
 	chaos = floor(player.enemies_killed / 5)
+	chaos += chaos_offset
 	chaos = clamp(chaos, 0, 11)
 	
 	chaos_bar.value = chaos

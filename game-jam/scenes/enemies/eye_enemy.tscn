@@ -17,8 +17,5 @@ texture = ExtResource("1_4o5ow")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=307072715]
 shape = SubResource("SphereShape3D_urq1n")
 
-[node name="Timer" type="Timer" parent="." unique_id=1994657374]
-one_shot = true
-
 [node name="AttackTimer" type="Timer" parent="." unique_id=1447630071]
 one_shot = true

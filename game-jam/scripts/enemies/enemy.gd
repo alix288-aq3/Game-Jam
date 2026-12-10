@@ -8,7 +8,7 @@ var can_attack := true
 
 @onready var base_level = get_tree().current_scene.get_node("BaseLevelNode")
 @onready var player: Player = base_level.player
-@onready var timer: = $Timer
+@onready var ui: Control = base_level.get_node("UI")
 @onready var attack_timer: = $AttackTimer
 @onready var sprite: = $Sprite3D
 
@@ -25,22 +25,19 @@ func update_enemy_health(amount: float) -> void:
 	sprite.modulate = Color.BLACK
 	await get_tree().create_timer(0.1).timeout
 	sprite.modulate = Color.WHITE
-	if sprite.offset.y == 0:
-		timer.timeout.connect(_on_timer_timeout)
-	timer.start(0.1)
-	if enemy_health <= 0:
-		player.enemies_killed += 1
-		if player.grappled:
-			player.grappled = false
-			player.grappled_enemy = null
-		player.current_health += 1
-		player.current_health = clamp(player.current_health, -1, player.max_health)
-		queue_free()
-
-func _on_timer_timeout() -> void:
 	sprite.offset.y = 0
-	timer.timeout.disconnect(_on_timer_timeout)
-	
+	if enemy_health <= 0:
+		die()
+
+
+func die():
+	player.enemies_killed += 1
+	if player.grappled_enemy == self:
+		player.grappled = false
+		player.grappled_enemy = null
+	player.current_health += 1
+	player.current_health = clamp(player.current_health, -1, player.max_health)
+	queue_free()
 
 func attack_player(amount: float):
 	if can_attack:
@@ -48,7 +45,6 @@ func attack_player(amount: float):
 		can_attack = false
 		attack_timer.timeout.connect(_on_attack_timer_timeout)
 		attack_timer.start(attack_cooldown)
-	
 
 func _on_attack_timer_timeout():
 	can_attack = true

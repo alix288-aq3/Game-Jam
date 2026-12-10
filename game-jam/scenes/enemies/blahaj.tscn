@@ -19,9 +19,6 @@ texture = ExtResource("2_7vwap")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("SphereShape3D_6iamk")
 
-[node name="Timer" type="Timer" parent="." unique_id=698959358]
-one_shot = true
-
 [node name="AttackTimer" type="Timer" parent="." unique_id=1143408662]
 one_shot = true
 autostart = true
