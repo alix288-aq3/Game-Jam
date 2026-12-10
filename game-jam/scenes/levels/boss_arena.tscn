@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://du3clv5eq0r"]
+
+[ext_resource type="PackedScene" uid="uid://t46hshy42em8" path="res://scenes/base_level_node.tscn" id="1_ecim8"]
+[ext_resource type="PackedScene" uid="uid://cn1iq7rqcggph" path="res://scenes/enemies/god.tscn" id="2_1f70w"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jq8tk"]
+size = Vector3(50, 1, 50)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3xd07"]
+size = Vector3(50, 1, 50)
+
+[node name="BossArena" type="Node3D" unique_id=2136624991]
+
+[node name="BaseLevelNode" parent="." unique_id=1538832259 instance=ExtResource("1_ecim8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4531572, 0)
+
+[node name="LevelGeometry" type="Node3D" parent="." unique_id=226208395]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="LevelGeometry" unique_id=223972512]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=2028501400]
+shape = SubResource("BoxShape3D_jq8tk")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D" unique_id=924203486]
+mesh = SubResource("BoxMesh_3xd07")
+
+[node name="God" parent="." unique_id=1359554185 instance=ExtResource("2_1f70w")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.227623, 17.363754, 0)

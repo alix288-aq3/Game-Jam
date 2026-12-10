@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://co7k5snam4v7y"]
+
+[ext_resource type="Texture2D" uid="uid://drdkevdlndx80" path="res://assets/enemy/rock.png" id="1_cv8oo"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_3xd07"]
+radius = 0.63087565
+
+[node name="RockProjectile" type="RigidBody3D" unique_id=387438545]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1326538280]
+shape = SubResource("SphereShape3D_3xd07")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=551587939]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+billboard = 1
+texture = ExtResource("1_cv8oo")

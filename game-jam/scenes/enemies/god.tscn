@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cn1iq7rqcggph"]
+
+[ext_resource type="Texture2D" uid="uid://dktx6htcsspxn" path="res://assets/enemy/something.png" id="1_fxjws"]
+[ext_resource type="Script" uid="uid://c2j5fhmuo7sfw" path="res://scripts/enemies/god.gd" id="1_pf7d4"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_3xd07"]
+radius = 11.96157
+
+[node name="God" type="CharacterBody3D" unique_id=1359554185]
+script = ExtResource("1_pf7d4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2043750498]
+shape = SubResource("SphereShape3D_3xd07")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=282638182]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+billboard = 1
+texture = ExtResource("1_fxjws")
