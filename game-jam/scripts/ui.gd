@@ -1,5 +1,6 @@
 extends Control
 
+@onready var next_level = get_tree().current_scene.get_node("NextLevel")
 @export var player: CharacterBody3D
 @export var panic: float = 0
 @export var noise: float = 0
@@ -15,6 +16,7 @@ extends Control
 @onready var laser: Line2D = $Laser
 @onready var tracer_timer: Timer = $Tracer/Timer
 @onready var weapon_change_bar: TextureProgressBar = $WeaponChangeBar
+@onready var num_keys: Label = $Keys/NumKeys
 var noise_current := noise
 
 func _ready() -> void:
@@ -32,6 +34,8 @@ func play_weapon_animation(anim_name, reverse: bool = false):
 		animation_player.play(anim_name)
 
 func _process(delta: float) -> void:
+	num_keys.text = str(player.keys) + "/" + str(next_level.keys_need)
+	
 	#show laser line
 	laser.visible = player.using_laser and player.weapon == player.weapons.LASER
 	

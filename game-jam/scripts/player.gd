@@ -11,7 +11,7 @@ signal weapon_changed
 @onready var attack_timer: Timer = $AttackTimer
 @onready var weapon_change_timer: Timer = $WeaponChangeTimer
 
-const SPEED = 8.0
+const NORMAL_SPEED: float = 8.0
 const ACCELERATION = 100
 const DECELERATION = 150
 const JUMP_VELOCITY = 4.5
@@ -20,6 +20,9 @@ const AIR_DECELERATION_MODIFIER = 0.0
 const GRAPPLE_MAX_SPEED = 50.0
 const GRAPPLE_ACCELERATION = 1.0
 const GRAPPLE_REACH = 50
+
+var speed = 8.0
+var dash_speed: float = 20.0
 
 const WEAPON_TNT_SCENE: PackedScene = preload("res://scenes/tnt_weapon.tscn")
 
@@ -76,6 +79,10 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		var mouse_event = event.relative * camera_sensitivity
 		rotate_camera(mouse_event)
+	if event.is_action_pressed("dash") and weapon == weapons.HAND:
+		speed = dash_speed
+		await get_tree().create_timer(0.5).timeout
+		speed = NORMAL_SPEED
 	if event.is_action_pressed("grapple"):
 		grapple()
 	if event.is_action_pressed("shoot"):
@@ -86,6 +93,16 @@ func _input(event: InputEvent) -> void:
 			attack()
 	if event.is_action_released("shoot"):
 		using_laser = false
+	if event.is_action_pressed("switch_weapons"):
+		match event.keycode:
+			KEY_1:
+				select_weapon(weapons.GUN)
+			KEY_2:
+				select_weapon(weapons.LASER)
+			KEY_3:
+				select_weapon(weapons.HAND)
+			KEY_4:
+				select_weapon(weapons.TNT)
 	# DEBUG BINDS
 	if OS.is_debug_build():
 		if event.is_action_pressed("debug_switch_weapons"):
@@ -170,8 +187,8 @@ func _physics_process(delta: float) -> void:
 			velocity += (grapple_goal  - global_position).normalized() * grapple_speed
 
 	if direction:
-		velocity.x = move_toward(velocity.x, direction.x * SPEED, real_acceleration * delta)
-		velocity.z = move_toward(velocity.z, direction.z * SPEED, real_acceleration * delta)
+		velocity.x = move_toward(velocity.x, direction.x * speed, real_acceleration * delta)
+		velocity.z = move_toward(velocity.z, direction.z * speed, real_acceleration * delta)
 	else:
 		velocity.x = move_toward(velocity.x, 0, real_deceleration * delta)
 		velocity.z = move_toward(velocity.z, 0, real_deceleration * delta)
@@ -183,13 +200,13 @@ func attack() -> void:
 		match weapon:
 			weapons.HAND:
 				attack_raycast.target_position = Vector3(0,0,-4)
+				player_attack.emit("punch")
 				if attack_raycast.is_colliding():
 					var collider = attack_raycast.get_collider()
 					if collider is Enemy || collider is God:
 						collider.update_enemy_health(damage)
 						can_attack = false
 						attack_timer.start(attack_cooldown)
-						player_attack.emit("punch")
 			weapons.GUN:
 				attack_raycast.target_position = Vector3(0,0,-100)
 				can_attack = false
@@ -216,6 +233,20 @@ func attack() -> void:
 					var collider = attack_raycast.get_collider()
 					if collider is Enemy || collider is God:
 						collider.update_enemy_health(damage)
+
+func select_weapon(new_weapon) -> void:
+	weapon = new_weapon
+	var anim = ""
+	match weapon:
+		weapons.HAND:
+			anim = "switch_hand"
+		weapons.GUN:
+			anim = "switch_gun"
+		weapons.TNT:
+			anim = "switch_tnt"
+		weapons.LASER:
+			anim = "switch_laser"
+	weapon_changed.emit(anim, false)
 
 func update_player_health(amount: float) -> void:
 	current_health -= amount
