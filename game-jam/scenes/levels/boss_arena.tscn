@@ -5,6 +5,13 @@
 [ext_resource type="Material" uid="uid://3xsqa3mub0f2" path="res://materials/sandstone.tres" id="2_flgrt"]
 [ext_resource type="Material" uid="uid://bd50oj1tbgrrx" path="res://materials/bluething.tres" id="3_w33n5"]
 
+[sub_resource type="Environment" id="Environment_w33n5"]
+background_mode = 1
+background_color = Color(0.60448027, 0.92969257, 0.9999998, 1)
+ssao_enabled = true
+ssao_radius = 3.0
+ssao_intensity = 5.0
+
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_flgrt"]
 height = 1.0
 radius = 50.0
@@ -16,6 +23,9 @@ bottom_radius = 50.0
 height = 1.0
 
 [node name="BossArena" type="Node3D" unique_id=2136624991]
+
+[node name="WorldEnvironment2" type="WorldEnvironment" parent="." unique_id=1490510407]
+environment = SubResource("Environment_w33n5")
 
 [node name="BaseLevelNode" parent="." unique_id=1538832259 instance=ExtResource("1_ecim8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4531572, 0)

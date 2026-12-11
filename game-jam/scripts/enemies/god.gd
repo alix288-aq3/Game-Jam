@@ -4,8 +4,12 @@ class_name God
 const ROCK_PROJECTILE = preload("uid://co7k5snam4v7y")
 const SUN = preload("uid://gwaaxlesl52h")
 const EYE_ENEMY = preload("uid://djaj0pnn5206j")
+const SOMETHINGCLOSED = preload("uid://n57dtogshmt6")
+const SOMETHINGOPEN = preload("uid://fvrm8iw1au7n")
+const SOMETHINGWINGS = preload("uid://l12smr0illei")
 
 @onready var timer: Timer = $Timer
+@onready var audio_player: AudioStreamPlayer3D = $AudioStreamPlayer3D
 
 const SPEED = 600
 enum modes {
@@ -24,7 +28,8 @@ var enemy_node : Node3D
 var mode := modes.IDLE
 var next_mode : modes
 var attackable := false
-var health : float = 40
+var health : float = 60
+var max_health : float = 60
 var can_attack := false
 var dash_dir := Vector3.ZERO
 var hit := false
@@ -54,8 +59,8 @@ func _physics_process(delta: float) -> void:
 	var player_distance = global_position.distance_to(player.global_position)
 	var target_position = global_position
 	var speed_mod = 1
-	if !hit:
-		$Sprite3D.modulate = Color(1.0, 1.0, 1.0, 1.0)
+	if !(mode == modes.BREAK):
+		$Sprite3D.texture = SOMETHINGOPEN
 	match mode:
 		modes.IDLE , modes.CIRCLE:
 			var target_distance = 30
@@ -92,8 +97,7 @@ func _physics_process(delta: float) -> void:
 			speed_mod = 0.5
 			target_position = player.global_position - Vector3(player_xz_direction.x * target_distance, 0, player_xz_direction.y * target_distance) + Vector3(0,y_offset,0)
 		modes.BREAK:
-			if !hit:
-				$Sprite3D.modulate = Color(1.0, 0.7, 0.7, 1.0)
+			$Sprite3D.texture = SOMETHINGCLOSED
 			speed_mod = 0.5
 			var target_distance = 30
 			var y_offset = 20
@@ -101,6 +105,10 @@ func _physics_process(delta: float) -> void:
 		modes.PREVIEW:
 			match next_mode:
 				modes.DASH:
+					if !audio_player.playing:
+						audio_player.volume_linear = 20 * Music.volume
+						audio_player.stream = load("res://audio/sfx/screech.wav")
+						audio_player.play()
 					var target_distance = 50
 					var y_offset = 10
 					target_position = player.global_position - Vector3(player_xz_direction.x * target_distance, 0, player_xz_direction.y * target_distance) + Vector3(0,y_offset,0)
@@ -131,6 +139,9 @@ func _physics_process(delta: float) -> void:
 
 func rock_attack():
 	print("ROCK THROW RAHHH")
+	audio_player.volume_linear = 10 * Music.volume
+	audio_player.stream = load("res://audio/sfx/garrr.wav")
+	audio_player.play()
 	can_attack = false
 	for _i in range(20):
 		var player_direction = global_position.direction_to(player.global_position)
@@ -153,6 +164,7 @@ func update_enemy_health(amount: float):
 	if !attackable:
 		return
 	health -= amount
+	$WingSprite3D.modulate = Color(health/max_health, health/max_health, health/max_health, 1)
 	$Sprite3D.modulate = Color(0.7, 0.7, 0.7, 1.0)
 	hit = true
 	await get_tree().create_timer(0.1).timeout
@@ -169,7 +181,7 @@ func change_mode():
 	next_mode = modes.IDLE
 	while next_mode == modes.IDLE || next_mode == modes.CIRCLE || next_mode == modes.PREVIEW:
 		next_mode = modes.values().pick_random()
-	#next_mode = modes.SUMMON
+	#next_mode = modes.DASH
 	print(modes)
 	print(next_mode)
 	await get_tree().create_timer(2).timeout
@@ -186,23 +198,26 @@ func start_attack():
 		modes.DASH:
 			dash_dir = global_position.direction_to(player.global_position)
 		modes.SUN:
+			audio_player.volume_linear = 20 * Music.volume
+			audio_player.stream = load("uid://bo44rw01xlnd1")
+			audio_player.play()
 			var instance = SUN.instantiate()
 			enemy_node.add_child(instance)
 			instance.scale = Vector3(0.01,0.01,0.01)
 			instance.global_position = global_position + Vector3(0, 25, 0)
 			var tween = create_tween()
-			tween.tween_property(instance, "scale", Vector3(1,1,1), 5)
+			tween.tween_property(instance, "scale", Vector3(1,1,1), 4.5)
 			await tween.finished
 			instance.throw((global_position + Vector3(0, 25, 0)).direction_to(player.global_position))
 			await get_tree().create_timer(3).timeout
-			mode = modes.IDLE
+			mode = modes.BREAK
 		modes.SUMMON:
 			for i in range(5):
 				var instance = EYE_ENEMY.instantiate()
 				enemy_node.add_child(instance)
 				instance.global_position = global_position + Vector3(0,5,0) * i
 				await get_tree().create_timer(randf_range(0.5,1.5)).timeout
-			mode = modes.BREAK
+			mode = modes.IDLE
 		
 
 func _on_timer_timeout() -> void:
