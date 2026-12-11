@@ -11,8 +11,8 @@
 [ext_resource type="PackedScene" uid="uid://djaj0pnn5206j" path="res://scenes/enemies/eye_enemy.tscn" id="4_x42e6"]
 [ext_resource type="PackedScene" uid="uid://cbv21xrfpaomg" path="res://scenes/key.tscn" id="10_qxy0u"]
 [ext_resource type="PackedScene" uid="uid://bjbuqxxvy47kp" path="res://scenes/next_level.tscn" id="11_iav0o"]
-[ext_resource type="PackedScene" uid="uid://gcn8je72ormi" path="res://scenes/main_menu.tscn" id="12_dnkej"]
 [ext_resource type="PackedScene" uid="uid://sdadtr6r8t6p" path="res://scenes/enemies/birdeye.tscn" id="13_dnkej"]
+[ext_resource type="PackedScene" uid="uid://ccdw5yy75p4pq" path="res://scenes/levels/level_2.tscn" id="13_mm8aj"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_6iamk"]
 size = Vector3(10, 1, 20)
@@ -1912,9 +1912,9 @@ texture = ExtResource("3_x42e6")
 [node name="Keys" type="Node3D" parent="." unique_id=1638848874]
 
 [node name="Key" parent="Keys" unique_id=976174367 instance=ExtResource("10_qxy0u")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.0752506, 50.406532, -6.562229)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8261461, 50.406532, -6.562229)
 
 [node name="NextLevel" parent="." unique_id=1139525686 instance=ExtResource("11_iav0o")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9428477, 56.38433, -11.093179)
-next_level = ExtResource("12_dnkej")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9428477, 50.012806, -7.6053658)
+next_level = ExtResource("13_mm8aj")
 keys_need = 1

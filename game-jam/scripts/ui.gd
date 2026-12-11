@@ -1,14 +1,14 @@
 extends Control
 
 @export var player: CharacterBody3D
-@export var chaos: float = 0
-@export var chaos_offset: float = 0
+@export var panic: float = 0
+@export var panic_offset: float = 0
 @export var noise: float = 0
 @onready var viewmodel_grapple: TextureRect = $ViewmodelGrapple
 @onready var viewmodel_weapon: TextureRect = $ViewmodelWeapon
 @onready var grapple_line: Line2D = $ViewmodelGrapple/GrappleLine
 @onready var shader_overlay: ColorRect = $ShaderOverlay
-@onready var chaos_bar: TextureRect = $ChaosBar
+@onready var panic_bar: TextureRect = $PanicBar
 @onready var animation_player: AnimationPlayer = $ViewmodelWeapon/AnimationPlayer
 @onready var crosshair: TextureRect = $Crosshair
 @onready var health_bar: TextureProgressBar = $HealthBar
@@ -81,22 +81,22 @@ func _process(_delta: float) -> void:
 	shader_overlay.material.set("shader_parameter/noise_overlay", noise_current)
 	
 	# Chaos
-	chaos = floor(player.enemies_killed / 5)
-	chaos += chaos_offset
-	chaos = clamp(chaos, 0, 11)
+	panic = floor(player.enemies_killed / 5)
+	panic += panic_offset
+	panic = clamp(panic, 0, 11)
 	
-	chaos_bar.value = chaos
-	var contrast = chaos/10 + 1.5
-	var contrast_noise = chaos/25
-	var pixelate_size = chaos/4 + 4
+	panic_bar.value = panic
+	var contrast = panic/10 + 1.5
+	var contrast_noise = panic/25
+	var pixelate_size = panic/4 + 4
 	var pixelate_overlay = 1
 	var color_multiplier: Vector3 = Vector3(1,1,1)
-	color_multiplier.x = chaos/20 + 1
-	color_multiplier.y = 0.7 - chaos/20
-	color_multiplier.z = 0.5 - chaos/40
+	color_multiplier.x = panic/20 + 1
+	color_multiplier.y = 0.7 - panic/20
+	color_multiplier.z = 0.5 - panic/40
 	
-	if chaos > 10:
-		chaos_bar.value = 11
+	if panic > 10:
+		panic_bar.value = 11
 		contrast = 3
 		contrast_noise = 1
 		pixelate_size = 10

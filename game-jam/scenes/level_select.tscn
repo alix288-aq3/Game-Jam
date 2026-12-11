@@ -19,6 +19,7 @@ shader_parameter/noise_texture = SubResource("NoiseTexture2D_jq8tk")
 shader_parameter/contrast = 3.0000000447036
 shader_parameter/contrast_cutoff = 0.5
 shader_parameter/contrast_noise = 1.0
+shader_parameter/noise_overlay = 0.0
 shader_parameter/pixelate_size = 4.0000000447036
 shader_parameter/pixelate_overlay = 0.80000001192096
 shader_parameter/color_multiplier = Vector3(1, 0.7, 0.5)
@@ -89,6 +90,8 @@ theme_override_constants/margin_bottom = 24
 
 [node name="GridContainer" type="GridContainer" parent="CanvasLayer/Control/PanelContainer/MarginContainer" unique_id=1303479616]
 layout_mode = 2
+theme_override_constants/h_separation = 20
+columns = 5
 script = ExtResource("3_r77uv")
 
 [node name="Button" type="Button" parent="CanvasLayer/Control/PanelContainer/MarginContainer/GridContainer" unique_id=761700172]
@@ -96,6 +99,36 @@ custom_minimum_size = Vector2(64, 64)
 custom_maximum_size = Vector2(64, 64)
 layout_mode = 2
 text = "1"
+
+[node name="Level2" type="Button" parent="CanvasLayer/Control/PanelContainer/MarginContainer/GridContainer" unique_id=1070861046]
+custom_minimum_size = Vector2(64, 64)
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 2
+text = "2
+"
+
+[node name="Level3" type="Button" parent="CanvasLayer/Control/PanelContainer/MarginContainer/GridContainer" unique_id=656616751]
+custom_minimum_size = Vector2(64, 64)
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 2
+disabled = true
+text = "3
+"
+
+[node name="Level4" type="Button" parent="CanvasLayer/Control/PanelContainer/MarginContainer/GridContainer" unique_id=440595397]
+custom_minimum_size = Vector2(64, 64)
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 2
+disabled = true
+text = "4
+"
+
+[node name="Level5" type="Button" parent="CanvasLayer/Control/PanelContainer/MarginContainer/GridContainer" unique_id=500810703]
+custom_minimum_size = Vector2(64, 64)
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 2
+disabled = true
+text = "5"
 
 [node name="Spritefall" type="Node2D" parent="CanvasLayer" unique_id=919824766]
 z_index = -3
@@ -107,4 +140,8 @@ autostart = true
 
 [connection signal="pressed" from="CanvasLayer/Control/Button2" to="CanvasLayer/Control/PanelContainer/MarginContainer/GridContainer" method="_on_test_level_pressed"]
 [connection signal="pressed" from="CanvasLayer/Control/PanelContainer/MarginContainer/GridContainer/Button" to="CanvasLayer/Control/PanelContainer/MarginContainer/GridContainer" method="_on_level1_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/PanelContainer/MarginContainer/GridContainer/Level2" to="CanvasLayer/Control/PanelContainer/MarginContainer/GridContainer" method="_on_level_2_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/PanelContainer/MarginContainer/GridContainer/Level3" to="CanvasLayer/Control/PanelContainer/MarginContainer/GridContainer" method="_on_level_3_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/PanelContainer/MarginContainer/GridContainer/Level4" to="CanvasLayer/Control/PanelContainer/MarginContainer/GridContainer" method="_on_level_4_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/PanelContainer/MarginContainer/GridContainer/Level5" to="CanvasLayer/Control/PanelContainer/MarginContainer/GridContainer" method="_on_level_5_pressed"]
 [connection signal="timeout" from="CanvasLayer/Spritefall/Timer" to="CanvasLayer/Spritefall" method="_on_timer_timeout"]

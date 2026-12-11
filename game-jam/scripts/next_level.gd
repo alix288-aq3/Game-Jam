@@ -9,5 +9,5 @@ func _on_body_entered(body: Node3D) -> void:
 		if body.keys == keys_need:
 			body.keys = 0
 			get_tree().change_scene_to_packed(next_level)
-			
+			Global.unlocked_level += 1
 	

@@ -15,6 +15,10 @@ run/main_scene="uid://gcn8je72ormi"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://assets/icon.svg"
 
+[autoload]
+
+Global="*uid://cwygwr1fsceev"
+
 [debug]
 
 shapes/navigation/3d/geometry_face_color=Color(0.5019608, 1, 1, 0.6156863)
@@ -28,6 +32,7 @@ window/stretch/aspect="expand"
 
 folder_colors={
 "res://assets/": "blue",
+"res://autoload/": "pink",
 "res://materials/": "teal",
 "res://scenes/": "orange",
 "res://scenes/levels/": "red",
