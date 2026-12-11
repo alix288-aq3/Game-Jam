@@ -32,6 +32,7 @@ func update_enemy_health(amount: float) -> void:
 
 func die():
 	player.enemies_killed += 1
+	ui.panic += 0.5
 	if player.grappled_enemy == self:
 		player.grappled = false
 		player.grappled_enemy = null

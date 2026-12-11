@@ -2,7 +2,6 @@ extends Control
 
 @export var player: CharacterBody3D
 @export var panic: float = 0
-@export var panic_offset: float = 0
 @export var noise: float = 0
 @onready var viewmodel_grapple: TextureRect = $ViewmodelGrapple
 @onready var viewmodel_weapon: TextureRect = $ViewmodelWeapon
@@ -32,7 +31,7 @@ func play_weapon_animation(anim_name, reverse: bool = false):
 	else:
 		animation_player.play(anim_name)
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	#show laser line
 	laser.visible = player.using_laser and player.weapon == player.weapons.LASER
 	
@@ -81,8 +80,7 @@ func _process(_delta: float) -> void:
 	shader_overlay.material.set("shader_parameter/noise_overlay", noise_current)
 	
 	# Chaos
-	panic = floor(player.enemies_killed / 5)
-	panic += panic_offset
+	panic -= 0.01 * delta
 	panic = clamp(panic, 0, 11)
 	
 	panic_bar.value = panic
@@ -101,7 +99,7 @@ func _process(_delta: float) -> void:
 		contrast_noise = 1
 		pixelate_size = 10
 		pixelate_overlay = 0.9
-		color_multiplier = Vector3(1.7,0.3,0.3)
+		color_multiplier = Vector3(2.0,0.1,0.1)
 	
 	shader_overlay.material.set("shader_parameter/contrast", contrast)
 	shader_overlay.material.set("shader_parameter/contrast_noise", contrast_noise)

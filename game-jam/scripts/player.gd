@@ -91,9 +91,9 @@ func _input(event: InputEvent) -> void:
 		if event.is_action_pressed("debug_switch_weapons"):
 			change_weapon()
 		if event.is_action_pressed("debug_add_chaos"):
-			$"../UI".chaos_offset += 1
+			$"../UI".panic += 1
 		if event.is_action_pressed("debug_decrease_chaos"):
-			$"../UI".chaos_offset -= 1
+			$"../UI".panic -= 1
 		
 
 func grapple() -> void:

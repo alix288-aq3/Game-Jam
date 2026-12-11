@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://jgkmm5x08ylh" path="res://scripts/spritefall.gd" id="1_bqqt6"]
 [ext_resource type="Texture2D" uid="uid://drch6cpnoaqoe" path="res://assets/bg.jpg" id="1_ekxnf"]
+[ext_resource type="Script" uid="uid://ghgtgiwegujm" path="res://scripts/main_menu.gd" id="1_rtw2f"]
 [ext_resource type="Shader" uid="uid://2qi8fvl2buw6" path="res://shaders/deepfry.gdshader" id="2_bqqt6"]
 [ext_resource type="Script" uid="uid://op73klqnbmhf" path="res://scripts/buttons.gd" id="3_wu84c"]
 [ext_resource type="FontFile" uid="uid://cp62m0ul7o0h0" path="res://assets/Font-Regular.ttf" id="4_8ln24"]
@@ -26,6 +27,7 @@ shader_parameter/pixelate_overlay = 0.80000001192096
 shader_parameter/color_multiplier = Vector3(1, 0.7, 0.5)
 
 [node name="MainMenu" type="Node2D" unique_id=185474905]
+script = ExtResource("1_rtw2f")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1400953962]
 
