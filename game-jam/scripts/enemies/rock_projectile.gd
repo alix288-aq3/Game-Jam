@@ -1,7 +1,7 @@
 extends RigidBody3D
 
 var ungrappleable := true
-var throw_force : float = 15.0
+var throw_force : float = 30.0
 var bounce_count : int = 0
 var locked := false
 @onready var timer: Timer = $Timer

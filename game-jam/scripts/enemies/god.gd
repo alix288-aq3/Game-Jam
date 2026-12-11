@@ -10,15 +10,18 @@ enum modes {
 	CIRCLE,
 	DASH,
 	ROCK,
-	BREAK
+	BREAK,
+	PREVIEW
 }
 
 var player : CharacterBody3D
 var enemy_node : Node3D
 var mode := modes.IDLE
+var next_mode : modes
 var attackable := false
-var health : float = 10
+var health : float = 100
 var can_attack := false
+var dash_dir := Vector3.ZERO
 
 func _ready() -> void:
 	await get_tree().create_timer(0.05).timeout
@@ -58,12 +61,12 @@ func _physics_process(delta: float) -> void:
 			target_position = player.global_position - Vector3(player_xz_direction.x * target_distance, 0, player_xz_direction.y * target_distance) + Vector3(0,y_offset,0)
 			target_position += player_direction.rotated(Vector3(0,1,0), deg_to_rad(90)) * 10
 		modes.DASH:
-			if player_distance < 3:
+			if player_distance < 10:
 				player.update_player_health(10)
 				mode = modes.IDLE
-			target_position += player_direction * 100
-			speed_mod = 2
-			if timer.time_left < 5:
+			target_position += dash_dir * 100
+			speed_mod = 4
+			if timer.time_left < 3:
 				mode = modes.BREAK
 		modes.ROCK:
 			var target_distance = 25
@@ -79,6 +82,18 @@ func _physics_process(delta: float) -> void:
 			var target_distance = 30
 			var y_offset = 20
 			target_position = player.global_position - Vector3(player_xz_direction.x * target_distance, 0, player_xz_direction.y * target_distance) + Vector3(0,y_offset,0)
+		modes.PREVIEW:
+			match next_mode:
+				modes.DASH:
+					var target_distance = 50
+					var y_offset = 10
+					target_position = player.global_position - Vector3(player_xz_direction.x * target_distance, 0, player_xz_direction.y * target_distance) + Vector3(0,y_offset,0)
+				modes.ROCK:
+					speed_mod = 2
+					var target_distance = 30
+					var y_offset = 12
+					target_position = player.global_position - Vector3(player_xz_direction.x * target_distance, 0, player_xz_direction.y * target_distance) + Vector3(0,y_offset,0)
+					target_position += player_direction.rotated(Vector3(0,1,0), deg_to_rad(90)) * 10
 	
 	attackable = mode == modes.BREAK
 	$CollisionShape3D.disabled = mode == modes.DASH
@@ -89,13 +104,14 @@ func _physics_process(delta: float) -> void:
 func rock_attack():
 	print("ROCK THROW RAHHH")
 	can_attack = false
-	var player_xz_direction = Vector2(global_position.x, global_position.z).direction_to(Vector2(player.global_position.x, player.global_position.z))
-	for _i in range(10):
-		var throw_dir = player_xz_direction.rotated(randf_range(-5,5))
+	for _i in range(20):
+		var player_direction = global_position.direction_to(player.global_position)
+		var throw_dir = player_direction.rotated(Vector3.UP, deg_to_rad(randf_range(-20,20)))
 		var instance = ROCK_PROJECTILE.instantiate()
 		enemy_node.add_child(instance)
-		instance.global_position = global_position + Vector3(player_xz_direction.x, 0 ,player_xz_direction.y) * 20
-		instance.throw(Vector3(throw_dir.x, 0, throw_dir.y))
+		instance.global_position = global_position + throw_dir * 5
+		instance.throw(throw_dir)
+		await get_tree().create_timer(0.05).timeout
 	await get_tree().create_timer(3).timeout
 	mode = modes.IDLE
 
@@ -111,7 +127,7 @@ func update_enemy_health(amount: float):
 	$Sprite3D.modulate = Color(0.7, 0.7, 0.7, 1.0)
 	await get_tree().create_timer(0.1).timeout
 	$Sprite3D.modulate = Color(1.0, 1.0, 1.0, 1.0)
-	if amount <= 0:
+	if health <= 0:
 		die()
 
 func die():
@@ -119,15 +135,24 @@ func die():
 
 func change_mode():
 	mode = modes.CIRCLE
-	await get_tree().create_timer(3).timeout
-	while mode == modes.IDLE || mode == modes.CIRCLE:
-		mode = modes.values().pick_random()
+	next_mode = modes.IDLE
+	while next_mode == modes.IDLE || next_mode == modes.CIRCLE || next_mode == modes.PREVIEW:
+		next_mode = modes.values().pick_random()
 	print(modes)
-	print(mode)
+	print(next_mode)
+	await get_tree().create_timer(2).timeout
+	mode = modes.PREVIEW
+	await get_tree().create_timer(1).timeout
+	mode = next_mode
 	can_attack = false
+	start_attack()
 	await get_tree().create_timer(3).timeout
 	can_attack = true
-	print("ATTACK!")
+
+func start_attack():
+	match mode:
+		modes.DASH:
+			dash_dir = global_position.direction_to(player.global_position)
 
 func _on_timer_timeout() -> void:
 	if mode == modes.IDLE || mode == modes.BREAK:

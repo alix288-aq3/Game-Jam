@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://3xsqa3mub0f2"]
+
+[ext_resource type="Texture2D" uid="uid://bl76svyrgayic" path="res://assets/sandstone.jpg" id="1_d044j"]
+
+[resource]
+albedo_texture = ExtResource("1_d044j")
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 0.4
+uv1_scale = Vector3(4, 4, 4)

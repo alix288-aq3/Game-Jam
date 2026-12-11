@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://j0n01suxfxxk"]
 
-[ext_resource type="Script" uid="uid://bk127x81k400" path="res://scripts/fade.gd" id="1_nukjo"]
+[ext_resource type="Script" uid="uid://bk127x81k400" path="res://autoload/fade.gd" id="1_nukjo"]
 
 [node name="Fade" type="CanvasLayer" unique_id=1702634660]
 layer = 10
