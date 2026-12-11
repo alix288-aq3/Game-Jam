@@ -1,0 +1,640 @@
+[gd_scene format=3 uid="uid://bh51jfc64dryn"]
+
+[ext_resource type="PackedScene" uid="uid://t46hshy42em8" path="res://scenes/base_level_node.tscn" id="1_fi56y"]
+[ext_resource type="Script" uid="uid://fmep16yistlq" path="res://scripts/add_texture.gd" id="2_hldbq"]
+[ext_resource type="Material" uid="uid://pyjuxuuyvofk" path="res://materials/wall_material.tres" id="3_fsnos"]
+[ext_resource type="PackedScene" uid="uid://bjbuqxxvy47kp" path="res://scenes/next_level.tscn" id="4_mxx4w"]
+[ext_resource type="PackedScene" uid="uid://gcn8je72ormi" path="res://scenes/main_menu.tscn" id="5_vvoq0"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3xd07"]
+size = Vector3(200, 1, 200)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ksju7"]
+size = Vector3(200, 1, 200)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tqnj0"]
+size = Vector3(1, 121.375694, 95.784485)
+
+[sub_resource type="BoxMesh" id="BoxMesh_slbg3"]
+size = Vector3(1, 125.02896, 96.44522)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fi56y"]
+size = Vector3(1, 121.375694, 58.773163)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qwm0u"]
+size = Vector3(1, 124.0792, 58.841316)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hldbq"]
+size = Vector3(1, 121.375694, 55.5433)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fi56y"]
+size = Vector3(1, 124.0792, 56.119915)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hldbq"]
+size = Vector3(1, 124.0792, 54.960655)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fsnos"]
+size = Vector3(1, 124.0792, 57.15156)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fsnos"]
+size = Vector3(1, 121.375694, 109.93081)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_70kwm"]
+size = Vector3(1, 121.375694, 75.801834)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mxx4w"]
+size = Vector3(1, 121.375694, 210.81195)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vvoq0"]
+size = Vector3(1, 121.375694, 149.8441)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dwyms"]
+size = Vector3(1, 121.375694, 148.05331)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_l8eod"]
+size = Vector3(1, 121.375694, 148.7447)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6xwso"]
+size = Vector3(1, 121.375694, 70.7832)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5ke18"]
+size = Vector3(1, 121.375694, 96.7392)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_j14br"]
+size = Vector3(1, 121.375694, 111.93359)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0y7y4"]
+size = Vector3(1, 121.375694, 141.2417)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sfnul"]
+size = Vector3(1, 121.375694, 131.66968)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gruok"]
+size = Vector3(1, 121.375694, 157.49799)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h717f"]
+size = Vector3(1, 121.375694, 114.82477)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fea5r"]
+size = Vector3(1, 121.375694, 171.94745)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wjfic"]
+size = Vector3(1, 121.375694, 219.12042)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7kdu8"]
+size = Vector3(1, 121.375694, 251.5422)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d8o2j"]
+size = Vector3(1, 121.375694, 146.66464)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_s80yp"]
+size = Vector3(1, 121.375694, 127.460594)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vm1kt"]
+size = Vector3(1, 121.375694, 107.59885)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xqkqj"]
+size = Vector3(1, 121.375694, 170.74097)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ywvvp"]
+size = Vector3(1, 121.375694, 250.0097)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ieqpx"]
+size = Vector3(1, 121.375694, 157.8878)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fjwqv"]
+size = Vector3(1, 121.375694, 142.61871)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o2yhh"]
+size = Vector3(1, 121.375694, 18.944065)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wnnhf"]
+size = Vector3(1, 121.375694, 135.68152)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4xxd4"]
+size = Vector3(1, 121.375694, 117.29181)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ahsud"]
+size = Vector3(1, 121.375694, 75.24288)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_blerq"]
+size = Vector3(1, 121.375694, 74.12143)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gm210"]
+size = Vector3(1, 121.375694, 57.356194)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2ylsn"]
+size = Vector3(1, 121.375694, 88.4603)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wp5m2"]
+size = Vector3(1, 121.375694, 88.5335)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_iu1q5"]
+size = Vector3(1, 121.375694, 193.30254)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_orjhg"]
+size = Vector3(1, 121.375694, 246.86397)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3j2bn"]
+size = Vector3(1, 121.375694, 163.35342)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ips30"]
+size = Vector3(1, 121.375694, 101.71262)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0kx4y"]
+size = Vector3(1, 121.375694, 84.04642)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ofbdg"]
+size = Vector3(1, 121.375694, 329.1461)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_go6sp"]
+size = Vector3(1, 121.375694, 141.17899)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lolfx"]
+size = Vector3(1, 121.375694, 93.966286)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_004to"]
+size = Vector3(1, 121.375694, 123.3718)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dpj0g"]
+size = Vector3(1, 121.375694, 135.95697)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e0v1o"]
+size = Vector3(1, 121.375694, 273.64456)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4d2ly"]
+size = Vector3(1, 121.375694, 40.320072)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_idth2"]
+size = Vector3(1, 121.375694, 111.87101)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3axyr"]
+size = Vector3(1, 121.375694, 89.15669)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7sg85"]
+size = Vector3(1, 121.375694, 24.69701)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gg75w"]
+size = Vector3(1, 121.375694, 55.210773)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_n1pyt"]
+size = Vector3(1, 121.375694, 227.7127)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_up5hg"]
+size = Vector3(1, 121.375694, 161.27217)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sj4js"]
+size = Vector3(1, 121.375694, 300.10516)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i1dx4"]
+size = Vector3(1, 121.375694, 226.48993)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_t4lb3"]
+size = Vector3(1, 121.375694, 177.51613)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ninaw"]
+size = Vector3(1, 121.375694, 38.605293)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qgads"]
+size = Vector3(1, 121.375694, 20.765877)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2vq5a"]
+size = Vector3(1, 121.375694, 40.3682)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_t56rx"]
+size = Vector3(1, 121.375694, 58.0691)
+
+[node name="Level5" type="Node3D" unique_id=1193611959]
+
+[node name="BaseLevelNode" parent="." unique_id=1538832259 instance=ExtResource("1_fi56y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -95.110214, 14.970345, 81.49993)
+
+[node name="LevelGeometry" type="Node3D" parent="." unique_id=847218447]
+script = ExtResource("2_hldbq")
+new_material = ExtResource("3_fsnos")
+
+[node name="MapBounds" type="StaticBody3D" parent="LevelGeometry" unique_id=667490265]
+metadata/_edit_group_ = true
+metadata/_edit_lock_ = true
+
+[node name="Y-" type="CollisionShape3D" parent="LevelGeometry/MapBounds" unique_id=2051175987]
+shape = SubResource("BoxShape3D_3xd07")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/MapBounds/Y-" unique_id=386840555]
+mesh = SubResource("BoxMesh_ksju7")
+
+[node name="Z+" type="CollisionShape3D" parent="LevelGeometry/MapBounds" unique_id=339398971]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 100, 100)
+shape = SubResource("BoxShape3D_3xd07")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/MapBounds/Z+" unique_id=1922593313]
+mesh = SubResource("BoxMesh_ksju7")
+
+[node name="Z-" type="CollisionShape3D" parent="LevelGeometry/MapBounds" unique_id=2033188039]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 100, -100)
+shape = SubResource("BoxShape3D_3xd07")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/MapBounds/Z-" unique_id=635307866]
+mesh = SubResource("BoxMesh_ksju7")
+
+[node name="X+" type="CollisionShape3D" parent="LevelGeometry/MapBounds" unique_id=1267717692]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 100, 100, 0)
+shape = SubResource("BoxShape3D_3xd07")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/MapBounds/X+" unique_id=450654220]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1197052, 0)
+mesh = SubResource("BoxMesh_ksju7")
+
+[node name="X-" type="CollisionShape3D" parent="LevelGeometry/MapBounds" unique_id=632798924]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -100, 100, 0)
+shape = SubResource("BoxShape3D_3xd07")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/MapBounds/X-" unique_id=1387415127]
+mesh = SubResource("BoxMesh_ksju7")
+
+[node name="Maze" type="StaticBody3D" parent="LevelGeometry" unique_id=1712037047]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, -64.027145, 0, 68.23369)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=188093921]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, -64.27246, 67.39484, 56.49028)
+shape = SubResource("BoxShape3D_tqnj0")
+debug_color = Color(1, 0, 0, 1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/Maze/CollisionShape3D" unique_id=1236128779]
+transform = Transform3D(0.9999999, 0, 0, 0, 1.2035459, 0, 0, 0, 0.9999999, 0, -2.007019, 0.6867676)
+mesh = SubResource("BoxMesh_slbg3")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=324077528]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5056458, 67.39484, -20.1196)
+shape = SubResource("BoxShape3D_fi56y")
+debug_color = Color(1, 0, 0, 1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/Maze/CollisionShape3D3" unique_id=1468552230]
+transform = Transform3D(0.99999976, 0, 0, 0, 1.2035457, 0, 0, 0, 0.99999976, 0, -1.5556183, -0.079437256)
+mesh = SubResource("BoxMesh_qwm0u")
+
+[node name="CollisionShape3D14" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=1764791606]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.064264, 67.39484, -37.078445)
+shape = SubResource("BoxShape3D_hldbq")
+debug_color = Color(1, 0, 0, 1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/Maze/CollisionShape3D14" unique_id=1049724970]
+transform = Transform3D(0.99999976, 0, 0, 0, 1.2035457, 0, 0, 0, 0.99999976, 0, -1.5556183, -0.19628906)
+mesh = SubResource("BoxMesh_fi56y")
+
+[node name="CollisionShape3D16" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=1976620106]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 89.56046, 67.39484, -37.078445)
+shape = SubResource("BoxShape3D_hldbq")
+debug_color = Color(1, 0, 0, 1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/Maze/CollisionShape3D16" unique_id=1725514199]
+transform = Transform3D(0.99999976, 0, 0, 0, 1.2035457, 0, 0, 0, 0.99999976, 0, -1.5556183, -0.6291504)
+mesh = SubResource("BoxMesh_hldbq")
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=734782256]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72.27275, 67.39484, -20.1196)
+shape = SubResource("BoxShape3D_fi56y")
+debug_color = Color(1, 0, 0, 1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/Maze/CollisionShape3D5" unique_id=476088781]
+transform = Transform3D(0.99999976, 0, 0, 0, 1.2035457, 0, 0, 0, 0.99999976, 0, -1.5556183, 0.0043182373)
+mesh = SubResource("BoxMesh_fsnos")
+
+[node name="CollisionShape3D18" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=415130001]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 159.61742, 67.39484, -65.39911)
+shape = SubResource("BoxShape3D_fsnos")
+debug_color = Color(1, 0, 0, 1)
+
+[node name="CollisionShape3D71" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=1317772134]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 159.6174, 67.39484, -185.55553)
+shape = SubResource("BoxShape3D_70kwm")
+debug_color = Color(1, 0, 0, 1)
+
+[node name="CollisionShape3D7" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=2023033499]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 183.18977, 67.39484, -96.13899)
+shape = SubResource("BoxShape3D_mxx4w")
+debug_color = Color(1, 0, 0, 1)
+
+[node name="CollisionShape3D20" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=453227587]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 315.6567, 67.39484, -148.41809)
+shape = SubResource("BoxShape3D_vvoq0")
+debug_color = Color(1, 0, 0, 1)
+
+[node name="CollisionShape3D9" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=928237235]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 293.18817, 67.39484, -127.51831)
+shape = SubResource("BoxShape3D_dwyms")
+debug_color = Color(1, 0, 0, 1)
+
+[node name="CollisionShape3D11" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=1852530688]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 431.65448, 67.39484, 18.755447)
+shape = SubResource("BoxShape3D_dwyms")
+debug_color = Color(1, 0, 0, 1)
+
+[node name="CollisionShape3D22" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=124771432]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 446.45178, 67.39484, -0.47386932)
+shape = SubResource("BoxShape3D_l8eod")
+debug_color = Color(1, 0, 0, 1)
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=490504692]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -30.796894, 67.39484, 8.363439)
+shape = SubResource("BoxShape3D_6xwso")
+debug_color = Color(1, 0, 0, 1)
+
+[node name="CollisionShape3D17" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=892726737]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 124.34166, 67.39484, -11.427033)
+shape = SubResource("BoxShape3D_6xwso")
+debug_color = Color(1, 0, 0, 1)
+
+[node name="CollisionShape3D13" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=1039345101]
+transform = Transform3D(-4.371138e-08, 0, 0.99999976, 0, 0.99999976, 0, -0.99999976, 0, -4.371138e-08, -71.49371, 67.39484, -9.891937)
+shape = SubResource("BoxShape3D_5ke18")
+debug_color = Color(1, 0, 0, 1)
+
+[node name="CollisionShape3D6" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=288331362]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 127.47113, 67.39484, 8.363438)
+shape = SubResource("BoxShape3D_j14br")
+debug_color = Color(1, 0, 0, 1)
+
+[node name="CollisionShape3D10" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=812836088]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 363.4811, 67.39484, -54.4637)
+shape = SubResource("BoxShape3D_0y7y4")
+debug_color = Color(1, 0, 0, 1)
+
+[node name="CollisionShape3D21" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=859623321]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 380.92728, 67.39484, -74.50851)
+shape = SubResource("BoxShape3D_sfnul")
+debug_color = Color(1, 0, 0, 1)
+
+[node name="CollisionShape3D23" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=1700180836]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 511.64154, 67.39484, 72.942856)
+shape = SubResource("BoxShape3D_sfnul")
+debug_color = Color(1, 0, 0, 1)
+
+[node name="CollisionShape3D12" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=1004935212]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 502.05927, 67.39484, 92.39758)
+shape = SubResource("BoxShape3D_0y7y4")
+debug_color = Color(1, 0, 0, 1)
+
+[node name="CollisionShape3D8" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=1423257842]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 238.33368, 67.39484, -199.8636)
+shape = SubResource("BoxShape3D_j14br")
+debug_color = Color(1, 0, 0, 1)
+
+[node name="CollisionShape3D19" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=263208801]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 237.52975, 67.39484, -222.80869)
+shape = SubResource("BoxShape3D_gruok")
+debug_color = Color(1, 0, 0, 1)
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=1150720177]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 38.502438, 67.39484, -48.395203)
+shape = SubResource("BoxShape3D_6xwso")
+debug_color = Color(1, 0, 0, 1)
+
+[node name="CollisionShape3D15" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=195651312]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 32.706547, 67.39484, -64.57181)
+shape = SubResource("BoxShape3D_h717f")
+debug_color = Color(1, 0, 0, 1)
+
+[node name="CollisionShape3D24" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=1909455766]
+transform = Transform3D(-4.371138e-08, 0, 0.99999976, 0, 0.99999976, 0, -0.99999976, 0, -4.371138e-08, -32.17862, 67.39484, -308.85107)
+shape = SubResource("BoxShape3D_fea5r")
+debug_color = Color(0.011764706, 0, 1, 1)
+
+[node name="CollisionShape3D49" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=1720429959]
+transform = Transform3D(-4.371138e-08, 0, 0.99999976, 0, 0.99999976, 0, -0.99999976, 0, -4.371138e-08, 136.63257, 67.340515, -119.58036)
+shape = SubResource("BoxShape3D_wjfic")
+debug_color = Color(0.011764706, 0, 1, 1)
+
+[node name="CollisionShape3D55" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=934531418]
+transform = Transform3D(-4.371138e-08, 0, 0.99999976, 0, 0.99999976, 0, -0.99999976, 0, -4.371138e-08, 261.5428, 67.340515, 27.914581)
+shape = SubResource("BoxShape3D_7kdu8")
+debug_color = Color(0.011764706, 0, 1, 1)
+
+[node name="CollisionShape3D47" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=559561234]
+transform = Transform3D(-4.371138e-08, 0, 0.99999976, 0, 0.99999976, 0, -0.99999976, 0, -4.371138e-08, -44.820007, 67.39484, -290.04153)
+shape = SubResource("BoxShape3D_d8o2j")
+debug_color = Color(0.011764706, 0, 1, 1)
+
+[node name="CollisionShape3D32" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=172092495]
+transform = Transform3D(-4.371138e-08, 0, 0.99999976, 0, 0.99999976, 0, -0.99999976, 0, -4.371138e-08, 56.74713, 67.39484, -419.51187)
+shape = SubResource("BoxShape3D_fea5r")
+debug_color = Color(0.011764706, 0, 1, 1)
+
+[node name="CollisionShape3D51" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=1894725672]
+transform = Transform3D(-4.371138e-08, 0, 0.99999976, 0, 0.99999976, 0, -0.99999976, 0, -4.371138e-08, 57.922577, 67.39484, -397.62305)
+shape = SubResource("BoxShape3D_s80yp")
+debug_color = Color(0.011764706, 0, 1, 1)
+
+[node name="CollisionShape3D39" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=1241322823]
+transform = Transform3D(-4.371138e-08, 0, 0.99999976, 0, 0.99999976, 0, -0.99999976, 0, -4.371138e-08, 236.34521, 67.39484, -398.71356)
+shape = SubResource("BoxShape3D_vm1kt")
+debug_color = Color(0.011764706, 0, 1, 1)
+
+[node name="CollisionShape3D41" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=826431979]
+transform = Transform3D(-4.371138e-08, 0, 0.99999976, 0, 0.99999976, 0, -0.99999976, 0, -4.371138e-08, 236.34517, 67.39484, -492.47687)
+shape = SubResource("BoxShape3D_vm1kt")
+debug_color = Color(0.011764706, 0, 1, 1)
+
+[node name="CollisionShape3D48" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=1868095327]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 27.231033, 67.39484, -204.43347)
+shape = SubResource("BoxShape3D_xqkqj")
+debug_color = Color(0.011764706, 0, 1, 1)
+
+[node name="CollisionShape3D50" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=180820305]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 120.77764, 67.39484, -272.45844)
+shape = SubResource("BoxShape3D_ywvvp")
+debug_color = Color(0.011764706, 0, 1, 1)
+
+[node name="CollisionShape3D42" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=972428003]
+transform = Transform3D(-4.371138e-08, 0, 0.99999976, 0, 0.99999976, 0, -0.99999976, 0, -4.371138e-08, 367.4331, 67.39484, -399.641)
+shape = SubResource("BoxShape3D_ieqpx")
+debug_color = Color(0.011764706, 0, 1, 1)
+
+[node name="CollisionShape3D61" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=1125776499]
+transform = Transform3D(-4.371138e-08, 0, 0.99999976, 0, 0.99999976, 0, -0.99999976, 0, -4.371138e-08, 359.7985, 67.39484, -373.62494)
+shape = SubResource("BoxShape3D_fjwqv")
+debug_color = Color(0.011764706, 0, 1, 1)
+
+[node name="CollisionShape3D62" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=522959338]
+transform = Transform3D(-4.371138e-08, 0, 0.99999976, 0, 0.99999976, 0, -0.99999976, 0, -4.371138e-08, 370.93872, 67.39484, -285.32)
+shape = SubResource("BoxShape3D_o2yhh")
+debug_color = Color(0.011764706, 0, 1, 1)
+
+[node name="CollisionShape3D43" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=352586874]
+transform = Transform3D(-4.371138e-08, 0, 0.99999976, 0, 0.99999976, 0, -0.99999976, 0, -4.371138e-08, 312.21158, 67.39484, -107.05765)
+shape = SubResource("BoxShape3D_wnnhf")
+debug_color = Color(0.011764706, 0, 1, 1)
+
+[node name="CollisionShape3D58" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=1072703894]
+transform = Transform3D(-4.371138e-08, 0, 0.99999976, 0, 0.99999976, 0, -0.99999976, 0, -4.371138e-08, 303.0166, 67.39484, -125.2428)
+shape = SubResource("BoxShape3D_4xxd4")
+debug_color = Color(0.011764706, 0, 1, 1)
+
+[node name="CollisionShape3D34" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=889439433]
+transform = Transform3D(-4.371138e-08, 0, 0.99999976, 0, 0.99999976, 0, -0.99999976, 0, -4.371138e-08, 178.03543, 67.39484, -343.4807)
+shape = SubResource("BoxShape3D_ahsud")
+debug_color = Color(0.011764706, 0, 1, 1)
+
+[node name="CollisionShape3D66" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=430648615]
+transform = Transform3D(-4.371138e-08, 0, 0.99999976, 0, 0.99999976, 0, -0.99999976, 0, -4.371138e-08, 236.02, 67.39484, -382.9795)
+shape = SubResource("BoxShape3D_blerq")
+debug_color = Color(0.011764706, 0, 1, 1)
+
+[node name="CollisionShape3D36" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=1846561972]
+transform = Transform3D(-4.371138e-08, 0, 0.99999976, 0, 0.99999976, 0, -0.99999976, 0, -4.371138e-08, 252.40222, 67.39484, -305.476)
+shape = SubResource("BoxShape3D_ahsud")
+debug_color = Color(0.011764706, 0, 1, 1)
+
+[node name="CollisionShape3D68" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=2134166964]
+transform = Transform3D(-4.371138e-08, 0, 0.99999976, 0, 0.99999976, 0, -0.99999976, 0, -4.371138e-08, 243.45882, 67.39484, -328.92444)
+shape = SubResource("BoxShape3D_gm210")
+debug_color = Color(0.011764706, 0, 1, 1)
+
+[node name="CollisionShape3D69" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=38949425]
+transform = Transform3D(-4.371138e-08, 0, 0.99999976, 0, 0.99999976, 0, -0.99999976, 0, -4.371138e-08, 227.90671, 67.39484, -469.1291)
+shape = SubResource("BoxShape3D_2ylsn")
+debug_color = Color(0.011764706, 0, 1, 1)
+
+[node name="CollisionShape3D64" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=1850574815]
+transform = Transform3D(-4.371138e-08, 0, 0.99999976, 0, 0.99999976, 0, -0.99999976, 0, -4.371138e-08, 185.24316, 67.39484, -358.34885)
+shape = SubResource("BoxShape3D_wp5m2")
+debug_color = Color(0.011764706, 0, 1, 1)
+
+[node name="CollisionShape3D26" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=1325347784]
+transform = Transform3D(-4.371138e-08, 0, 0.99999976, 0, 0.99999976, 0, -0.99999976, 0, -4.371138e-08, 150.0464, 67.39484, -148.37369)
+shape = SubResource("BoxShape3D_iu1q5")
+debug_color = Color(0.011764706, 0, 1, 1)
+
+[node name="CollisionShape3D28" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=156305705]
+transform = Transform3D(-4.371138e-08, 0, 0.99999976, 0, 0.99999976, 0, -0.99999976, 0, -4.371138e-08, 251.63017, 67.39484, 45.726013)
+shape = SubResource("BoxShape3D_orjhg")
+debug_color = Color(0.011764706, 0, 1, 1)
+
+[node name="CollisionShape3D25" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=837978415]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 54.273834, 67.39484, -229.68382)
+shape = SubResource("BoxShape3D_3j2bn")
+debug_color = Color(0.011764706, 0, 1, 1)
+
+[node name="CollisionShape3D45" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=22638451]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 313.41113, 67.39484, -3.8751526)
+shape = SubResource("BoxShape3D_ips30")
+debug_color = Color(0.011764706, 0, 1, 1)
+
+[node name="CollisionShape3D56" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=386410318]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 291.59766, 67.39484, -12.708252)
+shape = SubResource("BoxShape3D_0kx4y")
+debug_color = Color(0.011764706, 0, 1, 1)
+
+[node name="CollisionShape3D46" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=1631099971]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 445.85562, 67.39484, -238.42238)
+shape = SubResource("BoxShape3D_ofbdg")
+debug_color = Color(0.011764706, 0, 1, 1)
+
+[node name="CollisionShape3D67" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=243475564]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 271.735, 67.39484, -399.18802)
+shape = SubResource("BoxShape3D_go6sp")
+debug_color = Color(0.011764706, 0, 1, 1)
+
+[node name="CollisionShape3D37" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=1830306549]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 289.3423, 67.39484, -352.10388)
+shape = SubResource("BoxShape3D_lolfx")
+debug_color = Color(0.011764706, 0, 1, 1)
+
+[node name="CollisionShape3D40" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=1406301743]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 289.3423, 67.39484, -445.88574)
+shape = SubResource("BoxShape3D_lolfx")
+debug_color = Color(0.011764706, 0, 1, 1)
+
+[node name="CollisionShape3D35" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=1657402000]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 214.73178, 67.39484, -283.9687)
+shape = SubResource("BoxShape3D_004to")
+debug_color = Color(0.011764706, 0, 1, 1)
+
+[node name="CollisionShape3D63" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=2051327072]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 229.20752, 67.39484, -290.2612)
+shape = SubResource("BoxShape3D_dpj0g")
+debug_color = Color(0.011764706, 0, 1, 1)
+
+[node name="CollisionShape3D33" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=205723418]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 141.90698, 67.39484, -284.5038)
+shape = SubResource("BoxShape3D_e0v1o")
+debug_color = Color(0.011764706, 0, 1, 1)
+
+[node name="CollisionShape3D65" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=1370394553]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 199.79599, 67.39484, -363.23596)
+shape = SubResource("BoxShape3D_4d2ly")
+debug_color = Color(0.011764706, 0, 1, 1)
+
+[node name="CollisionShape3D31" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=377611788]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, -27.748413, 67.39484, -363.936)
+shape = SubResource("BoxShape3D_idth2")
+debug_color = Color(0.011764706, 0, 1, 1)
+
+[node name="CollisionShape3D52" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=1562370073]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, -5.0186615, 67.39484, -352.57883)
+shape = SubResource("BoxShape3D_3axyr")
+debug_color = Color(0.011764706, 0, 1, 1)
+
+[node name="CollisionShape3D70" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=1083923759]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 184.09692, 67.39484, -481.01642)
+shape = SubResource("BoxShape3D_7sg85")
+debug_color = Color(0.011764706, 0, 1, 1)
+
+[node name="CollisionShape3D38" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=864247392]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 183.50372, 67.39484, -371.08856)
+shape = SubResource("BoxShape3D_gg75w")
+debug_color = Color(0.011764706, 0, 1, 1)
+
+[node name="CollisionShape3D27" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=1405777904]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 245.31078, 67.39484, -85.949646)
+shape = SubResource("BoxShape3D_n1pyt")
+debug_color = Color(0.011764706, 0, 1, 1)
+
+[node name="CollisionShape3D59" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=452742922]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 362.33313, 67.39484, -205.6384)
+shape = SubResource("BoxShape3D_up5hg")
+debug_color = Color(0.011764706, 0, 1, 1)
+
+[node name="CollisionShape3D60" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=1624085929]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 430.57715, 67.39484, -223.84464)
+shape = SubResource("BoxShape3D_sj4js")
+debug_color = Color(0.011764706, 0, 1, 1)
+
+[node name="CollisionShape3D53" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=255757885]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 228.34827, 67.39484, -86.561066)
+shape = SubResource("BoxShape3D_i1dx4")
+debug_color = Color(0.011764706, 0, 1, 1)
+
+[node name="CollisionShape3D44" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=699664079]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 379.33875, 67.39484, -195.71512)
+shape = SubResource("BoxShape3D_t4lb3")
+debug_color = Color(0.011764706, 0, 1, 1)
+
+[node name="CollisionShape3D29" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=1919033870]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 127.65764, 67.39484, 26.80835)
+shape = SubResource("BoxShape3D_ninaw")
+debug_color = Color(0.011764706, 0, 1, 1)
+
+[node name="CollisionShape3D54" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=1429573704]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 136.4642, 67.39484, 17.888641)
+shape = SubResource("BoxShape3D_qgads")
+debug_color = Color(0.011764706, 0, 1, 1)
+
+[node name="CollisionShape3D30" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=547479541]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 375.39832, 67.39484, 64.86203)
+shape = SubResource("BoxShape3D_2vq5a")
+debug_color = Color(0.011764706, 0, 1, 1)
+
+[node name="CollisionShape3D57" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=1604914124]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 387.55573, 67.39484, 56.011536)
+shape = SubResource("BoxShape3D_t56rx")
+debug_color = Color(0.011764706, 0, 1, 1)
+
+[node name="Spawners" type="Node3D" parent="." unique_id=14396987]
+
+[node name="Keys" type="Node3D" parent="." unique_id=1638848874]
+
+[node name="NextLevel" parent="." unique_id=1139525686 instance=ExtResource("4_mxx4w")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9428477, 56.38433, -11.093179)
+next_level = ExtResource("5_vvoq0")
+keys_need = 1

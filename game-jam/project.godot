@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Game jam"
+config/name="Hyper Panic"
 run/main_scene="uid://gcn8je72ormi"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://assets/icon.svg"

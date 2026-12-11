@@ -20,6 +20,7 @@ shader_parameter/noise_texture = SubResource("NoiseTexture2D_jq8tk")
 shader_parameter/contrast = 3.0000000447036
 shader_parameter/contrast_cutoff = 0.5
 shader_parameter/contrast_noise = 1.0
+shader_parameter/noise_overlay = 0.0
 shader_parameter/pixelate_size = 4.0000000447036
 shader_parameter/pixelate_overlay = 0.80000001192096
 shader_parameter/color_multiplier = Vector3(1, 0.7, 0.5)

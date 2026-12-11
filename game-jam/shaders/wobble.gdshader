@@ -24,7 +24,7 @@ uniform vec3 uv2_offset;
 void vertex() {
 	UV = UV * uv1_scale.xy + uv1_offset.xy;
 	
-	VERTEX += sin(VERTEX.y * 10.0 + TIME * 3.0) / 10.0;
+	VERTEX += sin(VERTEX.y * 10.0 + TIME * 3.0) / 50.0;
 }
 
 void fragment() {
