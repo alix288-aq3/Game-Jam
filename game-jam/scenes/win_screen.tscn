@@ -1,0 +1,131 @@
+[gd_scene format=3 uid="uid://gyln8ahsajet"]
+
+[ext_resource type="Texture2D" uid="uid://drch6cpnoaqoe" path="res://assets/bg.jpg" id="1_2l6cc"]
+[ext_resource type="Shader" uid="uid://2qi8fvl2buw6" path="res://shaders/deepfry.gdshader" id="2_e41g7"]
+[ext_resource type="Script" uid="uid://jgkmm5x08ylh" path="res://scripts/spritefall.gd" id="3_0lrm4"]
+[ext_resource type="Script" uid="uid://cwp2mkwab6eo" path="res://scripts/winscreen.gd" id="3_e41g7"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_6s1kg"]
+noise_type = 2
+frequency = 0.0131
+fractal_octaves = 1
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_jq8tk"]
+noise = SubResource("FastNoiseLite_6s1kg")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bqn3h"]
+shader = ExtResource("2_e41g7")
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_jq8tk")
+shader_parameter/contrast = 3.0000000447036
+shader_parameter/contrast_cutoff = 0.60000000894072
+shader_parameter/contrast_noise = 1.0
+shader_parameter/noise_overlay = 0.0
+shader_parameter/pixelate_size = 4.0000000447036
+shader_parameter/pixelate_overlay = 0.80000001192096
+shader_parameter/color_multiplier = Vector3(0, 1, 5)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_w33n5"]
+
+[node name="WinScreen" type="Node2D" unique_id=506607978]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2052252501]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=812560536]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="TextureRect" parent="CanvasLayer/Control" unique_id=2032586138]
+z_index = -5
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_2l6cc")
+expand_mode = 1
+
+[node name="Shader" type="ColorRect" parent="CanvasLayer/Control" unique_id=2134374203]
+z_index = -1
+material = SubResource("ShaderMaterial_bqn3h")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/Control" unique_id=946578310]
+custom_maximum_size = Vector2(512, 512)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0
+offset_top = -210.0
+offset_right = 256.0
+offset_bottom = 210.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/PanelContainer" unique_id=341121086]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/PanelContainer/MarginContainer" unique_id=1979512695]
+layout_mode = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/PanelContainer/MarginContainer/VBoxContainer" unique_id=923725614]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "YOU WON!"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="CanvasLayer/Control/PanelContainer/MarginContainer/VBoxContainer" unique_id=291539977]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "You survived the hallucinations of your dreams and escaped!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="HSeparator2" type="HSeparator" parent="CanvasLayer/Control/PanelContainer/MarginContainer/VBoxContainer" unique_id=419310022]
+layout_mode = 2
+theme_override_constants/separation = 16
+theme_override_styles/separator = SubResource("StyleBoxEmpty_w33n5")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control/PanelContainer/MarginContainer/VBoxContainer" unique_id=922037098]
+layout_mode = 2
+alignment = 1
+script = ExtResource("3_e41g7")
+
+[node name="Button" type="Button" parent="CanvasLayer/Control/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=722107238]
+layout_mode = 2
+text = "Back to Menu"
+
+[node name="Button2" type="Button" parent="CanvasLayer/Control/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=2129165520]
+layout_mode = 2
+text = "Quit Game"
+
+[node name="Spritefall" type="Node2D" parent="." unique_id=2023121676]
+z_index = -3
+script = ExtResource("3_0lrm4")
+
+[node name="Timer" type="Timer" parent="Spritefall" unique_id=84885545]
+wait_time = 0.05
+autostart = true
+
+[connection signal="pressed" from="CanvasLayer/Control/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Button" to="CanvasLayer/Control/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" method="_on_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Button2" to="CanvasLayer/Control/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" method="_on_button_2_pressed"]
+[connection signal="timeout" from="Spritefall/Timer" to="Spritefall" method="_on_timer_timeout"]

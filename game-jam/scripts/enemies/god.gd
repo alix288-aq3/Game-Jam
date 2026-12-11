@@ -155,7 +155,7 @@ func update_enemy_health(amount: float):
 		die()
 
 func die():
-	queue_free()
+	get_tree().change_scene_to_file("res://scenes/win_screen.tscn")
 
 func change_mode():
 	mode = modes.CIRCLE
