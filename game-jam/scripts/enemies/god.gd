@@ -97,7 +97,7 @@ func _physics_process(delta: float) -> void:
 					target_position = player.global_position - Vector3(player_xz_direction.x * target_distance, 0, player_xz_direction.y * target_distance) + Vector3(0,y_offset,0)
 					target_position += player_direction.rotated(Vector3(0,1,0), deg_to_rad(90)) * 10
 				modes.SUN:
-					speed_mod = 5
+					speed_mod = 2
 					var target_distance = 30
 					var y_offset = 10
 					target_position = player.global_position - Vector3(player_xz_direction.x * target_distance, 0, player_xz_direction.y * target_distance) + Vector3(0,y_offset,0)
@@ -145,8 +145,9 @@ func die():
 func change_mode():
 	mode = modes.CIRCLE
 	next_mode = modes.IDLE
-	while next_mode == modes.IDLE || next_mode == modes.CIRCLE || next_mode == modes.PREVIEW:
-		next_mode = modes.values().pick_random()
+	#while next_mode == modes.IDLE || next_mode == modes.CIRCLE || next_mode == modes.PREVIEW:
+	#	next_mode = modes.values().pick_random()
+	next_mode = modes.SUN
 	print(modes)
 	print(next_mode)
 	await get_tree().create_timer(2).timeout
