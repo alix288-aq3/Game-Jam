@@ -202,7 +202,7 @@ func start_attack():
 				enemy_node.add_child(instance)
 				instance.global_position = global_position + Vector3(0,5,0) * i
 				await get_tree().create_timer(randf_range(0.5,1.5)).timeout
-			mode = modes.CIRCLE
+			mode = modes.BREAK
 		
 
 func _on_timer_timeout() -> void:
