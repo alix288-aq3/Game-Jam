@@ -4,8 +4,14 @@
 [ext_resource type="Script" uid="uid://fmep16yistlq" path="res://scripts/add_texture.gd" id="2_5vn0v"]
 [ext_resource type="Material" uid="uid://pyjuxuuyvofk" path="res://materials/wall_material.tres" id="3_ts8eg"]
 [ext_resource type="Material" uid="uid://cknf7b2agilar" path="res://materials/wall_material_static.tres" id="4_um320"]
+[ext_resource type="PackedScene" uid="uid://smj24h6pqegq" path="res://scenes/enemy_spawner.tscn" id="5_4wsov"]
+[ext_resource type="PackedScene" uid="uid://cbv21xrfpaomg" path="res://scenes/key.tscn" id="5_5vn0v"]
 [ext_resource type="PackedScene" uid="uid://bjbuqxxvy47kp" path="res://scenes/next_level.tscn" id="5_glw47"]
-[ext_resource type="PackedScene" uid="uid://gcn8je72ormi" path="res://scenes/main_menu.tscn" id="6_4wsov"]
+[ext_resource type="PackedScene" uid="uid://ctluvo5xha2jc" path="res://scenes/enemies/blahaj.tscn" id="6_qvnao"]
+[ext_resource type="PackedScene" uid="uid://bh51jfc64dryn" path="res://scenes/levels/level_5.tscn" id="6_rej77"]
+[ext_resource type="PackedScene" uid="uid://djaj0pnn5206j" path="res://scenes/enemies/eye_enemy.tscn" id="7_hsvsk"]
+[ext_resource type="PackedScene" uid="uid://l3rronrgq70s" path="res://scenes/enemies/pig_enemy.tscn" id="7_qvnao"]
+[ext_resource type="PackedScene" uid="uid://sdadtr6r8t6p" path="res://scenes/enemies/birdeye.tscn" id="8_fcb7b"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_6iamk"]
 size = Vector3(10, 1, 20)
@@ -2074,9 +2080,316 @@ mesh = SubResource("SphereMesh_dwbtc")
 
 [node name="Spawners" type="Node3D" parent="." unique_id=14396987]
 
+[node name="BlahajSpawner1" parent="Spawners" unique_id=1701562457 instance=ExtResource("5_4wsov")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.117275, 16.636452, 0)
+enemy_scene = ExtResource("6_qvnao")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="BlahajSpawner2" parent="Spawners" unique_id=1999033303 instance=ExtResource("5_4wsov")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.936752, 38.49313, -6.033634)
+enemy_scene = ExtResource("6_qvnao")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="BlahajSpawner3" parent="Spawners" unique_id=1963572877 instance=ExtResource("5_4wsov")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.936752, 38.49313, -70.29189)
+enemy_scene = ExtResource("6_qvnao")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="BlahajSpawner4" parent="Spawners" unique_id=2116552185 instance=ExtResource("5_4wsov")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7477798, 38.49313, -59.90896)
+enemy_scene = ExtResource("6_qvnao")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="BlahajSpawner5" parent="Spawners" unique_id=1351178431 instance=ExtResource("5_4wsov")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7477798, 48.995197, -34.88408)
+enemy_scene = ExtResource("6_qvnao")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="BlahajSpawner6" parent="Spawners" unique_id=1931854028 instance=ExtResource("5_4wsov")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.742165, 36.83959, -21.202206)
+enemy_scene = ExtResource("6_qvnao")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="BlahajSpawner7" parent="Spawners" unique_id=1019599253 instance=ExtResource("5_4wsov")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.742165, 65.853134, -21.202206)
+enemy_scene = ExtResource("6_qvnao")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="BlahajSpawner8" parent="Spawners" unique_id=273203999 instance=ExtResource("5_4wsov")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -53.50343, 43.494823, 40.446472)
+enemy_scene = ExtResource("6_qvnao")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="BlahajSpawner9" parent="Spawners" unique_id=603747266 instance=ExtResource("5_4wsov")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.078686, 23.822842, 66.09584)
+enemy_scene = ExtResource("6_qvnao")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="BlahajSpawner10" parent="Spawners" unique_id=1853941844 instance=ExtResource("5_4wsov")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.637749, 23.227924, 54.736706)
+enemy_scene = ExtResource("6_qvnao")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="BlahajSpawner11" parent="Spawners" unique_id=1042775046 instance=ExtResource("5_4wsov")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.01163, 23.227924, 46.986664)
+enemy_scene = ExtResource("6_qvnao")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="BlahajSpawner12" parent="Spawners" unique_id=768116643 instance=ExtResource("5_4wsov")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.548332, 55.812904, 23.796139)
+enemy_scene = ExtResource("6_qvnao")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="BlahajSpawner13" parent="Spawners" unique_id=1926563952 instance=ExtResource("5_4wsov")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.904325, 86.69992, 16.424719)
+enemy_scene = ExtResource("6_qvnao")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="BlahajSpawner14" parent="Spawners" unique_id=822381629 instance=ExtResource("5_4wsov")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.399641, 86.69992, -27.69355)
+enemy_scene = ExtResource("6_qvnao")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="PigSpawn" parent="Spawners" unique_id=807639610 instance=ExtResource("5_4wsov")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.399641, 86.69992, -13.666196)
+enemy_scene = ExtResource("7_qvnao")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="PigSpawn2" parent="Spawners" unique_id=730072696 instance=ExtResource("5_4wsov")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.663408, 86.69992, -13.666196)
+enemy_scene = ExtResource("7_qvnao")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="PigSpawn3" parent="Spawners" unique_id=31080272 instance=ExtResource("5_4wsov")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.668278, 86.69992, -41.914474)
+enemy_scene = ExtResource("7_qvnao")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="PigSpawn4" parent="Spawners" unique_id=757193551 instance=ExtResource("5_4wsov")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.620571, 86.69992, -41.914474)
+enemy_scene = ExtResource("7_qvnao")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="PigSpawn5" parent="Spawners" unique_id=221375677 instance=ExtResource("5_4wsov")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.620571, 54.324028, -41.914474)
+enemy_scene = ExtResource("7_qvnao")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="PigSpawn6" parent="Spawners" unique_id=1820094240 instance=ExtResource("5_4wsov")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50.65762, 54.324028, -41.914474)
+enemy_scene = ExtResource("7_qvnao")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="PigSpawn7" parent="Spawners" unique_id=1072177216 instance=ExtResource("5_4wsov")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50.65762, 54.324028, 5.4630394)
+enemy_scene = ExtResource("7_qvnao")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="PigSpawn8" parent="Spawners" unique_id=310301169 instance=ExtResource("5_4wsov")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.700562, 54.324028, 5.4630394)
+enemy_scene = ExtResource("7_qvnao")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="PigSpawn9" parent="Spawners" unique_id=987032317 instance=ExtResource("5_4wsov")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.700562, 48.83988, -34.94746)
+enemy_scene = ExtResource("7_qvnao")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="PigSpawn10" parent="Spawners" unique_id=288951995 instance=ExtResource("5_4wsov")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.700562, 48.83988, -46.067505)
+enemy_scene = ExtResource("7_qvnao")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="PigSpawn11" parent="Spawners" unique_id=2080336941 instance=ExtResource("5_4wsov")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.81574, 48.83988, -46.067505)
+enemy_scene = ExtResource("7_qvnao")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="PigSpawn12" parent="Spawners" unique_id=1646213797 instance=ExtResource("5_4wsov")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.81574, 48.83988, -23.41795)
+enemy_scene = ExtResource("7_qvnao")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="PigSpawn13" parent="Spawners" unique_id=933828415 instance=ExtResource("5_4wsov")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.81574, 25.951878, -23.41795)
+enemy_scene = ExtResource("7_qvnao")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="PigSpawn14" parent="Spawners" unique_id=489619332 instance=ExtResource("5_4wsov")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 91.96936, 25.951878, -54.8335)
+enemy_scene = ExtResource("7_qvnao")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="PigSpawn15" parent="Spawners" unique_id=872566564 instance=ExtResource("5_4wsov")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.948242, 25.951878, -54.8335)
+enemy_scene = ExtResource("7_qvnao")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="PigSpawn16" parent="Spawners" unique_id=1279609728 instance=ExtResource("5_4wsov")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.37062, 25.951878, -54.8335)
+enemy_scene = ExtResource("7_qvnao")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="PigSpawn17" parent="Spawners" unique_id=1591453042 instance=ExtResource("5_4wsov")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.37062, 25.951878, 12.49654)
+enemy_scene = ExtResource("7_qvnao")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="PigSpawn18" parent="Spawners" unique_id=466021597 instance=ExtResource("5_4wsov")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.102715, 25.951878, 93.524414)
+enemy_scene = ExtResource("7_qvnao")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="PigSpawn19" parent="Spawners" unique_id=914045710 instance=ExtResource("5_4wsov")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.85539, 13.819077, 21.231323)
+enemy_scene = ExtResource("7_qvnao")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="EyeSpawner1" parent="Spawners" unique_id=2139577057 instance=ExtResource("5_4wsov")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.7576, 86.69992, -27.69355)
+enemy_scene = ExtResource("7_hsvsk")
+max_spawns = 5
+min_player_dist = 40.0
+max_player_dist = 60.0
+
+[node name="EyeSpawner2" parent="Spawners" unique_id=1498347653 instance=ExtResource("5_4wsov")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.82573, 86.69992, -6.620158)
+enemy_scene = ExtResource("7_hsvsk")
+max_spawns = 5
+min_player_dist = 40.0
+max_player_dist = 60.0
+
+[node name="EyeSpawner3" parent="Spawners" unique_id=556162901 instance=ExtResource("5_4wsov")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.456692, 46.798233, -2.7338927)
+enemy_scene = ExtResource("7_hsvsk")
+max_spawns = 5
+min_player_dist = 40.0
+max_player_dist = 60.0
+
+[node name="EyeSpawner4" parent="Spawners" unique_id=107649449 instance=ExtResource("5_4wsov")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.994896, 46.798233, 50.721287)
+enemy_scene = ExtResource("7_hsvsk")
+max_spawns = 5
+min_player_dist = 40.0
+max_player_dist = 60.0
+
+[node name="EyeSpawner5" parent="Spawners" unique_id=908751378 instance=ExtResource("5_4wsov")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64.53801, 46.798233, -2.8293877)
+enemy_scene = ExtResource("7_hsvsk")
+max_spawns = 5
+min_player_dist = 40.0
+max_player_dist = 60.0
+
+[node name="EyeSpawner6" parent="Spawners" unique_id=444997755 instance=ExtResource("5_4wsov")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.934576, 57.898834, -7.487769)
+enemy_scene = ExtResource("7_hsvsk")
+max_spawns = 5
+min_player_dist = 40.0
+max_player_dist = 60.0
+
+[node name="EyeSpawner7" parent="Spawners" unique_id=280277523 instance=ExtResource("5_4wsov")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.47644, 50.33168, -22.94685)
+enemy_scene = ExtResource("7_hsvsk")
+max_spawns = 5
+min_player_dist = 40.0
+max_player_dist = 60.0
+
+[node name="EyeSpawner8" parent="Spawners" unique_id=292549356 instance=ExtResource("5_4wsov")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.47644, 32.101593, 60.113888)
+enemy_scene = ExtResource("7_hsvsk")
+max_spawns = 5
+min_player_dist = 40.0
+max_player_dist = 60.0
+
+[node name="BirdEyeSpawner" parent="Spawners" unique_id=1884882639 instance=ExtResource("5_4wsov")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.068024, 32.101593, 60.113888)
+enemy_scene = ExtResource("8_fcb7b")
+spawn_interval = 4.0
+max_spawns = 5
+min_player_dist = 40.0
+max_player_dist = 60.0
+
 [node name="Keys" type="Node3D" parent="." unique_id=1638848874]
 
+[node name="Key" parent="Keys" unique_id=976174367 instance=ExtResource("5_5vn0v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7623901, 20.964586, 4.4232445)
+
+[node name="Key2" parent="Keys" unique_id=216694119 instance=ExtResource("5_5vn0v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3814392, 51.71671, 67.7645)
+
+[node name="Key3" parent="Keys" unique_id=1334455346 instance=ExtResource("5_5vn0v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.291522, 63.74863, 32.369106)
+
+[node name="Key4" parent="Keys" unique_id=1075445907 instance=ExtResource("5_5vn0v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.330853, 29.033062, -12.295976)
+
 [node name="NextLevel" parent="." unique_id=1139525686 instance=ExtResource("5_glw47")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9428477, 56.38433, -11.093179)
-next_level = ExtResource("6_4wsov")
-keys_need = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9428477, 56.157234, -11.093179)
+next_level = ExtResource("6_rej77")
+keys_need = 4
