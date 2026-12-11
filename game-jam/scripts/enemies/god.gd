@@ -2,6 +2,7 @@ extends CharacterBody3D
 class_name God
 
 const ROCK_PROJECTILE = preload("uid://co7k5snam4v7y")
+const SUN = preload("uid://gwaaxlesl52h")
 @onready var timer: Timer = $Timer
 
 const SPEED = 600
@@ -10,6 +11,7 @@ enum modes {
 	CIRCLE,
 	DASH,
 	ROCK,
+	SUN,
 	BREAK,
 	PREVIEW
 }
@@ -19,7 +21,7 @@ var enemy_node : Node3D
 var mode := modes.IDLE
 var next_mode : modes
 var attackable := false
-var health : float = 100
+var health : float = 40
 var can_attack := false
 var dash_dir := Vector3.ZERO
 
@@ -94,6 +96,12 @@ func _physics_process(delta: float) -> void:
 					var y_offset = 12
 					target_position = player.global_position - Vector3(player_xz_direction.x * target_distance, 0, player_xz_direction.y * target_distance) + Vector3(0,y_offset,0)
 					target_position += player_direction.rotated(Vector3(0,1,0), deg_to_rad(90)) * 10
+				modes.SUN:
+					speed_mod = 5
+					var target_distance = 30
+					var y_offset = 10
+					target_position = player.global_position - Vector3(player_xz_direction.x * target_distance, 0, player_xz_direction.y * target_distance) + Vector3(0,y_offset,0)
+
 	
 	attackable = mode == modes.BREAK
 	$CollisionShape3D.disabled = mode == modes.DASH
@@ -109,6 +117,7 @@ func rock_attack():
 		var throw_dir = player_direction.rotated(Vector3.UP, deg_to_rad(randf_range(-20,20)))
 		var instance = ROCK_PROJECTILE.instantiate()
 		enemy_node.add_child(instance)
+		instance.physics_material_override.bounce = randf_range(0.3, 0.9)
 		instance.global_position = global_position + throw_dir * 5
 		instance.throw(throw_dir)
 		await get_tree().create_timer(0.05).timeout
@@ -153,6 +162,18 @@ func start_attack():
 	match mode:
 		modes.DASH:
 			dash_dir = global_position.direction_to(player.global_position)
+		modes.SUN:
+			var instance = SUN.instantiate()
+			enemy_node.add_child(instance)
+			instance.scale = Vector3(0.01,0.01,0.01)
+			instance.global_position = global_position + Vector3(0, 25, 0)
+			var tween = create_tween()
+			tween.tween_property(instance, "scale", Vector3(1,1,1), 5)
+			await tween.finished
+			instance.throw((global_position + Vector3(0, 25, 0)).direction_to(player.global_position))
+			await get_tree().create_timer(3).timeout
+			mode = modes.IDLE
+		
 
 func _on_timer_timeout() -> void:
 	if mode == modes.IDLE || mode == modes.BREAK:
