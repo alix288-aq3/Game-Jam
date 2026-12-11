@@ -3,6 +3,8 @@ class_name God
 
 const ROCK_PROJECTILE = preload("uid://co7k5snam4v7y")
 const SUN = preload("uid://gwaaxlesl52h")
+const EYE_ENEMY = preload("uid://djaj0pnn5206j")
+
 @onready var timer: Timer = $Timer
 
 const SPEED = 600
@@ -12,6 +14,7 @@ enum modes {
 	DASH,
 	ROCK,
 	SUN,
+	SUMMON,
 	BREAK,
 	PREVIEW
 }
@@ -26,6 +29,7 @@ var can_attack := false
 var dash_dir := Vector3.ZERO
 
 func _ready() -> void:
+	Music.play_music("boss")
 	await get_tree().create_timer(0.05).timeout
 	player = get_tree().current_scene.get_node("BaseLevelNode/Player")
 	enemy_node = get_tree().current_scene.get_node("BaseLevelNode/Enemies")
@@ -79,6 +83,11 @@ func _physics_process(delta: float) -> void:
 				rock_attack()
 			target_position = player.global_position - Vector3(player_xz_direction.x * target_distance, 0, player_xz_direction.y * target_distance) + Vector3(0,y_offset,0)
 			target_position += player_direction.rotated(Vector3(0,1,0), deg_to_rad(90))
+		modes.SUMMON:
+			var target_distance = 0
+			var y_offset = 25
+			speed_mod = 0.5
+			target_position = player.global_position - Vector3(player_xz_direction.x * target_distance, 0, player_xz_direction.y * target_distance) + Vector3(0,y_offset,0)
 		modes.BREAK:
 			speed_mod = 0.5
 			var target_distance = 30
@@ -101,6 +110,12 @@ func _physics_process(delta: float) -> void:
 					var target_distance = 30
 					var y_offset = 10
 					target_position = player.global_position - Vector3(player_xz_direction.x * target_distance, 0, player_xz_direction.y * target_distance) + Vector3(0,y_offset,0)
+				modes.SUMMON:
+					var target_distance = 0
+					var y_offset = 25
+					speed_mod = 2
+					target_position = player.global_position - Vector3(player_xz_direction.x * target_distance, 0, player_xz_direction.y * target_distance) + Vector3(0,y_offset,0)
+
 
 	
 	attackable = mode == modes.BREAK
@@ -145,9 +160,9 @@ func die():
 func change_mode():
 	mode = modes.CIRCLE
 	next_mode = modes.IDLE
-	#while next_mode == modes.IDLE || next_mode == modes.CIRCLE || next_mode == modes.PREVIEW:
-	#	next_mode = modes.values().pick_random()
-	next_mode = modes.SUN
+	while next_mode == modes.IDLE || next_mode == modes.CIRCLE || next_mode == modes.PREVIEW:
+		next_mode = modes.values().pick_random()
+	#next_mode = modes.SUMMON
 	print(modes)
 	print(next_mode)
 	await get_tree().create_timer(2).timeout
@@ -174,8 +189,15 @@ func start_attack():
 			instance.throw((global_position + Vector3(0, 25, 0)).direction_to(player.global_position))
 			await get_tree().create_timer(3).timeout
 			mode = modes.IDLE
+		modes.SUMMON:
+			for i in range(5):
+				var instance = EYE_ENEMY.instantiate()
+				enemy_node.add_child(instance)
+				instance.global_position = global_position + Vector3(0,5,0) * i
+				await get_tree().create_timer(randf_range(0.5,1.5)).timeout
+			mode = modes.CIRCLE
 		
 
 func _on_timer_timeout() -> void:
-	if mode == modes.IDLE || mode == modes.BREAK:
+	if mode == modes.IDLE || mode == modes.BREAK || mode == modes.CIRCLE:
 		change_mode()

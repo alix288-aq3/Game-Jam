@@ -80,7 +80,7 @@ func _process(delta: float) -> void:
 	shader_overlay.material.set("shader_parameter/noise_overlay", noise_current)
 	
 	# Chaos
-	panic -= 0.01 * delta
+	panic -= 0.05 * delta
 	panic = clamp(panic, 0, 11)
 	
 	panic_bar.value = panic

@@ -13,18 +13,24 @@ func _ready() -> void:
 
 func _on_test_level_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/levels/test_level.tscn")
+	Music.stop()
 
 func _on_level1_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/levels/level_1.tscn")
+	Music.stop()
 
 func _on_level_2_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/levels/level_2.tscn")
+	Music.stop()
 
 func _on_level_3_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/levels/level_3.tscn")
+	Music.stop()
 
 func _on_level_4_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/levels/level_4.tscn")
+	Music.stop()
 
 func _on_level_5_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/levels/level_5.tscn")
+	Music.stop()

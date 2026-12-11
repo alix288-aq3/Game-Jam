@@ -221,6 +221,8 @@ func update_player_health(amount: float) -> void:
 	current_health -= amount
 	print(current_health)
 	if current_health <= 0:
+		Music.stop()
+		Music.play_music("gameover")
 		get_tree().change_scene_to_file("res://scenes/game_over.tscn")
 	
 
