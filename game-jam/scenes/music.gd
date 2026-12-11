@@ -6,6 +6,7 @@ const PHASE_1 = preload("uid://c6gxroe3o23xd")
 const PHASE_2 = preload("uid://p1qu600rh1fy")
 const PHASE_3 = preload("uid://by7b16xat7q7d")
 const BOSS = preload("uid://kxbk15wv5mwd")
+const WIN = preload("uid://c68sbx4xgw4av")
 
 @onready var player2: AudioStreamPlayer = $AudioStreamPlayer
 @onready var player3: AudioStreamPlayer = $AudioStreamPlayer2
@@ -33,6 +34,8 @@ func play_music(songname: String):
 			stream = GAMEOVER
 		"boss":
 			stream = BOSS
+		"win":
+			stream = WIN
 	volume_linear = volume
 	play()
 	if !main_loop:

@@ -27,6 +27,7 @@ var attackable := false
 var health : float = 40
 var can_attack := false
 var dash_dir := Vector3.ZERO
+var hit := false
 
 func _ready() -> void:
 	Music.play_music("boss")
@@ -53,6 +54,8 @@ func _physics_process(delta: float) -> void:
 	var player_distance = global_position.distance_to(player.global_position)
 	var target_position = global_position
 	var speed_mod = 1
+	if !hit:
+		$Sprite3D.modulate = Color(1.0, 1.0, 1.0, 1.0)
 	match mode:
 		modes.IDLE , modes.CIRCLE:
 			var target_distance = 30
@@ -89,6 +92,8 @@ func _physics_process(delta: float) -> void:
 			speed_mod = 0.5
 			target_position = player.global_position - Vector3(player_xz_direction.x * target_distance, 0, player_xz_direction.y * target_distance) + Vector3(0,y_offset,0)
 		modes.BREAK:
+			if !hit:
+				$Sprite3D.modulate = Color(1.0, 0.7, 0.7, 1.0)
 			speed_mod = 0.5
 			var target_distance = 30
 			var y_offset = 20
@@ -149,8 +154,10 @@ func update_enemy_health(amount: float):
 		return
 	health -= amount
 	$Sprite3D.modulate = Color(0.7, 0.7, 0.7, 1.0)
+	hit = true
 	await get_tree().create_timer(0.1).timeout
 	$Sprite3D.modulate = Color(1.0, 1.0, 1.0, 1.0)
+	hit = false
 	if health <= 0:
 		die()
 

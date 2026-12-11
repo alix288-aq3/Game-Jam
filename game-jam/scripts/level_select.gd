@@ -34,3 +34,7 @@ func _on_level_4_pressed() -> void:
 func _on_level_5_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/levels/level_5.tscn")
 	Music.stop()
+
+func _on_boss_level_pressed() -> void:
+	get_tree().change_scene_to_file("res://scenes/levels/boss_arena.tscn")
+	Music.stop()

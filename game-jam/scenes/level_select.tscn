@@ -67,6 +67,16 @@ offset_right = 125.0
 offset_bottom = 99.0
 text = "DEV"
 
+[node name="BossButton" type="Button" parent="CanvasLayer/Control" unique_id=1070585408]
+custom_minimum_size = Vector2(64, 64)
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 0
+offset_left = 61.0
+offset_top = 115.0
+offset_right = 125.0
+offset_bottom = 179.0
+text = "boss"
+
 [node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/Control" unique_id=299978165]
 layout_mode = 1
 anchors_preset = 8
@@ -139,6 +149,7 @@ wait_time = 0.05
 autostart = true
 
 [connection signal="pressed" from="CanvasLayer/Control/Button2" to="CanvasLayer/Control/PanelContainer/MarginContainer/GridContainer" method="_on_test_level_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/BossButton" to="CanvasLayer/Control/PanelContainer/MarginContainer/GridContainer" method="_on_boss_level_pressed"]
 [connection signal="pressed" from="CanvasLayer/Control/PanelContainer/MarginContainer/GridContainer/Button" to="CanvasLayer/Control/PanelContainer/MarginContainer/GridContainer" method="_on_level1_pressed"]
 [connection signal="pressed" from="CanvasLayer/Control/PanelContainer/MarginContainer/GridContainer/Level2" to="CanvasLayer/Control/PanelContainer/MarginContainer/GridContainer" method="_on_level_2_pressed"]
 [connection signal="pressed" from="CanvasLayer/Control/PanelContainer/MarginContainer/GridContainer/Level3" to="CanvasLayer/Control/PanelContainer/MarginContainer/GridContainer" method="_on_level_3_pressed"]
