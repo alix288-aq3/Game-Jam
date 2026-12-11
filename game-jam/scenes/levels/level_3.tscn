@@ -4,8 +4,12 @@
 [ext_resource type="Script" uid="uid://fmep16yistlq" path="res://scripts/add_texture.gd" id="2_fkk1g"]
 [ext_resource type="Material" uid="uid://pyjuxuuyvofk" path="res://materials/wall_material.tres" id="3_ugcn1"]
 [ext_resource type="PackedScene" uid="uid://cbv21xrfpaomg" path="res://scenes/key.tscn" id="4_pimnq"]
+[ext_resource type="PackedScene" uid="uid://smj24h6pqegq" path="res://scenes/enemy_spawner.tscn" id="4_ugcn1"]
 [ext_resource type="PackedScene" uid="uid://bjbuqxxvy47kp" path="res://scenes/next_level.tscn" id="5_2bnyt"]
-[ext_resource type="PackedScene" uid="uid://gcn8je72ormi" path="res://scenes/main_menu.tscn" id="6_n6eey"]
+[ext_resource type="PackedScene" uid="uid://l3rronrgq70s" path="res://scenes/enemies/pig_enemy.tscn" id="5_pimnq"]
+[ext_resource type="PackedScene" uid="uid://djaj0pnn5206j" path="res://scenes/enemies/eye_enemy.tscn" id="6_2bnyt"]
+[ext_resource type="PackedScene" uid="uid://doph766jl13cd" path="res://scenes/levels/level_4.tscn" id="6_ftfob"]
+[ext_resource type="PackedScene" uid="uid://sdadtr6r8t6p" path="res://scenes/enemies/birdeye.tscn" id="7_n6eey"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_3xd07"]
 size = Vector3(200, 1, 200)
@@ -21,11 +25,38 @@ height = 153.18065
 radius = 21.767578
 height = 148.2469
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_qwm0u"]
-size = Vector3(13.615234, 1.6147461, 72.776886)
+[sub_resource type="BoxShape3D" id="BoxShape3D_apo5x"]
+size = Vector3(13.615234, 1.6147461, 205.92123)
+
+[sub_resource type="BoxMesh" id="BoxMesh_josfm"]
+size = Vector3(14.19165, 1.4272461, 134.9849)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_josfm"]
+size = Vector3(13.615234, 1.6147461, 159.46277)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lgrx1"]
+size = Vector3(14.19165, 1.4272461, 134.9849)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lgrx1"]
+size = Vector3(13.615234, 1.6147461, 146.0834)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fhpes"]
+size = Vector3(14.19165, 1.4272461, 134.9849)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fhpes"]
+size = Vector3(13.615234, 1.6147461, 193.80377)
 
 [sub_resource type="BoxMesh" id="BoxMesh_slbg3"]
 size = Vector3(14.19165, 1.4272461, 134.9849)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vmg1d"]
+size = Vector3(13.615234, 1.6147461, 72.776886)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1nwmf"]
+size = Vector3(14.19165, 1.4272461, 73.161194)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qwm0u"]
+size = Vector3(13.615234, 1.6147461, 72.776886)
 
 [sub_resource type="BoxMesh" id="BoxMesh_ftfob"]
 size = Vector3(14.19165, 1.4272461, 73.161194)
@@ -134,48 +165,54 @@ mesh = SubResource("CapsuleMesh_dvqhn")
 [node name="StaticBody3D" type="StaticBody3D" parent="LevelGeometry" unique_id=398485773]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1304947304]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -82.58827, 15.533834, 2.8149414)
-shape = SubResource("BoxShape3D_qwm0u")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -82.58827, 15.533834, 3.3592796)
+shape = SubResource("BoxShape3D_apo5x")
+debug_color = Color(1, 0, 0.15686275, 1)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D" unique_id=152010929]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42443848, -0.21362305, -0.5151825)
-mesh = SubResource("BoxMesh_slbg3")
+mesh = SubResource("BoxMesh_josfm")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=443773532]
-transform = Transform3D(-4.3516575e-08, -0.09430703, 0.9955432, -4.122291e-09, 0.9955432, 0.09430703, -1, 0, -4.371139e-08, 6.1270437, 24.264643, -76.841705)
-shape = SubResource("BoxShape3D_qwm0u")
+transform = Transform3D(-4.3516575e-08, -0.09430703, 0.9955432, -4.122291e-09, 0.9955432, 0.09430703, -1, 0, -4.371139e-08, 9.017849, 24.538486, -76.841705)
+shape = SubResource("BoxShape3D_josfm")
+debug_color = Color(0.59607846, 0, 0.07450981, 1)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D2" unique_id=1233970291]
-transform = Transform3D(1, 1.5099033e-14, 0, 0, 1, -1.9411756e-23, 0, 6.405879e-22, 1, -0.42443848, -0.21361923, -5.1599464)
-mesh = SubResource("BoxMesh_slbg3")
+transform = Transform3D(1, 3.1086245e-14, 0, 0, 1, -1.9411756e-23, 0, 1.3394112e-21, 1, -0.42443848, -0.21361732, -5.1599464)
+mesh = SubResource("BoxMesh_lgrx1")
 
 [node name="CollisionShape3D3" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1276817262]
-transform = Transform3D(-1, 8.227211e-09, -8.70348e-08, 2.3733621e-08, 0.98372114, -0.1797021, 8.413952e-08, -0.1797021, -0.98372114, 82.29075, 41.682144, -10.474173)
-shape = SubResource("BoxShape3D_qwm0u")
+transform = Transform3D(-1, 8.227211e-09, -8.70348e-08, 2.3733621e-08, 0.98372114, -0.1797021, 8.413952e-08, -0.1797021, -0.98372114, 82.29075, 44.027542, 2.364954)
+shape = SubResource("BoxShape3D_lgrx1")
+debug_color = Color(0.59607846, 0, 0.07450981, 1)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D3" unique_id=118908825]
 transform = Transform3D(1, 1.5099033e-14, 0, 0, 1, -1.9411756e-23, 0, 6.405879e-22, 1, -0.42443848, -0.21361923, -5.1599464)
-mesh = SubResource("BoxMesh_slbg3")
+mesh = SubResource("BoxMesh_fhpes")
 
 [node name="CollisionShape3D4" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=903578014]
-transform = Transform3D(-3.953411e-08, 0.25633487, -0.9665881, 1.8647773e-08, 0.9665881, 0.25633487, 1, -7.890743e-09, -4.299327e-08, -5.8810577, 71.681526, 78.59377)
-shape = SubResource("BoxShape3D_qwm0u")
+transform = Transform3D(-3.953411e-08, 0.25633487, -0.9665881, 1.8647773e-08, 0.9665881, 0.25633487, 1, -7.890743e-09, -4.299327e-08, -7.943716, 72.22853, 78.59377)
+shape = SubResource("BoxShape3D_fhpes")
+debug_color = Color(0.59607846, 0, 0.07450981, 1)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D4" unique_id=926985812]
-transform = Transform3D(1, 1.5099033e-14, 0, 0, 1, -1.9411756e-23, 0, 6.405879e-22, 1, -0.42443848, -0.21361923, -5.1599464)
+transform = Transform3D(1, 1.1635137e-13, 2.0250468e-13, 0, 1, 3.3924736e-16, 0, 3.3924397e-16, 1, -0.42443848, -0.21362305, -5.1599483)
 mesh = SubResource("BoxMesh_slbg3")
 
 [node name="CollisionShape3D5" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1023508079]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52.749546, 78.670746, 3.9622574)
-shape = SubResource("BoxShape3D_qwm0u")
+shape = SubResource("BoxShape3D_vmg1d")
+debug_color = Color(0.59607846, 0, 0.07450981, 1)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D5" unique_id=409912035]
 transform = Transform3D(1, 1.5099033e-14, 0, 0, 1, -1.9411756e-23, 0, 6.405879e-22, 1, -0.42443848, -0.21362305, -0.055912018)
-mesh = SubResource("BoxMesh_ftfob")
+mesh = SubResource("BoxMesh_1nwmf")
 
 [node name="CollisionShape3D6" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=175139986]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52.749546, 47.42254, 3.9622574)
 shape = SubResource("BoxShape3D_qwm0u")
+debug_color = Color(0.59607846, 0, 0.07450981, 1)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D6" unique_id=136164024]
 transform = Transform3D(1, 1.5099033e-14, 0, 0, 1, -1.9411756e-23, 0, 6.405879e-22, 1, -0.42443848, -0.21362305, -0.055912018)
@@ -184,6 +221,7 @@ mesh = SubResource("BoxMesh_ftfob")
 [node name="CollisionShape3D7" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=924164322]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.54432, 48.36208, 3.9622574)
 shape = SubResource("BoxShape3D_qwm0u")
+debug_color = Color(0.59607846, 0, 0.07450981, 1)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D7" unique_id=18831878]
 transform = Transform3D(1, 1.5099033e-14, 0, 0, 1, -1.9411756e-23, 0, 6.405879e-22, 1, -0.42443848, -0.21362305, -0.055912018)
@@ -192,6 +230,7 @@ mesh = SubResource("BoxMesh_ftfob")
 [node name="CollisionShape3D8" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1958912770]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.54432, 85.27495, 3.9622574)
 shape = SubResource("BoxShape3D_qwm0u")
+debug_color = Color(0.59607846, 0, 0.07450981, 1)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D8" unique_id=1996890701]
 transform = Transform3D(1, 1.5099033e-14, 0, 0, 1, -1.9411756e-23, 0, 6.405879e-22, 1, -0.42443848, -0.21362305, -0.055912018)
@@ -200,6 +239,7 @@ mesh = SubResource("BoxMesh_ftfob")
 [node name="CollisionShape3D9" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1957433587]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.415742, 61.73452, -51.83518)
 shape = SubResource("BoxShape3D_qwm0u")
+debug_color = Color(0.59607846, 0, 0.07450981, 1)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D9" unique_id=82858530]
 transform = Transform3D(1, 1.5099033e-14, 0, 0, 1, -1.9411756e-23, 0, 6.405879e-22, 1, -0.42443848, -0.21362305, -0.055912018)
@@ -208,6 +248,7 @@ mesh = SubResource("BoxMesh_ftfob")
 [node name="CollisionShape3D10" type="CollisionShape3D" parent="LevelGeometry/StaticBody3D" unique_id=1196973648]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.415742, 61.73452, 40.745396)
 shape = SubResource("BoxShape3D_qwm0u")
+debug_color = Color(0.59607846, 0, 0.07450981, 1)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/StaticBody3D/CollisionShape3D10" unique_id=895245785]
 transform = Transform3D(1, 1.5099033e-14, 0, 0, 1, -1.9411756e-23, 0, 6.405879e-22, 1, -0.42443848, -0.21362305, -0.055912018)
@@ -215,12 +256,318 @@ mesh = SubResource("BoxMesh_ftfob")
 
 [node name="Spawners" type="Node3D" parent="." unique_id=14396987]
 
+[node name="PigSpawn" parent="Spawners" unique_id=1701562457 instance=ExtResource("4_ugcn1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62.582123, 16.464731, 0.21219063)
+enemy_scene = ExtResource("5_pimnq")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="EyeSpawner8" parent="Spawners" unique_id=1289132174 instance=ExtResource("4_ugcn1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59.490078, 32.101593, 17.157658)
+enemy_scene = ExtResource("6_2bnyt")
+max_spawns = 5
+min_player_dist = 40.0
+max_player_dist = 60.0
+
+[node name="PigSpawn2" parent="Spawners" unique_id=1598508546 instance=ExtResource("4_ugcn1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62.582123, 16.464731, 39.740536)
+enemy_scene = ExtResource("5_pimnq")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="EyeSpawner9" parent="Spawners" unique_id=1937062696 instance=ExtResource("4_ugcn1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59.490078, 32.101593, 56.686005)
+enemy_scene = ExtResource("6_2bnyt")
+max_spawns = 5
+min_player_dist = 40.0
+max_player_dist = 60.0
+
+[node name="PigSpawn3" parent="Spawners" unique_id=1502641256 instance=ExtResource("4_ugcn1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.219414, 16.464731, 39.740536)
+enemy_scene = ExtResource("5_pimnq")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="EyeSpawner10" parent="Spawners" unique_id=743596873 instance=ExtResource("4_ugcn1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.127369, 32.101593, 56.686005)
+enemy_scene = ExtResource("6_2bnyt")
+max_spawns = 5
+min_player_dist = 40.0
+max_player_dist = 60.0
+
+[node name="PigSpawn4" parent="Spawners" unique_id=1498945574 instance=ExtResource("4_ugcn1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.698883, 16.464731, 39.740536)
+enemy_scene = ExtResource("5_pimnq")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="EyeSpawner11" parent="Spawners" unique_id=1392637009 instance=ExtResource("4_ugcn1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.790928, 32.101593, 56.686005)
+enemy_scene = ExtResource("6_2bnyt")
+max_spawns = 5
+min_player_dist = 40.0
+max_player_dist = 60.0
+
+[node name="PigSpawn5" parent="Spawners" unique_id=2061348072 instance=ExtResource("4_ugcn1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.831886, 16.464731, -12.858784)
+enemy_scene = ExtResource("5_pimnq")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="EyeSpawner12" parent="Spawners" unique_id=1534242996 instance=ExtResource("4_ugcn1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.92393, 32.101593, 4.086685)
+enemy_scene = ExtResource("6_2bnyt")
+max_spawns = 5
+min_player_dist = 40.0
+max_player_dist = 60.0
+
+[node name="PigSpawn6" parent="Spawners" unique_id=1116102459 instance=ExtResource("4_ugcn1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.831886, 16.464731, -103.390686)
+enemy_scene = ExtResource("5_pimnq")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="EyeSpawner13" parent="Spawners" unique_id=1339006467 instance=ExtResource("4_ugcn1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.92393, 32.101593, -86.44522)
+enemy_scene = ExtResource("6_2bnyt")
+max_spawns = 5
+min_player_dist = 40.0
+max_player_dist = 60.0
+
+[node name="PigSpawn7" parent="Spawners" unique_id=2117599668 instance=ExtResource("4_ugcn1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.59546, 16.464731, -72.27234)
+enemy_scene = ExtResource("5_pimnq")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="EyeSpawner14" parent="Spawners" unique_id=418264024 instance=ExtResource("4_ugcn1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.687504, 32.101593, -55.32687)
+enemy_scene = ExtResource("6_2bnyt")
+max_spawns = 5
+min_player_dist = 40.0
+max_player_dist = 60.0
+
+[node name="PigSpawn8" parent="Spawners" unique_id=1919126017 instance=ExtResource("4_ugcn1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.711876, 16.464731, -72.27234)
+enemy_scene = ExtResource("5_pimnq")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="EyeSpawner15" parent="Spawners" unique_id=947955450 instance=ExtResource("4_ugcn1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3801689, 32.101593, -55.32687)
+enemy_scene = ExtResource("6_2bnyt")
+max_spawns = 5
+min_player_dist = 40.0
+max_player_dist = 60.0
+
+[node name="PigSpawn9" parent="Spawners" unique_id=1770576897 instance=ExtResource("4_ugcn1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46.495438, 16.464731, -72.27234)
+enemy_scene = ExtResource("5_pimnq")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="EyeSpawner16" parent="Spawners" unique_id=1448721101 instance=ExtResource("4_ugcn1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.403393, 32.101593, -55.32687)
+enemy_scene = ExtResource("6_2bnyt")
+max_spawns = 5
+min_player_dist = 40.0
+max_player_dist = 60.0
+
+[node name="PigSpawn10" parent="Spawners" unique_id=992241531 instance=ExtResource("4_ugcn1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46.495438, 16.464731, -24.480442)
+enemy_scene = ExtResource("5_pimnq")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="EyeSpawner17" parent="Spawners" unique_id=1627226237 instance=ExtResource("4_ugcn1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.403393, 32.101593, -7.534973)
+enemy_scene = ExtResource("6_2bnyt")
+max_spawns = 5
+min_player_dist = 40.0
+max_player_dist = 60.0
+
+[node name="PigSpawn11" parent="Spawners" unique_id=910169433 instance=ExtResource("4_ugcn1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62.582123, 73.990105, 0.21219063)
+enemy_scene = ExtResource("5_pimnq")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="EyeSpawner18" parent="Spawners" unique_id=1757814964 instance=ExtResource("4_ugcn1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59.490078, 89.62696, 17.157658)
+enemy_scene = ExtResource("6_2bnyt")
+max_spawns = 5
+min_player_dist = 40.0
+max_player_dist = 60.0
+
+[node name="PigSpawn12" parent="Spawners" unique_id=854787424 instance=ExtResource("4_ugcn1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62.582123, 73.990105, 39.740536)
+enemy_scene = ExtResource("5_pimnq")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="EyeSpawner19" parent="Spawners" unique_id=315522603 instance=ExtResource("4_ugcn1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59.490078, 89.62696, 56.686005)
+enemy_scene = ExtResource("6_2bnyt")
+max_spawns = 5
+min_player_dist = 40.0
+max_player_dist = 60.0
+
+[node name="PigSpawn13" parent="Spawners" unique_id=655325827 instance=ExtResource("4_ugcn1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.219414, 73.990105, 39.740536)
+enemy_scene = ExtResource("5_pimnq")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="EyeSpawner20" parent="Spawners" unique_id=1083768880 instance=ExtResource("4_ugcn1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.127369, 89.62696, 56.686005)
+enemy_scene = ExtResource("6_2bnyt")
+max_spawns = 5
+min_player_dist = 40.0
+max_player_dist = 60.0
+
+[node name="PigSpawn14" parent="Spawners" unique_id=1468958859 instance=ExtResource("4_ugcn1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.698883, 73.990105, 39.740536)
+enemy_scene = ExtResource("5_pimnq")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="EyeSpawner21" parent="Spawners" unique_id=1281023631 instance=ExtResource("4_ugcn1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.790928, 89.62696, 56.686005)
+enemy_scene = ExtResource("6_2bnyt")
+max_spawns = 5
+min_player_dist = 40.0
+max_player_dist = 60.0
+
+[node name="PigSpawn15" parent="Spawners" unique_id=1376680141 instance=ExtResource("4_ugcn1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.831886, 73.990105, -12.858784)
+enemy_scene = ExtResource("5_pimnq")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="EyeSpawner22" parent="Spawners" unique_id=652938055 instance=ExtResource("4_ugcn1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.92393, 89.62696, 4.086685)
+enemy_scene = ExtResource("6_2bnyt")
+max_spawns = 5
+min_player_dist = 40.0
+max_player_dist = 60.0
+
+[node name="PigSpawn16" parent="Spawners" unique_id=961753829 instance=ExtResource("4_ugcn1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.831886, 73.990105, -103.390686)
+enemy_scene = ExtResource("5_pimnq")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="EyeSpawner23" parent="Spawners" unique_id=1582918876 instance=ExtResource("4_ugcn1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.92393, 89.62696, -86.44522)
+enemy_scene = ExtResource("6_2bnyt")
+max_spawns = 5
+min_player_dist = 40.0
+max_player_dist = 60.0
+
+[node name="PigSpawn17" parent="Spawners" unique_id=1791862017 instance=ExtResource("4_ugcn1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.59546, 73.990105, -72.27234)
+enemy_scene = ExtResource("5_pimnq")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="EyeSpawner24" parent="Spawners" unique_id=1527508501 instance=ExtResource("4_ugcn1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.687504, 89.62696, -55.32687)
+enemy_scene = ExtResource("6_2bnyt")
+max_spawns = 5
+min_player_dist = 40.0
+max_player_dist = 60.0
+
+[node name="PigSpawn18" parent="Spawners" unique_id=1841074916 instance=ExtResource("4_ugcn1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.711876, 73.990105, -72.27234)
+enemy_scene = ExtResource("5_pimnq")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="EyeSpawner25" parent="Spawners" unique_id=406106970 instance=ExtResource("4_ugcn1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3801689, 89.62696, -55.32687)
+enemy_scene = ExtResource("6_2bnyt")
+max_spawns = 5
+min_player_dist = 40.0
+max_player_dist = 60.0
+
+[node name="PigSpawn19" parent="Spawners" unique_id=714497669 instance=ExtResource("4_ugcn1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46.495438, 73.990105, -72.27234)
+enemy_scene = ExtResource("5_pimnq")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="EyeSpawner26" parent="Spawners" unique_id=1526783697 instance=ExtResource("4_ugcn1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.403393, 89.62696, -55.32687)
+enemy_scene = ExtResource("6_2bnyt")
+max_spawns = 5
+min_player_dist = 40.0
+max_player_dist = 60.0
+
+[node name="PigSpawn20" parent="Spawners" unique_id=1302471957 instance=ExtResource("4_ugcn1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46.495438, 73.990105, -24.480442)
+enemy_scene = ExtResource("5_pimnq")
+max_spawns = 5
+min_player_dist = 10.0
+max_player_dist = 30.0
+
+[node name="EyeSpawner27" parent="Spawners" unique_id=524569115 instance=ExtResource("4_ugcn1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.403393, 89.62696, -7.534973)
+enemy_scene = ExtResource("6_2bnyt")
+max_spawns = 5
+min_player_dist = 40.0
+max_player_dist = 60.0
+
+[node name="BirdEyeSpawner" parent="Spawners" unique_id=2131676454 instance=ExtResource("4_ugcn1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.832302, 32.101593, 33.07574)
+enemy_scene = ExtResource("7_n6eey")
+spawn_interval = 4.0
+max_spawns = 5
+min_player_dist = 40.0
+max_player_dist = 60.0
+
 [node name="Keys" type="Node3D" parent="." unique_id=1638848874]
 
 [node name="Key" parent="Keys" unique_id=976174367 instance=ExtResource("4_pimnq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.0752506, 50.406532, -6.562229)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.34086, 66.75013, -6.562229)
+
+[node name="Key2" parent="Keys" unique_id=319683978 instance=ExtResource("4_pimnq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.946163, 89.091675, 30.26494)
+
+[node name="Key3" parent="Keys" unique_id=417141672 instance=ExtResource("4_pimnq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -57.6348, 7.196247, 30.26494)
+
+[node name="Key4" parent="Keys" unique_id=1142563120 instance=ExtResource("4_pimnq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.267231, 22.368868, 52.54519)
+
+[node name="Key5" parent="Keys" unique_id=1661111321 instance=ExtResource("4_pimnq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.978313, 32.98342, -0.3235898)
+
+[node name="Key6" parent="Keys" unique_id=474434771 instance=ExtResource("4_pimnq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8653603, 19.572227, -52.03213)
+
+[node name="Key7" parent="Keys" unique_id=1686648269 instance=ExtResource("4_pimnq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50.74699, 5.7762613, -80.36907)
 
 [node name="NextLevel" parent="." unique_id=1139525686 instance=ExtResource("5_2bnyt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9428477, 56.38433, -11.093179)
-next_level = ExtResource("6_n6eey")
-keys_need = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -53.210957, 81.16876, 31.626867)
+next_level = ExtResource("6_ftfob")
+keys_need = 7
