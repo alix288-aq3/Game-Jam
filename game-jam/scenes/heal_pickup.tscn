@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://b75vrxytgwpyd"]
 
-[ext_resource type="Script" uid="uid://brjkapqgx6r3o" path="res://scenes/heal_pickup.gd" id="1_ndtfj"]
+[ext_resource type="Script" uid="uid://brjkapqgx6r3o" path="res://scripts/heal_pickup.gd" id="1_ndtfj"]
 [ext_resource type="Texture2D" uid="uid://ktid7yw00qeq" path="res://assets/cookie.png" id="2_hd0dm"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_fx4x2"]
-radius = 0.8693068
+radius = 1.3756102
 
 [node name="HealPickup" type="Area3D" unique_id=1066667882]
 script = ExtResource("1_ndtfj")

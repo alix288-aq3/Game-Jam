@@ -78,6 +78,7 @@ script = ExtResource("3_wu84c")
 
 [node name="Play" type="Button" parent="CanvasLayer/Control/Buttons" unique_id=748974656]
 layout_mode = 2
+mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(0.9607843, 0.8509804, 0.60784316, 1)
 theme_override_colors/font_pressed_color = Color(0.8392157, 0.60784316, 0.3137255, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
@@ -90,6 +91,7 @@ flat = true
 
 [node name="Endless" type="Button" parent="CanvasLayer/Control/Buttons" unique_id=1994202185]
 layout_mode = 2
+mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(0.9607843, 0.8509804, 0.60784316, 1)
 theme_override_colors/font_pressed_color = Color(0.8392157, 0.60784316, 0.3137255, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
@@ -102,6 +104,7 @@ flat = true
 
 [node name="Quit" type="Button" parent="CanvasLayer/Control/Buttons" unique_id=319080889]
 layout_mode = 2
+mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(0.9607843, 0.8509804, 0.60784316, 1)
 theme_override_colors/font_pressed_color = Color(0.8392157, 0.60784316, 0.3137255, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
