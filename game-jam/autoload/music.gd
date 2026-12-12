@@ -13,7 +13,9 @@ const WIN = preload("uid://c68sbx4xgw4av")
 
 var main_loop := false
 var ui
-var volume := 0.5
+var sfx_volume := 0.5
+var music_volume := 0.3
+var music_mode : int = 1
 
 func play_music(songname: String):
 	if playing:
@@ -36,11 +38,12 @@ func play_music(songname: String):
 			stream = BOSS
 		"win":
 			stream = WIN
-	volume_linear = volume
+	volume_linear = music_volume
 	play()
 	if !main_loop:
 		player2.stop()
 		player3.stop()
+		music_mode = 1
 
 func _process(_delta: float) -> void:
 	if !main_loop:
@@ -48,20 +51,38 @@ func _process(_delta: float) -> void:
 	if !is_instance_valid(ui):
 		player3.volume_linear = 0
 		player2.volume_linear = 0
-		volume_linear = 1 * volume
+		volume_linear = 1 * music_volume
 		if get_tree().current_scene.find_child("UI"):
 			ui = get_tree().current_scene.get_node("BaseLevelNode/UI")
 		return
 	
 	if ui.panic > 10:
-		player3.volume_linear = 1 * volume
+		player3.volume_linear = 1 * music_volume
 		player2.volume_linear = 0
 		volume_linear = 0
+		music_mode = 3
 	elif ui.panic > 5:
 		player3.volume_linear = 0
-		player2.volume_linear = 1 * volume
+		player2.volume_linear = 1 * music_volume
 		volume_linear = 0
+		music_mode = 2
 	else:
 		player3.volume_linear = 0
 		player2.volume_linear = 0
-		volume_linear = 1 * volume
+		volume_linear = 1 * music_volume
+		music_mode = 1
+
+func update_volume():
+	match music_mode:
+		1:
+			volume_linear = music_volume
+			player2.volume_linear = 0
+			player3.volume_linear = 0
+		2:
+			volume_linear = 0
+			player2.volume_linear = music_volume
+			player3.volume_linear = 0
+		3:
+			volume_linear = 0
+			player2.volume_linear = 0
+			player3.volume_linear = music_volume

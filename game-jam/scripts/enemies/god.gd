@@ -106,7 +106,7 @@ func _physics_process(delta: float) -> void:
 			match next_mode:
 				modes.DASH:
 					if !audio_player.playing:
-						audio_player.volume_linear = 20 * Music.volume
+						audio_player.volume_linear = 20 * Music.sfx_volume
 						audio_player.stream = load("res://audio/sfx/screech.wav")
 						audio_player.play()
 					var target_distance = 50
@@ -139,7 +139,7 @@ func _physics_process(delta: float) -> void:
 
 func rock_attack():
 	print("ROCK THROW RAHHH")
-	audio_player.volume_linear = 10 * Music.volume
+	audio_player.volume_linear = 10 * Music.sfx_volume
 	audio_player.stream = load("res://audio/sfx/garrr.wav")
 	audio_player.play()
 	can_attack = false
@@ -198,7 +198,7 @@ func start_attack():
 		modes.DASH:
 			dash_dir = global_position.direction_to(player.global_position)
 		modes.SUN:
-			audio_player.volume_linear = 20 * Music.volume
+			audio_player.volume_linear = 20 * Music.sfx_volume
 			audio_player.stream = load("uid://bo44rw01xlnd1")
 			audio_player.play()
 			var instance = SUN.instantiate()

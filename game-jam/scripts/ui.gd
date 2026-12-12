@@ -38,9 +38,10 @@ func play_weapon_animation(anim_name, reverse: bool = false):
 
 func _process(delta: float) -> void:
 	speedrun_timer_label.text = "%.1f" % Global.speedrun_timer
-	
-	num_keys.text = str(player.keys) + "/" + str(next_level.keys_need)
-	
+	if next_level:
+		num_keys.text = str(player.keys) + "/" + str(next_level.keys_need)
+	else:
+		num_keys.hide()
 	#show laser line
 	laser.visible = player.using_laser and player.weapon == player.weapons.LASER
 	

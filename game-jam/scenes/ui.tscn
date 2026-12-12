@@ -1106,6 +1106,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+metadata/_edit_lock_ = true
 
 [node name="ViewmodelGrapple" type="TextureRect" parent="." unique_id=1402247895]
 custom_maximum_size = Vector2(308, 384)

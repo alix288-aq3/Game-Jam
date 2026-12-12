@@ -28,4 +28,11 @@ func _on_quit_button_pressed() -> void:
 
 func _on_menu_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
-	
+
+func _on_music_value_changed(value: float) -> void:
+	Music.music_volume = value
+	Music.update_volume()
+
+func _on_sfx_slider_value_changed(value: float) -> void:
+	Music.sfx_volume = value
+	Music.update_volume()
