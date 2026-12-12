@@ -1891,8 +1891,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 50.5, -5)
 pixel_size = 0.007
 billboard = 2
 text = "Keys are scattered around the level
-Some may only be visible when it gets HOT
-Kill enemies to make it hotter"
+Be careful not to panic when you kill enemies
+Or don't"
 
 [node name="Label3D2" type="Label3D" parent="Tutorial" unique_id=706048442]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34191716, 50.5, -13.99)
@@ -1929,3 +1929,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -63.9851, 43.65908, 47.81415)
 [node name="NextLevel" parent="." unique_id=1139525686 instance=ExtResource("11_iav0o")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.028158665, 55.99762, -9.114037)
 next_level = ExtResource("13_mm8aj")
+keys_need = 5
+next_level_unlock = 2

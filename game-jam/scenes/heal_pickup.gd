@@ -1,6 +1,6 @@
 extends Area3D
 
-@export var heal_amount: float = 3
+@export var heal_amount: float = 5
 
 func _on_body_entered(body: Node3D) -> void:
 	if body is Player:

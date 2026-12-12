@@ -16,11 +16,17 @@ extends Control
 @onready var laser: Line2D = $Laser
 @onready var tracer_timer: Timer = $Tracer/Timer
 @onready var weapon_change_bar: TextureProgressBar = $WeaponChangeBar
+@onready var keys: TextureRect = $Keys
 @onready var num_keys: Label = $Keys/NumKeys
 @onready var speedrun_timer_label: Label = $SpeedrunTimer
 @onready var damage_effect: AnimatedSprite2D = $DamageLayer/Control/DamageEffect
+@onready var tutorial: Label = $Tutorial
 
 var noise_current := noise
+var tutorials = {
+	"fist": "Press [SHIFT] with the fist to DASH",
+	"laser": "You're slower with the Laser gun"
+}
 
 func _ready() -> void:
 	player.player_attack.connect(play_weapon_animation)
@@ -36,12 +42,26 @@ func play_weapon_animation(anim_name, reverse: bool = false):
 	else:
 		animation_player.play(anim_name)
 
+func show_tutorial(tutorial_name: String):
+	Global.tutorials_shown[tutorial_name] = true
+	tutorial.text = tutorials[tutorial_name]
+	tutorial.show()
+	await get_tree().create_timer(6).timeout
+	tutorial.hide()
+
 func _process(delta: float) -> void:
+	if player.weapon == player.weapons.HAND:
+		if !Global.tutorials_shown["fist"]:
+			show_tutorial("fist")
+	if player.weapon == player.weapons.LASER:
+		if !Global.tutorials_shown["laser"]:
+			show_tutorial("laser")
 	speedrun_timer_label.text = "%.1f" % Global.speedrun_timer
+	
 	if next_level:
 		num_keys.text = str(player.keys) + "/" + str(next_level.keys_need)
 	else:
-		num_keys.hide()
+		keys.hide()
 	#show laser line
 	laser.visible = player.using_laser and player.weapon == player.weapons.LASER
 	

@@ -17,7 +17,7 @@ enum modes {
 	CIRCLE,
 	DASH,
 	ROCK,
-	SUN,
+	SUN, # Nameless deity ahh
 	SUMMON,
 	BREAK,
 	PREVIEW

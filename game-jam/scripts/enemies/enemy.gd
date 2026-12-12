@@ -12,6 +12,8 @@ var can_attack := true
 @onready var attack_timer: = $AttackTimer
 @onready var sprite: = $Sprite3D
 
+const HEAL_PICKUP = preload("uid://b75vrxytgwpyd")
+
 func _physics_process(delta: float) -> void:
 	move(delta)
 	move_and_slide()
@@ -36,8 +38,10 @@ func die():
 	if player.grappled_enemy == self:
 		player.grappled = false
 		player.grappled_enemy = null
-	player.current_health += 1
-	player.current_health = clamp(player.current_health, -1, player.max_health)
+	if randi_range(1,3) == 1:
+		var instance = HEAL_PICKUP.instantiate()
+		base_level.add_child(instance)
+		instance.global_position = global_position
 	queue_free()
 
 func attack_player(amount: float):

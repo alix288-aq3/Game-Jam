@@ -20,10 +20,10 @@ const AIR_ACCELERATION_MODIFIER = 0.3
 const AIR_DECELERATION_MODIFIER = 0.0
 const GRAPPLE_MAX_SPEED = 50.0
 const GRAPPLE_ACCELERATION = 1.0
-const GRAPPLE_REACH = 50
+const GRAPPLE_REACH = 75
 
 var speed = 8.0
-var dash_speed: float = 20.0
+var dash_speed: float = 30.0
 
 const WEAPON_TNT_SCENE: PackedScene = preload("res://scenes/tnt_weapon.tscn")
 
@@ -42,15 +42,16 @@ var damage: float = 1.0
 var attack_cooldown = 0.2
 var can_attack := true
 enum weapons {HAND, GUN, TNT, LASER}
-var weapon = weapons.HAND
+var weapon = weapons.GUN
 var enemies_killed: int = 0
 var using_laser: bool = false
+var weapon_can_change := true
+var can_dash := true
 
 var keys: int = 0
 
 func _process(delta: float) -> void:
 	Global.speedrun_timer += delta
-	
 
 func change_weapon():
 	var anim
@@ -85,9 +86,17 @@ func _input(event: InputEvent) -> void:
 		var mouse_event = event.relative * camera_sensitivity
 		rotate_camera(mouse_event)
 	if event.is_action_pressed("dash") and weapon == weapons.HAND:
-		speed = dash_speed
-		await get_tree().create_timer(0.5).timeout
-		speed = NORMAL_SPEED
+		if !can_dash:
+			return
+		var input_dir := Input.get_vector("left", "right", "forward", "backward")
+		if input_dir == Vector2.ZERO:
+			input_dir = Vector2.UP
+		var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+		velocity = direction * dash_speed
+		velocity.y = 0
+		can_dash = false
+		await get_tree().create_timer(1).timeout
+		can_dash = true
 	if event.is_action_pressed("grapple"):
 		grapple()
 	if event.is_action_pressed("shoot"):
@@ -99,6 +108,10 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_released("shoot"):
 		using_laser = false
 	if event.is_action_pressed("switch_weapons"):
+		if !weapon_can_change:
+			return
+		if ui.panic > 10:
+			return
 		match event.keycode:
 			KEY_1:
 				select_weapon(weapons.GUN)
@@ -108,6 +121,11 @@ func _input(event: InputEvent) -> void:
 				select_weapon(weapons.HAND)
 			KEY_4:
 				select_weapon(weapons.TNT)
+		weapon_can_change = false
+		weapon_change_timer.start()
+		speed = NORMAL_SPEED
+		if weapon == weapons.LASER:
+			speed *= 0.5
 	# DEBUG BINDS
 	if OS.is_debug_build():
 		if event.is_action_pressed("debug_switch_weapons"):
@@ -189,8 +207,9 @@ func _physics_process(delta: float) -> void:
 		else:
 			grapple_speed += GRAPPLE_ACCELERATION * delta
 			grapple_speed = clamp(grapple_speed, -GRAPPLE_MAX_SPEED, GRAPPLE_MAX_SPEED)
+			if weapon == weapons.LASER:
+				grapple_speed *= 0.9
 			velocity += (grapple_goal  - global_position).normalized() * grapple_speed
-
 	if direction:
 		velocity.x = move_toward(velocity.x, direction.x * speed, real_acceleration * delta)
 		velocity.z = move_toward(velocity.z, direction.z * speed, real_acceleration * delta)
@@ -269,4 +288,9 @@ func _on_attack_timer_timeout() -> void:
 
 
 func _on_weapon_change_timer_timeout() -> void:
-	change_weapon()
+	weapon_can_change = true
+
+
+func _on_panic_timer_timeout() -> void:
+	if ui.panic > 10:
+		change_weapon()

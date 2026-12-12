@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://t46hshy42em8" path="res://scenes/base_level_node.tscn" id="1_rej77"]
 [ext_resource type="Script" uid="uid://fmep16yistlq" path="res://scripts/add_texture.gd" id="2_5vn0v"]
-[ext_resource type="Material" uid="uid://pyjuxuuyvofk" path="res://materials/wall_material.tres" id="3_ts8eg"]
+[ext_resource type="Material" uid="uid://cwke2jcl43arc" path="res://materials/grass_material.tres" id="3_qvnao"]
 [ext_resource type="Material" uid="uid://cknf7b2agilar" path="res://materials/wall_material_static.tres" id="4_um320"]
 [ext_resource type="PackedScene" uid="uid://smj24h6pqegq" path="res://scenes/enemy_spawner.tscn" id="5_4wsov"]
 [ext_resource type="PackedScene" uid="uid://cbv21xrfpaomg" path="res://scenes/key.tscn" id="5_5vn0v"]
@@ -63,7 +63,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 50, 0)
 
 [node name="LevelGeometry" type="Node3D" parent="." unique_id=847218447]
 script = ExtResource("2_5vn0v")
-new_material = ExtResource("3_ts8eg")
+new_material = ExtResource("3_qvnao")
 
 [node name="StaticBody3d" type="StaticBody3D" parent="LevelGeometry" unique_id=890617981]
 script = ExtResource("2_5vn0v")
@@ -2393,3 +2393,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.330853, 29.033062, -12.295
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9428477, 56.157234, -11.093179)
 next_level = ExtResource("6_rej77")
 keys_need = 4
+next_level_unlock = 5

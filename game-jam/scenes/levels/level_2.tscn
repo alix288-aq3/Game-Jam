@@ -1151,3 +1151,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.65339, 77.35854, 45.807213
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.811519, 53.15712, 56.326405)
 next_level = ExtResource("6_qpwj6")
 keys_need = 8
+next_level_unlock = 3

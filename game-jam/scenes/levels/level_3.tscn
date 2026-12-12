@@ -571,3 +571,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50.74699, 5.7762613, -80.369
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -53.210957, 81.16876, 31.626867)
 next_level = ExtResource("6_ftfob")
 keys_need = 7
+next_level_unlock = 4

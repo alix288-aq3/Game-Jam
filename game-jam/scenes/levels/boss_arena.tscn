@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://cn1iq7rqcggph" path="res://scenes/enemies/god.tscn" id="2_1f70w"]
 [ext_resource type="Material" uid="uid://3xsqa3mub0f2" path="res://materials/sandstone.tres" id="2_flgrt"]
 [ext_resource type="Material" uid="uid://bd50oj1tbgrrx" path="res://materials/bluething.tres" id="3_w33n5"]
+[ext_resource type="Script" uid="uid://fmep16yistlq" path="res://scripts/add_texture.gd" id="4_m56bt"]
+[ext_resource type="Material" uid="uid://cwke2jcl43arc" path="res://materials/grass_material.tres" id="5_tdbwh"]
 
 [sub_resource type="Environment" id="Environment_w33n5"]
 background_mode = 1
@@ -21,6 +23,13 @@ material = ExtResource("2_flgrt")
 top_radius = 50.0
 bottom_radius = 50.0
 height = 1.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_uukbg"]
+radius = 2.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_1gcvp"]
+radius = 2.0
+height = 4.0
 
 [node name="BossArena" type="Node3D" unique_id=2136624991]
 
@@ -86,6 +95,38 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -50, 0)
 operation = 2
 size = Vector3(100, 60, 100)
 material = ExtResource("3_w33n5")
+
+[node name="MyGalls" type="StaticBody3D" parent="LevelGeometry" unique_id=1634585519]
+script = ExtResource("4_m56bt")
+new_material = ExtResource("5_tdbwh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LevelGeometry/MyGalls" unique_id=811947373]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 30, 0)
+shape = SubResource("SphereShape3D_uukbg")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/MyGalls/CollisionShape3D" unique_id=1506087399]
+mesh = SubResource("SphereMesh_1gcvp")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="LevelGeometry/MyGalls" unique_id=1028463448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 30, 0)
+shape = SubResource("SphereShape3D_uukbg")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/MyGalls/CollisionShape3D2" unique_id=1958344091]
+mesh = SubResource("SphereMesh_1gcvp")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="LevelGeometry/MyGalls" unique_id=721563867]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 30, 30)
+shape = SubResource("SphereShape3D_uukbg")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/MyGalls/CollisionShape3D3" unique_id=1135784720]
+mesh = SubResource("SphereMesh_1gcvp")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="LevelGeometry/MyGalls" unique_id=689405372]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 30, -30)
+shape = SubResource("SphereShape3D_uukbg")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/MyGalls/CollisionShape3D4" unique_id=1068744097]
+mesh = SubResource("SphereMesh_1gcvp")
 
 [node name="God" parent="." unique_id=1359554185 instance=ExtResource("2_1f70w")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.044464, 17.363756, -33.86699)
