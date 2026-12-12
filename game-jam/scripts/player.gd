@@ -11,6 +11,7 @@ signal weapon_changed
 @onready var attack_timer: Timer = $AttackTimer
 @onready var weapon_change_timer: Timer = $WeaponChangeTimer
 @onready var ui = get_tree().current_scene.get_node("BaseLevelNode/UI")
+@onready var weapon_sound: AudioStreamPlayer = $WeaponSound
 
 const NORMAL_SPEED: float = 8.0
 const ACCELERATION = 100
@@ -225,6 +226,9 @@ func attack() -> void:
 			weapons.HAND:
 				attack_raycast.target_position = Vector3(0,0,-4)
 				player_attack.emit("punch")
+				weapon_sound.stop()
+				weapon_sound.stream = load("res://audio/sfx/punch.mp3")
+				weapon_sound.play()
 				if attack_raycast.is_colliding():
 					var collider = attack_raycast.get_collider()
 					if collider is Enemy || collider is God:
@@ -236,6 +240,9 @@ func attack() -> void:
 				can_attack = false
 				attack_timer.start(attack_cooldown)
 				player_attack.emit("shoot")
+				weapon_sound.stop()
+				weapon_sound.stream = load("res://audio/sfx/gun.mp3")
+				weapon_sound.play()
 				if attack_raycast.is_colliding():
 					var collider = attack_raycast.get_collider()
 					if collider is Enemy || collider is God:
@@ -253,6 +260,9 @@ func attack() -> void:
 				attack_raycast.target_position = Vector3(0,0,-100)
 				can_attack = false
 				attack_timer.start(attack_cooldown)
+				weapon_sound.stop()
+				weapon_sound.stream = load("res://audio/sfx/laser.wav")
+				weapon_sound.play()
 				if attack_raycast.is_colliding():
 					var collider = attack_raycast.get_collider()
 					if collider is Enemy || collider is God:

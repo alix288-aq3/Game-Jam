@@ -42,6 +42,9 @@ one_shot = true
 [node name="PanicTimer" type="Timer" parent="." unique_id=844261020]
 autostart = true
 
+[node name="WeaponSound" type="AudioStreamPlayer" parent="." unique_id=613998876]
+volume_db = -12.0
+
 [connection signal="timeout" from="AttackTimer" to="." method="_on_attack_timer_timeout"]
 [connection signal="timeout" from="WeaponChangeTimer" to="." method="_on_weapon_change_timer_timeout"]
 [connection signal="timeout" from="PanicTimer" to="." method="_on_panic_timer_timeout"]

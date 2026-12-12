@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://h71pqb3g4p87" path="res://scripts/key.gd" id="1_fttkb"]
 [ext_resource type="Texture2D" uid="uid://diufuo5q64my7" path="res://assets/key.png" id="1_yk2u2"]
+[ext_resource type="AudioStream" uid="uid://dy8kouxyh6u4g" path="res://audio/sfx/key.wav" id="3_wy8tx"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_jcln5"]
 radius = 4.986593
@@ -58,5 +59,9 @@ debug_color = Color(0.57514894, 0.5542633, 0.011473023, 0.41960785)
 [node name="Anim" type="AnimationPlayer" parent="." unique_id=1463250428]
 libraries/ = SubResource("AnimationLibrary_brs3p")
 autoplay = &"rotation"
+
+[node name="KeySound" type="AudioStreamPlayer" parent="." unique_id=16656139]
+stream = ExtResource("3_wy8tx")
+volume_db = -12.0
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
