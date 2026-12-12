@@ -10,6 +10,7 @@ signal weapon_changed
 @onready var attack_raycast: RayCast3D = $Camera3D/AttackRaycast
 @onready var attack_timer: Timer = $AttackTimer
 @onready var weapon_change_timer: Timer = $WeaponChangeTimer
+@onready var ui = get_tree().current_scene.get_node("BaseLevelNode/UI")
 
 const NORMAL_SPEED: float = 8.0
 const ACCELERATION = 100
@@ -46,6 +47,10 @@ var enemies_killed: int = 0
 var using_laser: bool = false
 
 var keys: int = 0
+
+func _process(delta: float) -> void:
+	Global.speedrun_timer += delta
+	
 
 func change_weapon():
 	var anim
@@ -249,6 +254,8 @@ func select_weapon(new_weapon) -> void:
 	weapon_changed.emit(anim, false)
 
 func update_player_health(amount: float) -> void:
+	ui.damage_effect.stop()
+	ui.damage_effect.play("default")
 	current_health -= amount
 	print(current_health)
 	if current_health <= 0:

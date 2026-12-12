@@ -16,6 +16,7 @@ func _on_test_level_pressed() -> void:
 	Music.stop()
 
 func _on_level1_pressed() -> void:
+	Global.speedrun_timer = 0.0
 	get_tree().change_scene_to_file("res://scenes/levels/level_1.tscn")
 	Music.stop()
 

@@ -17,6 +17,9 @@ extends Control
 @onready var tracer_timer: Timer = $Tracer/Timer
 @onready var weapon_change_bar: TextureProgressBar = $WeaponChangeBar
 @onready var num_keys: Label = $Keys/NumKeys
+@onready var speedrun_timer_label: Label = $SpeedrunTimer
+@onready var damage_effect: AnimatedSprite2D = $DamageLayer/Control/DamageEffect
+
 var noise_current := noise
 
 func _ready() -> void:
@@ -34,6 +37,8 @@ func play_weapon_animation(anim_name, reverse: bool = false):
 		animation_player.play(anim_name)
 
 func _process(delta: float) -> void:
+	speedrun_timer_label.text = "%.1f" % Global.speedrun_timer
+	
 	num_keys.text = str(player.keys) + "/" + str(next_level.keys_need)
 	
 	#show laser line
