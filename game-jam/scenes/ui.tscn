@@ -1228,6 +1228,7 @@ grow_vertical = 2
 texture = ExtResource("3_cgfq5")
 
 [node name="WeaponChangeBar" type="TextureProgressBar" parent="." unique_id=1527173671]
+visible = false
 layout_mode = 0
 offset_left = -16.0
 offset_top = 20.000002
@@ -1244,10 +1245,10 @@ texture_progress = ExtResource("13_vsj0x")
 [node name="Keys" type="TextureRect" parent="." unique_id=444340259]
 custom_maximum_size = Vector2(130, 130)
 layout_mode = 0
-offset_left = 115.0
-offset_top = 1.0
-offset_right = 245.0
-offset_bottom = 131.0
+offset_left = -19.0
+offset_top = 2.0
+offset_right = 111.0
+offset_bottom = 132.0
 texture = ExtResource("16_cof4p")
 
 [node name="NumKeys" type="Label" parent="Keys" unique_id=811898461]
