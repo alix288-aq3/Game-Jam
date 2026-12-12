@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://cr3puaxeajw45" path="res://assets/clock.webp" id="12_6rmj2"]
 [ext_resource type="Texture2D" uid="uid://bh23jwmstdvx3" path="res://assets/clock_fill.png" id="13_vsj0x"]
 [ext_resource type="Texture2D" uid="uid://diufuo5q64my7" path="res://assets/key.png" id="16_cof4p"]
+[ext_resource type="AudioStream" uid="uid://bm4ar6auouoad" path="res://audio/sfx/single-heatbeat.wav" id="18_8k7j3"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8k7j3"]
 atlas = ExtResource("2_f7tlh")
@@ -1294,4 +1295,15 @@ text = "Press [SHIFT] with the fist to DASH"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="HeartbeatTimer" type="Timer" parent="." unique_id=1891800229]
+autostart = true
+
+[node name="HeartbeatTimer2" type="Timer" parent="." unique_id=1128162508]
+one_shot = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=280254636]
+stream = ExtResource("18_8k7j3")
+
 [connection signal="timeout" from="Tracer/Timer" to="." method="_on_tracer_timer_timeout"]
+[connection signal="timeout" from="HeartbeatTimer" to="." method="_on_heartbeat_timer_timeout"]
+[connection signal="timeout" from="HeartbeatTimer2" to="." method="_on_heartbeat_timer_2_timeout"]
