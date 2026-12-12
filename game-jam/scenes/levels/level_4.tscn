@@ -2378,19 +2378,31 @@ max_player_dist = 60.0
 [node name="Keys" type="Node3D" parent="." unique_id=1638848874]
 
 [node name="Key" parent="Keys" unique_id=976174367 instance=ExtResource("5_5vn0v")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7623901, 20.964586, 4.4232445)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1947508, 22.491747, 0.19860601)
 
 [node name="Key2" parent="Keys" unique_id=216694119 instance=ExtResource("5_5vn0v")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3814392, 51.71671, 67.7645)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9465303, 48.734856, 69.68917)
 
 [node name="Key3" parent="Keys" unique_id=1334455346 instance=ExtResource("5_5vn0v")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.291522, 63.74863, 32.369106)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.654974, 66.33551, 28.014435)
 
 [node name="Key4" parent="Keys" unique_id=1075445907 instance=ExtResource("5_5vn0v")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.330853, 29.033062, -12.295976)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.02043, 29.033062, -15.241309)
+
+[node name="Key5" parent="Keys" unique_id=1452226081 instance=ExtResource("5_5vn0v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.657835, 18.597742, 33.67681)
+
+[node name="Key6" parent="Keys" unique_id=1725776092 instance=ExtResource("5_5vn0v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3479204, 18.597742, 4.2008824)
+
+[node name="Key7" parent="Keys" unique_id=1323669673 instance=ExtResource("5_5vn0v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.347244, 49.90775, 57.18529)
+
+[node name="Key8" parent="Keys" unique_id=454754689 instance=ExtResource("5_5vn0v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7335572, 32.65451, -40.01155)
 
 [node name="NextLevel" parent="." unique_id=1139525686 instance=ExtResource("5_glw47")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9428477, 56.157234, -11.093179)
 next_level = ExtResource("6_rej77")
-keys_need = 4
+keys_need = 6
 next_level_unlock = 5

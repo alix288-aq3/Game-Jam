@@ -3,13 +3,16 @@
 [ext_resource type="PackedScene" uid="uid://t46hshy42em8" path="res://scenes/base_level_node.tscn" id="1_fi56y"]
 [ext_resource type="Script" uid="uid://fmep16yistlq" path="res://scripts/add_texture.gd" id="2_hldbq"]
 [ext_resource type="Material" uid="uid://cwke2jcl43arc" path="res://materials/grass_material.tres" id="3_tqnj0"]
+[ext_resource type="Material" uid="uid://pyjuxuuyvofk" path="res://materials/wall_material.tres" id="4_6xwso"]
 [ext_resource type="PackedScene" uid="uid://cbv21xrfpaomg" path="res://scenes/key.tscn" id="4_hldbq"]
 [ext_resource type="PackedScene" uid="uid://bjbuqxxvy47kp" path="res://scenes/next_level.tscn" id="4_mxx4w"]
 [ext_resource type="PackedScene" uid="uid://smj24h6pqegq" path="res://scenes/enemy_spawner.tscn" id="4_vvoq0"]
+[ext_resource type="Material" uid="uid://3xsqa3mub0f2" path="res://materials/sandstone.tres" id="5_5ke18"]
 [ext_resource type="PackedScene" uid="uid://du3clv5eq0r" path="res://scenes/levels/boss_arena.tscn" id="5_fi56y"]
 [ext_resource type="PackedScene" uid="uid://ctluvo5xha2jc" path="res://scenes/enemies/blahaj.tscn" id="5_tqnj0"]
 [ext_resource type="PackedScene" uid="uid://l3rronrgq70s" path="res://scenes/enemies/pig_enemy.tscn" id="6_dwyms"]
 [ext_resource type="PackedScene" uid="uid://sdadtr6r8t6p" path="res://scenes/enemies/birdeye.tscn" id="7_tqnj0"]
+[ext_resource type="PackedScene" uid="uid://djaj0pnn5206j" path="res://scenes/enemies/eye_enemy.tscn" id="9_5ke18"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_3xd07"]
 size = Vector3(200, 1, 200)
@@ -548,6 +551,13 @@ size = Vector3(1, 121.375694, 58.0691)
 [sub_resource type="BoxMesh" id="BoxMesh_rudpw"]
 size = Vector3(1, 124.0792, 57.484028)
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_qvnao"]
+radius = 2.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_hsvsk"]
+radius = 2.0
+height = 4.0
+
 [node name="Level5" type="Node3D" unique_id=1193611959]
 
 [node name="BaseLevelNode" parent="." unique_id=1538832259 instance=ExtResource("1_fi56y")]
@@ -650,6 +660,8 @@ debug_color = Color(1, 0, 0, 1)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/Maze/CollisionShape3D5" unique_id=476088781]
 transform = Transform3D(0.99999976, 0, 0, 0, 1.2035456, 0, 0, 0, 0.99999976, 0, -1.5556183, -0.16122437)
 mesh = SubResource("BoxMesh_gkdfs")
+script = ExtResource("2_hldbq")
+new_material = ExtResource("4_6xwso")
 
 [node name="CollisionShape3D18" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=415130001]
 transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 159.61742, 67.39484, -65.39911)
@@ -731,6 +743,8 @@ debug_color = Color(1, 0, 0, 1)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/Maze/CollisionShape3D11" unique_id=948705753]
 transform = Transform3D(0.99999976, 0, 0, 0, 1.2035456, 0, 0, 0, 0.99999976, 0, -1.5556183, 0.076919556)
 mesh = SubResource("BoxMesh_gruok")
+script = ExtResource("2_hldbq")
+new_material = ExtResource("5_5ke18")
 
 [node name="CollisionShape3D22" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=124771432]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 446.45178, 67.39484, -0.47386932)
@@ -740,6 +754,8 @@ debug_color = Color(1, 0, 0, 1)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/Maze/CollisionShape3D22" unique_id=1716231602]
 transform = Transform3D(0.99999976, 0, 0, 0, 1.2035456, 0, 0, 0, 0.99999976, 0, -1.5556183, -162.89934)
 mesh = SubResource("BoxMesh_h717f")
+script = ExtResource("2_hldbq")
+new_material = ExtResource("5_5ke18")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=490504692]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -30.796894, 67.39484, 8.363439)
@@ -1170,7 +1186,7 @@ shape = SubResource("BoxShape3D_orjhg")
 debug_color = Color(0.011764706, 0, 1, 1)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/Maze/CollisionShape3D28" unique_id=1734161269]
-transform = Transform3D(0.99999976, 0, 0, 0, 1.2035457, 0, 0, 0, 0.99999976, 0, -1.5556259, 0.08888626)
+transform = Transform3D(0.99999976, 0, 0, 0, 1.2035457, 0, 0, 0, 0.99999976, -7.3478394, -1.5556259, 0.08888626)
 mesh = SubResource("BoxMesh_edgkv")
 
 [node name="CollisionShape3D25" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=837978415]
@@ -1362,6 +1378,8 @@ debug_color = Color(0.011764706, 0, 1, 1)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/Maze/CollisionShape3D60" unique_id=212607108]
 transform = Transform3D(0.99999976, 0, 0, 0, 1.2035457, 0, 0, 0, 0.99999976, 0, -1.5556259, -0.28654575)
 mesh = SubResource("BoxMesh_kosvk")
+script = ExtResource("2_hldbq")
+new_material = ExtResource("5_5ke18")
 
 [node name="CollisionShape3D53" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=255757885]
 transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 228.34827, 67.39484, -46.563385)
@@ -1396,7 +1414,11 @@ shape = SubResource("BoxShape3D_ninaw")
 debug_color = Color(0.011764706, 0, 1, 1)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/Maze/CollisionShape3D29" unique_id=1379211043]
-transform = Transform3D(0.99999976, 0, 0, 0, 1.2035457, 0, 0, 0, 0.99999976, 0, -1.5556259, 0.16555786)
+transform = Transform3D(0.99999976, 0, 0, 0, 1.2035457, 0, 0, 0, 0.99999976, 0, -1.5556259, 0.11203003)
+mesh = SubResource("BoxMesh_65hxi")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="LevelGeometry/Maze/CollisionShape3D29" unique_id=1675535936]
+transform = Transform3D(0.99999976, 0, 0, 0, 1.2035457, 0, 0, 0, 0.99999976, 0, -1.5556259, 35.990204)
 mesh = SubResource("BoxMesh_65hxi")
 
 [node name="CollisionShape3D54" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=1429573704]
@@ -1414,7 +1436,7 @@ shape = SubResource("BoxShape3D_2vq5a")
 debug_color = Color(0.011764706, 0, 1, 1)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/Maze/CollisionShape3D30" unique_id=657335193]
-transform = Transform3D(0.99999976, 0, 0, 0, 1.2035457, 0, 0, 0, 0.99999976, 0, -1.5556259, 0.33737183)
+transform = Transform3D(0.99999976, 0, 0, 0, 1.2035457, 0, 0, 0, 0.99999976, 0, -1.5556259, 8.395782)
 mesh = SubResource("BoxMesh_wkq7y")
 
 [node name="CollisionShape3D57" type="CollisionShape3D" parent="LevelGeometry/Maze" unique_id=1604914124]
@@ -1426,63 +1448,18 @@ debug_color = Color(0.011764706, 0, 1, 1)
 transform = Transform3D(0.99999976, 0, 0, 0, 1.2035457, 0, 0, 0, 0.99999976, 0, -1.5556259, 0.31033325)
 mesh = SubResource("BoxMesh_rudpw")
 
+[node name="Landmarks" type="StaticBody3D" parent="LevelGeometry" unique_id=665741314]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LevelGeometry/Landmarks" unique_id=1308724167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8808575, 21.6731, 28.317417)
+shape = SubResource("SphereShape3D_qvnao")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/Landmarks/CollisionShape3D" unique_id=1508200963]
+mesh = SubResource("SphereMesh_hsvsk")
+script = ExtResource("2_hldbq")
+new_material = ExtResource("5_5ke18")
+
 [node name="Spawners" type="Node3D" parent="." unique_id=14396987]
-
-[node name="BlahajSpawner1" parent="Spawners" unique_id=1701562457 instance=ExtResource("4_vvoq0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54.206703, 12.96207, 51.27505)
-enemy_scene = ExtResource("5_tqnj0")
-max_spawns = 5
-min_player_dist = 10.0
-max_player_dist = 30.0
-
-[node name="BlahajSpawner2" parent="Spawners" unique_id=122602842 instance=ExtResource("4_vvoq0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54.206703, 12.96207, -61.224266)
-enemy_scene = ExtResource("5_tqnj0")
-max_spawns = 5
-min_player_dist = 10.0
-max_player_dist = 30.0
-
-[node name="BlahajSpawner3" parent="Spawners" unique_id=749840099 instance=ExtResource("4_vvoq0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.57254, 6.4993668, -43.005867)
-enemy_scene = ExtResource("5_tqnj0")
-max_spawns = 5
-min_player_dist = 10.0
-max_player_dist = 30.0
-
-[node name="BlahajSpawner4" parent="Spawners" unique_id=74939859 instance=ExtResource("4_vvoq0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65.975464, 6.4993668, 74.80116)
-enemy_scene = ExtResource("5_tqnj0")
-max_spawns = 5
-min_player_dist = 10.0
-max_player_dist = 30.0
-
-[node name="PigSpawn16" parent="Spawners" unique_id=1747820984 instance=ExtResource("4_vvoq0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.37062, -30.708954, 93.905426)
-enemy_scene = ExtResource("6_dwyms")
-max_spawns = 5
-min_player_dist = 10.0
-max_player_dist = 30.0
-
-[node name="PigSpawn17" parent="Spawners" unique_id=374665434 instance=ExtResource("4_vvoq0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.37062, -30.708954, -10.373581)
-enemy_scene = ExtResource("6_dwyms")
-max_spawns = 5
-min_player_dist = 10.0
-max_player_dist = 30.0
-
-[node name="PigSpawn18" parent="Spawners" unique_id=688905073 instance=ExtResource("4_vvoq0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54.68384, -30.708954, -10.373581)
-enemy_scene = ExtResource("6_dwyms")
-max_spawns = 5
-min_player_dist = 10.0
-max_player_dist = 30.0
-
-[node name="PigSpawn19" parent="Spawners" unique_id=1709856837 instance=ExtResource("4_vvoq0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -69.257355, -30.708954, -110.0296)
-enemy_scene = ExtResource("6_dwyms")
-max_spawns = 5
-min_player_dist = 10.0
-max_player_dist = 30.0
 
 [node name="BirdEyeSpawner" parent="Spawners" unique_id=1682631147 instance=ExtResource("4_vvoq0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.068024, 4.6850395, 60.113888)
@@ -1491,6 +1468,18 @@ spawn_interval = 4.0
 max_spawns = 5
 min_player_dist = 40.0
 max_player_dist = 60.0
+
+[node name="EnemySpawner" parent="Spawners" unique_id=1701562457 instance=ExtResource("4_vvoq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9941044, 24.093716, 4.7116146)
+enemy_scene = ExtResource("5_tqnj0")
+
+[node name="EnemySpawner2" parent="Spawners" unique_id=803170899 instance=ExtResource("4_vvoq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.122868, 22.802057, 79.41857)
+enemy_scene = ExtResource("9_5ke18")
+
+[node name="EnemySpawner3" parent="Spawners" unique_id=656367720 instance=ExtResource("4_vvoq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.594612, 24.093708, -15.841404)
+enemy_scene = ExtResource("6_dwyms")
 
 [node name="Keys" type="Node3D" parent="." unique_id=1638848874]
 
@@ -1508,3 +1497,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 96.62827, 2.0223732, 92.89904
 next_level = ExtResource("5_fi56y")
 keys_need = 3
 next_level_unlock = 6
+
+[node name="Label3D" type="Label3D" parent="." unique_id=2104788091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90, 4, 69)
+pixel_size = 0.02
+billboard = 2
+text = "The enemies guide you"
