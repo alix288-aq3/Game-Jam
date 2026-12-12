@@ -11,6 +11,7 @@ func _on_body_entered(body: Node3D) -> void:
 			body.keys = 0
 			get_tree().change_scene_to_packed(next_level)
 			Global.unlocked_level = next_level_unlock
-			Global.save_data[str(next_level_unlock-1)] = Global.speedrun_timer
+			if Global.speedrun_timer != 0.0 and Global.speedrun_timer < Global.save_data[str(next_level_unlock-1)]:
+				Global.save_data[str(next_level_unlock-1)] = Global.speedrun_timer
 			Global.save_game()
 	
