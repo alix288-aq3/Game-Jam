@@ -269,17 +269,28 @@ func attack() -> void:
 						collider.update_enemy_health(damage)
 
 func select_weapon(new_weapon) -> void:
-	weapon = new_weapon
 	var anim = ""
 	match weapon:
 		weapons.HAND:
-			anim = "switch_hand"
+			anim = "hand_on"
 		weapons.GUN:
-			anim = "switch_gun"
+			anim = "gun_on"
 		weapons.TNT:
-			anim = "switch_tnt"
+			anim = "tnt_on"
 		weapons.LASER:
-			anim = "switch_laser"
+			anim = "laser_on"
+	weapon_changed.emit(anim, true)
+	weapon = new_weapon
+	
+	match weapon:
+		weapons.HAND:
+			anim = "hand_on"
+		weapons.GUN:
+			anim = "gun_on"
+		weapons.TNT:
+			anim = "tnt_on"
+		weapons.LASER:
+			anim = "laser_on"
 	weapon_changed.emit(anim, false)
 
 func update_player_health(amount: float) -> void:
