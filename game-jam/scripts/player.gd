@@ -122,8 +122,6 @@ func _input(event: InputEvent) -> void:
 				select_weapon(weapons.HAND)
 			KEY_4:
 				select_weapon(weapons.TNT)
-		weapon_can_change = false
-		weapon_change_timer.start()
 		speed = NORMAL_SPEED
 		if weapon == weapons.LASER:
 			speed *= 0.5
@@ -218,6 +216,8 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, real_deceleration * delta)
 		velocity.z = move_toward(velocity.z, 0, real_deceleration * delta)
 	
+	
+	weapon_sound.volume_linear = Music.sfx_volume
 	move_and_slide()
 
 func attack() -> void:
