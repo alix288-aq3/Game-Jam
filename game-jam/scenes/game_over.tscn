@@ -1,6 +1,17 @@
 [gd_scene format=3 uid="uid://bskfl4fu52iwu"]
 
 [ext_resource type="Script" uid="uid://cuefl5kf03cen" path="res://scripts/game_over.gd" id="1_xeevv"]
+[ext_resource type="Texture2D" uid="uid://duwt3tnun2f7c" path="res://assets/game_over_ui.png" id="2_wqhvx"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tbwuq"]
+texture = ExtResource("2_wqhvx")
+expand_margin_left = 201.0
+expand_margin_top = 161.0
+expand_margin_right = 121.0
+expand_margin_bottom = 241.0
+modulate_color = Color(0.6674449, 0.13368943, 9.62615e-08, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wqhvx"]
 
 [node name="GameOver" type="Control" unique_id=392174002]
 layout_mode = 3
@@ -10,6 +21,15 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_xeevv")
+
+[node name="BG" type="ColorRect" parent="." unique_id=1597115848]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=271204628]
 layout_mode = 1
@@ -24,6 +44,7 @@ offset_right = 250.0
 offset_bottom = 150.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_tbwuq")
 
 [node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1015093289]
 layout_mode = 2
@@ -38,6 +59,7 @@ theme_override_constants/separation = 20
 
 [node name="Title" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=2139087794]
 layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 64
 text = "GAME OVER"
 horizontal_alignment = 1
@@ -45,17 +67,22 @@ vertical_alignment = 1
 
 [node name="HSeparator" type="HSeparator" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1011678513]
 layout_mode = 2
-theme_override_constants/separation = 20
+theme_override_constants/separation = 8
+theme_override_styles/separator = SubResource("StyleBoxEmpty_wqhvx")
 
 [node name="RestartButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1313357982]
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 32
 text = "Retry"
+flat = true
 
 [node name="QuitButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=459874330]
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 32
 text = "Quit"
+flat = true
 
 [connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/RestartButton" to="." method="_on_restart_button_pressed"]
 [connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]
