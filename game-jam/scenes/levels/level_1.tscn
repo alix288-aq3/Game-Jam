@@ -1902,6 +1902,11 @@ text = "Attack
 Grapple"
 horizontal_alignment = 0
 
+[node name="Label3D4" type="Label3D" parent="Tutorial" unique_id=369702879]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7250657, 49.66, -13.99)
+pixel_size = 0.01
+text = "1-4 : Weapons"
+
 [node name="Sprite3D" type="Sprite3D" parent="Tutorial" unique_id=1254212641]
 transform = Transform3D(0.035, 0, 0, 0, 0.035, 0, 0, 0, 0.035, 0, 50.7, -13.99)
 texture = ExtResource("2_nsrm0")
