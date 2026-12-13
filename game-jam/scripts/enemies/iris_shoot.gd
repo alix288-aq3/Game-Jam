@@ -1,8 +1,8 @@
-extends Area3D
+class_name IrisShoot extends Area3D
 
 @export_category("Variables")
 @export var damage: float = 2.0
-@export var speed: float = 120.0
+@export var speed: float = 80.0
 
 @onready var player = get_tree().current_scene.get_node("BaseLevelNode/Player")
 @onready var direction: Vector3 = Vector3.ZERO

@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dv6skdmcqbhtv"]
+
+[ext_resource type="Script" uid="uid://c8ea5xnaeumme" path="res://scripts/iris_shoot_parried.gd" id="1_ee57t"]
+[ext_resource type="Texture2D" uid="uid://1qt8njhgqoi3" path="res://assets/enemy/iris_shoot.webp" id="2_4xjas"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_pfgdl"]
+radius = 1.5284356
+
+[node name="IrisShootParried" type="Area3D" unique_id=642335012]
+script = ExtResource("1_ee57t")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=2011221052]
+billboard = 1
+texture = ExtResource("2_4xjas")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=411825768]
+shape = SubResource("SphereShape3D_pfgdl")
+
+[node name="FreeTimer" type="Timer" parent="." unique_id=1118104255]
+wait_time = 30.0
+one_shot = true
+autostart = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="FreeTimer" to="." method="_on_free_timer_timeout"]

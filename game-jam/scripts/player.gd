@@ -27,6 +27,7 @@ var speed = 8.0
 var dash_speed: float = 30.0
 
 const WEAPON_TNT_SCENE: PackedScene = preload("res://scenes/tnt_weapon.tscn")
+const IRIS_SHOOT_PARRIED = preload("uid://dv6skdmcqbhtv")
 
 var camera_sensitivity := 0.0015
 var camera_rotation := Vector2(0,0)
@@ -69,6 +70,7 @@ func change_weapon():
 		weapons.LASER:
 			weapon = weapons.HAND
 			anim = "laser_on"
+	using_laser = false
 	weapon_changed.emit(anim, true)
 	await get_tree().create_timer(0.1).timeout
 	match weapon:
@@ -236,6 +238,7 @@ func attack() -> void:
 		match weapon:
 			weapons.HAND:
 				attack_raycast.target_position = Vector3(0,0,-4)
+				await get_tree().physics_frame
 				player_attack.emit("punch")
 				weapon_sound.stop()
 				weapon_sound.stream = load("res://audio/sfx/punch.mp3")
@@ -246,8 +249,27 @@ func attack() -> void:
 						collider.update_enemy_health(damage)
 						can_attack = false
 						attack_timer.start(attack_cooldown)
+					else:
+						can_attack = false
+						attack_timer.start(attack_cooldown/2)
+				attack_raycast.target_position = Vector3(0,0,-10)
+				await get_tree().physics_frame
+				if attack_raycast.is_colliding():
+					var collider = attack_raycast.get_collider()
+					if collider is IrisShoot:
+						print("PARRY!")
+						collider.queue_free()
+						can_attack = false
+						attack_timer.start(attack_cooldown/2)
+						var instance := IRIS_SHOOT_PARRIED.instantiate()
+						get_tree().current_scene.add_child(instance)
+						instance.global_position = camera.global_position
+						instance.direction = -camera.global_transform.basis.z.normalized()
+
+					
 			weapons.GUN:
 				attack_raycast.target_position = Vector3(0,0,-100)
+				await get_tree().physics_frame
 				can_attack = false
 				attack_timer.start(attack_cooldown)
 				player_attack.emit("shoot")
@@ -269,6 +291,7 @@ func attack() -> void:
 				player_attack.emit("tnt")
 			weapons.LASER:
 				attack_raycast.target_position = Vector3(0,0,-100)
+				await get_tree().physics_frame
 				can_attack = false
 				attack_timer.start(attack_cooldown)
 				weapon_sound.stop()
@@ -292,7 +315,8 @@ func select_weapon(new_weapon) -> void:
 			anim = "laser_on"
 	weapon_changed.emit(anim, true)
 	weapon = new_weapon
-	
+	using_laser = false
+	await get_tree().create_timer(0.1).timeout
 	match weapon:
 		weapons.HAND:
 			anim = "hand_on"
