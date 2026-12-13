@@ -6,6 +6,7 @@
 [ext_resource type="Shader" uid="uid://2qi8fvl2buw6" path="res://shaders/deepfry.gdshader" id="2_bqqt6"]
 [ext_resource type="Script" uid="uid://op73klqnbmhf" path="res://scripts/buttons.gd" id="3_wu84c"]
 [ext_resource type="FontFile" uid="uid://cp62m0ul7o0h0" path="res://assets/Font-Regular.ttf" id="4_8ln24"]
+[ext_resource type="AudioStream" uid="uid://co2rdsdb1qd00" path="res://audio/sfx/menu.mp3" id="7_oa1go"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_6fhyq"]
 noise_type = 2
@@ -122,6 +123,10 @@ script = ExtResource("1_bqqt6")
 [node name="Timer" type="Timer" parent="CanvasLayer/Spritefall" unique_id=1061404617]
 wait_time = 0.05
 autostart = true
+
+[node name="ButtonSound" type="AudioStreamPlayer" parent="." unique_id=1312422785]
+stream = ExtResource("7_oa1go")
+volume_db = -15.0
 
 [connection signal="pressed" from="CanvasLayer/Control/Buttons/Play" to="CanvasLayer/Control/Buttons" method="_on_play_pressed"]
 [connection signal="pressed" from="CanvasLayer/Control/Buttons/Quit" to="CanvasLayer/Control/Buttons" method="_on_quit_pressed"]

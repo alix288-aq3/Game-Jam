@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dm7ssse1jb2e5" path="res://scripts/pause_menu.gd" id="1_n87rw"]
 [ext_resource type="FontFile" uid="uid://cp62m0ul7o0h0" path="res://assets/Font-Regular.ttf" id="2_myx47"]
+[ext_resource type="AudioStream" uid="uid://co2rdsdb1qd00" path="res://audio/sfx/menu.mp3" id="3_kukqi"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3xd07"]
 
@@ -139,6 +140,10 @@ Shift : Dash (Only with Fist!)
 ESC : Pause
 Alt + Enter : Fullscreen"
 horizontal_alignment = 1
+
+[node name="ButtonSound" type="AudioStreamPlayer" parent="." unique_id=1193538843]
+stream = ExtResource("3_kukqi")
+volume_db = -15.0
 
 [connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
 [connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/MenuButton" to="." method="_on_menu_button_pressed"]

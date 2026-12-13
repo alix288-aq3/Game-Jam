@@ -3,6 +3,8 @@ extends Control
 var paused := false
 var hover_tween: Tween
 
+@onready var button_sound: AudioStreamPlayer = $ButtonSound
+
 func _ready() -> void:
 	unpause()
 	await get_tree().process_frame
@@ -39,6 +41,7 @@ func setup_button(button: Control) -> void:
 	
 
 func animate_button(button: Control, target_scale: Vector2) -> void:
+	button_sound.play()
 	hover_tween = create_tween()
 	hover_tween.set_parallel(true)
 	hover_tween.tween_property(button, "scale", target_scale, 0.2)

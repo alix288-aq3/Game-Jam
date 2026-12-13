@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cuefl5kf03cen" path="res://scripts/game_over.gd" id="1_xeevv"]
 [ext_resource type="Texture2D" uid="uid://duwt3tnun2f7c" path="res://assets/game_over_ui.png" id="2_wqhvx"]
 [ext_resource type="FontFile" uid="uid://bp34yym2t2cux" path="res://assets/upheavtt.ttf" id="3_racf3"]
+[ext_resource type="AudioStream" uid="uid://co2rdsdb1qd00" path="res://audio/sfx/menu.mp3" id="4_racf3"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tbwuq"]
 texture = ExtResource("2_wqhvx")
@@ -87,6 +88,10 @@ theme_override_fonts/font = ExtResource("3_racf3")
 theme_override_font_sizes/font_size = 32
 text = "Quit"
 flat = true
+
+[node name="ButtonSound" type="AudioStreamPlayer" parent="." unique_id=203358934]
+stream = ExtResource("4_racf3")
+volume_db = -15.0
 
 [connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/RestartButton" to="." method="_on_restart_button_pressed"]
 [connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]

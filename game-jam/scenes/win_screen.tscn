@@ -4,6 +4,7 @@
 [ext_resource type="Shader" uid="uid://2qi8fvl2buw6" path="res://shaders/deepfry.gdshader" id="2_e41g7"]
 [ext_resource type="Script" uid="uid://jgkmm5x08ylh" path="res://scripts/spritefall.gd" id="3_0lrm4"]
 [ext_resource type="Script" uid="uid://cwp2mkwab6eo" path="res://scripts/winscreen.gd" id="3_e41g7"]
+[ext_resource type="AudioStream" uid="uid://co2rdsdb1qd00" path="res://audio/sfx/menu.mp3" id="5_0lrm4"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_6s1kg"]
 noise_type = 2
@@ -125,6 +126,10 @@ script = ExtResource("3_0lrm4")
 [node name="Timer" type="Timer" parent="Spritefall" unique_id=84885545]
 wait_time = 0.05
 autostart = true
+
+[node name="ButtonSound" type="AudioStreamPlayer" parent="." unique_id=1652150384]
+stream = ExtResource("5_0lrm4")
+volume_db = -15.0
 
 [connection signal="pressed" from="CanvasLayer/Control/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Button" to="CanvasLayer/Control/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" method="_on_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/Control/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Button2" to="CanvasLayer/Control/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" method="_on_button_2_pressed"]

@@ -3,6 +3,8 @@ extends VBoxContainer
 var hover_tween: Tween
 const LEVEL_SELECT = preload("uid://dwtggaag8jj3d")
 
+@onready var button_sound: AudioStreamPlayer = $"../../../ButtonSound"
+
 func _ready() -> void:
 	await get_tree().process_frame
 	setup_button($Play)
@@ -20,6 +22,7 @@ func setup_button(button: Control) -> void:
 	
 
 func animate_button(button: Control, target_scale: Vector2) -> void:
+	button_sound.play()
 	hover_tween = create_tween()
 	hover_tween.set_parallel(true)
 	hover_tween.tween_property(button, "scale", target_scale, 0.2)
