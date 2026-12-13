@@ -18,14 +18,11 @@ func _physics_process(delta: float) -> void:
 func _on_body_entered(body: Node3D) -> void:
 	if body is Enemy:
 		body.update_enemy_health(2)
-		print("parry hit enemy")
 		explode()
 	else:
 		if body is Player:
-			print("parry hit player")
 			return
-		print("parry free")
-		queue_free()
+		explode()
 
 func _on_free_timer_timeout() -> void:
 	queue_free()

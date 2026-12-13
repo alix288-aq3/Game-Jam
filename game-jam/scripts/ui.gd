@@ -30,7 +30,8 @@ const SINGLE_HEATBEAT = preload("uid://bm4ar6auouoad")
 var heartbeat_speed := 1.0
 var noise_current := noise
 var tutorials = {
-	"fist": "Press [SHIFT] with the fist to DASH",
+	"fist": """Press [SHIFT] with the fist to DASH
+	Punch an Iris Projectile to PARRY it""",
 	"laser": """You're slower with the Laser gun
 	Also you can hold"""
 }
