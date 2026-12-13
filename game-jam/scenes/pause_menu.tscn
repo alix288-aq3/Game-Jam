@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://b20phryhvd3vp"]
 
 [ext_resource type="Script" uid="uid://dm7ssse1jb2e5" path="res://scripts/pause_menu.gd" id="1_n87rw"]
+[ext_resource type="FontFile" uid="uid://cp62m0ul7o0h0" path="res://assets/Font-Regular.ttf" id="2_myx47"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3xd07"]
 
 [node name="PauseMenu" type="Control" unique_id=30207885]
 process_mode = 3
-visible = false
 z_index = 11
 layout_mode = 3
 anchors_preset = 15
@@ -42,8 +42,10 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=560123011]
 layout_mode = 2
-theme_override_font_sizes/font_size = 48
+theme_override_fonts/font = ExtResource("2_myx47")
+theme_override_font_sizes/font_size = 72
 text = "PAUSED"
+horizontal_alignment = 1
 
 [node name="HSeparator" type="HSeparator" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1815602801]
 layout_mode = 2
@@ -52,14 +54,20 @@ theme_override_styles/separator = SubResource("StyleBoxEmpty_3xd07")
 
 [node name="ResumeButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1378875320]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_myx47")
+theme_override_font_sizes/font_size = 64
 text = "Resume"
 
 [node name="MenuButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=2036453735]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_myx47")
+theme_override_font_sizes/font_size = 64
 text = "Quit to Menu"
 
 [node name="QuitButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=938690285]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_myx47")
+theme_override_font_sizes/font_size = 64
 text = "Quit to Desktop"
 
 [node name="HSeparator2" type="HSeparator" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1597007115]
@@ -83,6 +91,8 @@ value = 0.3
 
 [node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1192716379]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_myx47")
+theme_override_font_sizes/font_size = 48
 text = "Music"
 horizontal_alignment = 1
 
@@ -99,7 +109,35 @@ value = 0.5
 
 [node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1257461357]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_myx47")
+theme_override_font_sizes/font_size = 48
 text = "SFX"
+horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="." unique_id=1358331438]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -498.0
+offset_top = -310.0
+offset_right = 18.0
+offset_bottom = 23.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("2_myx47")
+theme_override_font_sizes/font_size = 32
+text = "CONTROLS:
+LMB : Attack
+RMB : Grapple
+WASD : Move
+Space : Jump
+Shift : Dash (Only with Fist!)
+1-4 : Weapons (Gun, Laser Gun, Fist, TNT)
+ESC : Pause
+Alt + Enter : Fullscreen"
 horizontal_alignment = 1
 
 [connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/ResumeButton" to="." method="_on_resume_button_pressed"]

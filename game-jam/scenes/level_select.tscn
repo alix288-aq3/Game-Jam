@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://dt4y0k1gubwgf" path="res://assets/level4.jpg" id="7_u4mbh"]
 [ext_resource type="Texture2D" uid="uid://be7hk05bf57xs" path="res://assets/level5.jpg" id="8_rovvv"]
 [ext_resource type="Texture2D" uid="uid://capkwrnq7de3v" path="res://assets/level6.jpg" id="9_0wyvj"]
+[ext_resource type="FontFile" uid="uid://cp62m0ul7o0h0" path="res://assets/Font-Regular.ttf" id="12_u4mbh"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_7plkq"]
 noise_type = 2
@@ -31,6 +32,16 @@ shader_parameter/noise_overlay = 0.0
 shader_parameter/pixelate_size = 4.0000000447036
 shader_parameter/pixelate_overlay = 0.80000001192096
 shader_parameter/color_multiplier = Vector3(1, 0.7, 0.5)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kukqi"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5d2l8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7l7mv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1s2dm"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_v4r4p"]
 
 [node name="LevelSelect" type="Node2D" unique_id=1721073393]
 
@@ -64,6 +75,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+metadata/_edit_lock_ = true
 
 [node name="TestLevelButton" type="Button" parent="CanvasLayer/Control" unique_id=941050886]
 visible = false
@@ -281,6 +293,23 @@ text = "0.0"
 script = ExtResource("5_s6tf7")
 level = 6
 
+[node name="BackButton" type="Button" parent="CanvasLayer/Control" unique_id=1411211333]
+layout_mode = 0
+offset_left = 37.0
+offset_top = 32.0
+offset_right = 204.0
+offset_bottom = 95.0
+theme_override_colors/font_pressed_color = Color(0.6509804, 0.64705884, 0, 1)
+theme_override_colors/font_hover_color = Color(0.9499975, 0.9499975, 0, 1)
+theme_override_fonts/font = ExtResource("12_u4mbh")
+theme_override_font_sizes/font_size = 94
+theme_override_styles/normal = SubResource("StyleBoxEmpty_kukqi")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_5d2l8")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_7l7mv")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_1s2dm")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_v4r4p")
+text = "BACK"
+
 [node name="Spritefall" type="Node2D" parent="CanvasLayer" unique_id=919824766]
 z_index = -3
 script = ExtResource("4_4nqmc")
@@ -296,4 +325,5 @@ autostart = true
 [connection signal="pressed" from="CanvasLayer/Control/PanelContainer/MarginContainer/GridContainer/Level4" to="CanvasLayer/Control/PanelContainer/MarginContainer/GridContainer" method="_on_level_4_pressed"]
 [connection signal="pressed" from="CanvasLayer/Control/PanelContainer/MarginContainer/GridContainer/Level5" to="CanvasLayer/Control/PanelContainer/MarginContainer/GridContainer" method="_on_level_5_pressed"]
 [connection signal="pressed" from="CanvasLayer/Control/PanelContainer/MarginContainer/GridContainer/Level6" to="CanvasLayer/Control/PanelContainer/MarginContainer/GridContainer" method="_on_boss_level_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/BackButton" to="CanvasLayer/Control/PanelContainer/MarginContainer/GridContainer" method="_on_back_button_pressed"]
 [connection signal="timeout" from="CanvasLayer/Spritefall/Timer" to="CanvasLayer/Spritefall" method="_on_timer_timeout"]
