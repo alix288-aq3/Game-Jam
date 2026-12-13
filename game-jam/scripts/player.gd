@@ -86,6 +86,7 @@ func _ready() -> void:
 	raycast.add_exception(self)
 	raycast.target_position = Vector3(0, 0, -GRAPPLE_REACH)
 	grapple_line_raycast.add_exception(self)
+	weapon_changed.emit("gun_on", true)
 	
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	get_window().grab_focus()
