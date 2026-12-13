@@ -11,6 +11,7 @@ var can_attack := true
 @onready var ui: Control = base_level.get_node("UI")
 @onready var attack_timer: = $AttackTimer
 @onready var sprite: = $Sprite3D
+@onready var hit_sound: AudioStreamPlayer = $HitSound
 
 const HEAL_PICKUP = preload("uid://b75vrxytgwpyd")
 
@@ -25,6 +26,8 @@ func update_enemy_health(amount: float) -> void:
 	enemy_health -= amount
 	sprite.offset.y = 20
 	sprite.modulate = Color.BLACK
+	hit_sound.stop()
+	hit_sound.play()
 	await get_tree().create_timer(0.1).timeout
 	sprite.modulate = Color.WHITE
 	sprite.offset.y = 0

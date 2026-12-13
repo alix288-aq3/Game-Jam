@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://uc7b5v231ghm" path="res://assets/enemy/eye_enemy.webp" id="1_4o5ow"]
 [ext_resource type="Script" uid="uid://byxkko1ms7euj" path="res://scripts/enemies/eye_enemy.gd" id="1_urq1n"]
+[ext_resource type="AudioStream" uid="uid://n0y33i3iuipo" path="res://audio/sfx/hit_enemy.mp3" id="3_d5kdv"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_urq1n"]
 radius = 2.7759356
@@ -19,3 +20,7 @@ shape = SubResource("SphereShape3D_urq1n")
 
 [node name="AttackTimer" type="Timer" parent="." unique_id=1447630071]
 one_shot = true
+
+[node name="HitSound" type="AudioStreamPlayer" parent="." unique_id=107133456]
+stream = ExtResource("3_d5kdv")
+volume_db = -20.0

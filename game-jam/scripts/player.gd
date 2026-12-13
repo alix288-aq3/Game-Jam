@@ -12,6 +12,8 @@ signal weapon_changed
 @onready var weapon_change_timer: Timer = $WeaponChangeTimer
 @onready var ui = get_tree().current_scene.get_node("BaseLevelNode/UI")
 @onready var weapon_sound: AudioStreamPlayer = $WeaponSound
+@onready var hit_sound: AudioStreamPlayer = $HitSound
+
 
 const NORMAL_SPEED: float = 8.0
 const ACCELERATION = 100
@@ -289,6 +291,9 @@ func attack() -> void:
 				can_attack = false
 				attack_timer.start(attack_cooldown)
 				player_attack.emit("tnt")
+				weapon_sound.stop()
+				weapon_sound.stream = load("res://audio/sfx/tnt.mp3")
+				weapon_sound.play()
 			weapons.LASER:
 				attack_raycast.target_position = Vector3(0,0,-100)
 				await get_tree().physics_frame
@@ -329,6 +334,8 @@ func select_weapon(new_weapon) -> void:
 	weapon_changed.emit(anim, false)
 
 func update_player_health(amount: float) -> void:
+	hit_sound.stop()
+	hit_sound.play()
 	ui.damage_effect.stop()
 	ui.damage_effect.play("default")
 	current_health -= amount

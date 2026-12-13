@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://ce40wwa7jkku2" path="res://assets/enemy/pig.png" id="1_j8d6s"]
 [ext_resource type="Script" uid="uid://c1jyio8dfyaa0" path="res://scripts/enemies/pig_enemy.gd" id="1_vgpv2"]
+[ext_resource type="AudioStream" uid="uid://n0y33i3iuipo" path="res://audio/sfx/hit_enemy.mp3" id="3_n7cjv"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_vgpv2"]
 radius = 2.3131843
@@ -19,3 +20,7 @@ texture = ExtResource("1_j8d6s")
 shape = SubResource("SphereShape3D_vgpv2")
 
 [node name="AttackTimer" type="Timer" parent="." unique_id=2076807533]
+
+[node name="HitSound" type="AudioStreamPlayer" parent="." unique_id=467445483]
+stream = ExtResource("3_n7cjv")
+volume_db = -20.0

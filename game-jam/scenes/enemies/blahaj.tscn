@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dhfnqasa16tpd" path="res://scripts/enemies/blahaj.gd" id="1_7vwap"]
 [ext_resource type="Texture2D" uid="uid://dwi3eodh0u786" path="res://assets/enemy/Blahaj.png" id="2_7vwap"]
+[ext_resource type="AudioStream" uid="uid://n0y33i3iuipo" path="res://audio/sfx/hit_enemy.mp3" id="3_dkanb"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_6iamk"]
 radius = 2.0
@@ -22,3 +23,7 @@ shape = SubResource("SphereShape3D_6iamk")
 [node name="AttackTimer" type="Timer" parent="." unique_id=1143408662]
 one_shot = true
 autostart = true
+
+[node name="HitSound" type="AudioStreamPlayer" parent="." unique_id=1219246199]
+stream = ExtResource("3_dkanb")
+volume_db = -20.0
