@@ -35,6 +35,7 @@ var dash_dir := Vector3.ZERO
 var hit := false
 
 func _ready() -> void:
+	Music.stop()
 	Music.play_music("boss")
 	await get_tree().create_timer(0.05).timeout
 	player = get_tree().current_scene.get_node("BaseLevelNode/Player")
