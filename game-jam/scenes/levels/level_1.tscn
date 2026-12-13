@@ -1884,7 +1884,8 @@ max_player_dist = 60.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 50.5, -12)
 pixel_size = 0.007
 billboard = 2
-text = "Find all 5 keys and don't die :P"
+text = "Find all 5 keys, get to the door
+and don't die :P"
 
 [node name="Label3D3" type="Label3D" parent="Tutorial" unique_id=833944801]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 50.5, -5)
