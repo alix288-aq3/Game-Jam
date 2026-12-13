@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cuefl5kf03cen" path="res://scripts/game_over.gd" id="1_xeevv"]
 [ext_resource type="Texture2D" uid="uid://duwt3tnun2f7c" path="res://assets/game_over_ui.png" id="2_wqhvx"]
+[ext_resource type="FontFile" uid="uid://bp34yym2t2cux" path="res://assets/upheavtt.ttf" id="3_racf3"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tbwuq"]
 texture = ExtResource("2_wqhvx")
@@ -60,6 +61,7 @@ theme_override_constants/separation = 20
 [node name="Title" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=2139087794]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_racf3")
 theme_override_font_sizes/font_size = 64
 text = "GAME OVER"
 horizontal_alignment = 1
@@ -73,6 +75,7 @@ theme_override_styles/separator = SubResource("StyleBoxEmpty_wqhvx")
 [node name="RestartButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1313357982]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_racf3")
 theme_override_font_sizes/font_size = 32
 text = "Retry"
 flat = true
@@ -80,6 +83,7 @@ flat = true
 [node name="QuitButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=459874330]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_racf3")
 theme_override_font_sizes/font_size = 32
 text = "Quit"
 flat = true

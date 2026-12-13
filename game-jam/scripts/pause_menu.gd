@@ -1,9 +1,15 @@
 extends Control
 
 var paused := false
+var hover_tween: Tween
 
 func _ready() -> void:
 	unpause()
+	await get_tree().process_frame
+	setup_button($PanelContainer/MarginContainer/VBoxContainer/ResumeButton)
+	setup_button($PanelContainer/MarginContainer/VBoxContainer/MenuButton)
+	setup_button($PanelContainer/MarginContainer/VBoxContainer/QuitButton)
+	
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("esc"):
@@ -21,6 +27,22 @@ func unpause():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	hide()
 	get_tree().paused = false
+
+func setup_button(button: Control) -> void:
+	button.pivot_offset = button.size / 2
+	button.mouse_entered.connect(
+		func(): animate_button(button, Vector2(1.15, 1.15))
+		)
+	button.mouse_exited.connect(
+		func(): animate_button(button, Vector2.ONE)
+	)
+	
+
+func animate_button(button: Control, target_scale: Vector2) -> void:
+	hover_tween = create_tween()
+	hover_tween.set_parallel(true)
+	hover_tween.tween_property(button, "scale", target_scale, 0.2)
+	
 
 func _on_resume_button_pressed() -> void:
 	unpause()
