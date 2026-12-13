@@ -56,26 +56,37 @@ func _process(delta: float) -> void:
 
 func change_weapon():
 	var anim
-	var reverse = false
 	match weapon:
 		weapons.HAND:
 			weapon = weapons.GUN
-			anim = "switch_gun"
+			anim = "hand_on"
 		weapons.GUN:
 			weapon = weapons.TNT
-			anim = "switch_tnt"
+			anim = "gun_on"
 		weapons.TNT:
 			weapon = weapons.LASER
-			anim = "switch_laser"
+			anim = "tnt_on"
 		weapons.LASER:
 			weapon = weapons.HAND
-			anim = "switch_hand"
-	weapon_changed.emit(anim, reverse)
+			anim = "laser_on"
+	weapon_changed.emit(anim, true)
+	await get_tree().create_timer(0.1).timeout
+	match weapon:
+		weapons.HAND:
+			anim = "hand_on"
+		weapons.GUN:
+			anim = "gun_on"
+		weapons.TNT:
+			anim = "tnt_on"
+		weapons.LASER:
+			anim = "laser_on"
+	weapon_changed.emit(anim, false)
 
 func _ready() -> void:
 	raycast.add_exception(self)
 	raycast.target_position = Vector3(0, 0, -GRAPPLE_REACH)
 	grapple_line_raycast.add_exception(self)
+	weapon_changed.emit("gun_on", true)
 	
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	get_window().grab_focus()
@@ -269,17 +280,28 @@ func attack() -> void:
 						collider.update_enemy_health(damage)
 
 func select_weapon(new_weapon) -> void:
-	weapon = new_weapon
 	var anim = ""
 	match weapon:
 		weapons.HAND:
-			anim = "switch_hand"
+			anim = "hand_on"
 		weapons.GUN:
-			anim = "switch_gun"
+			anim = "gun_on"
 		weapons.TNT:
-			anim = "switch_tnt"
+			anim = "tnt_on"
 		weapons.LASER:
-			anim = "switch_laser"
+			anim = "laser_on"
+	weapon_changed.emit(anim, true)
+	weapon = new_weapon
+	
+	match weapon:
+		weapons.HAND:
+			anim = "hand_on"
+		weapons.GUN:
+			anim = "gun_on"
+		weapons.TNT:
+			anim = "tnt_on"
+		weapons.LASER:
+			anim = "laser_on"
 	weapon_changed.emit(anim, false)
 
 func update_player_health(amount: float) -> void:

@@ -28,8 +28,8 @@ var enemy_node : Node3D
 var mode := modes.IDLE
 var next_mode : modes
 var attackable := false
-var health : float = 60
-var max_health : float = 60
+var health : float = 100
+var max_health : float = 100
 var can_attack := false
 var dash_dir := Vector3.ZERO
 var hit := false
@@ -92,10 +92,11 @@ func _physics_process(delta: float) -> void:
 			target_position = player.global_position - Vector3(player_xz_direction.x * target_distance, 0, player_xz_direction.y * target_distance) + Vector3(0,y_offset,0)
 			target_position += player_direction.rotated(Vector3(0,1,0), deg_to_rad(90))
 		modes.SUMMON:
-			var target_distance = 0
+			var target_distance = 10
 			var y_offset = 25
 			speed_mod = 0.5
 			target_position = player.global_position - Vector3(player_xz_direction.x * target_distance, 0, player_xz_direction.y * target_distance) + Vector3(0,y_offset,0)
+			target_position += player_direction.rotated(Vector3(0,1,0), deg_to_rad(90))
 		modes.BREAK:
 			$Sprite3D.texture = SOMETHINGCLOSED
 			speed_mod = 0.5

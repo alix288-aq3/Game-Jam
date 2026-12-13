@@ -21,7 +21,13 @@ extends Control
 @onready var speedrun_timer_label: Label = $SpeedrunTimer
 @onready var damage_effect: AnimatedSprite2D = $DamageLayer/Control/DamageEffect
 @onready var tutorial: Label = $Tutorial
+@onready var heartbeat_timer: Timer = $HeartbeatTimer
+@onready var heartbeat_timer_2: Timer = $HeartbeatTimer2
+@onready var audio_stream_player: AudioStreamPlayer = $AudioStreamPlayer
+@onready var camera : Camera3D = player.get_node("Camera3D")
+const SINGLE_HEATBEAT = preload("uid://bm4ar6auouoad")
 
+var heartbeat_speed := 1.0
 var noise_current := noise
 var tutorials = {
 	"fist": "Press [SHIFT] with the fist to DASH",
@@ -110,8 +116,10 @@ func _process(delta: float) -> void:
 	shader_overlay.material.set("shader_parameter/noise_overlay", noise_current)
 	
 	# Chaos
-	panic -= 0.05 * delta
+	panic -= 0.1 * delta
 	panic = clamp(panic, 0, 11)
+	
+	heartbeat_speed = clamp((10 - panic)/10 + 0.2,0.4, 1.5)
 	
 	panic_bar.value = panic
 	var contrast = panic/10 + 1.5
@@ -139,3 +147,20 @@ func _process(delta: float) -> void:
 
 func _on_tracer_timer_timeout() -> void:
 	tracer.hide()
+
+
+func _on_heartbeat_timer_timeout() -> void:
+	heartbeat_timer.wait_time = heartbeat_speed
+	heartbeat_timer_2.start(heartbeat_speed/3)
+	beat()
+
+func _on_heartbeat_timer_2_timeout() -> void:
+	beat()
+
+func beat():
+	audio_stream_player.volume_linear = clamp(panic - 5, 0, 5)/5 * Music.sfx_volume
+	audio_stream_player.play()
+	if panic > 5:
+		camera.fov = 75 - panic/5
+		var tween = create_tween()
+		tween.tween_property(camera, "fov", 75, 0.1)
