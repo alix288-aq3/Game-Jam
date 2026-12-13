@@ -90,19 +90,6 @@ theme_override_font_sizes/font_size = 63
 text = "Play"
 flat = true
 
-[node name="Endless" type="Button" parent="CanvasLayer/Control/Buttons" unique_id=1994202185]
-layout_mode = 2
-mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(0.9607843, 0.8509804, 0.60784316, 1)
-theme_override_colors/font_pressed_color = Color(0.8392157, 0.60784316, 0.3137255, 1)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(0.22639203, 0.11793623, 0, 1)
-theme_override_constants/outline_size = 7
-theme_override_fonts/font = ExtResource("4_8ln24")
-theme_override_font_sizes/font_size = 63
-text = "Endless (maybe in the future??)"
-flat = true
-
 [node name="Quit" type="Button" parent="CanvasLayer/Control/Buttons" unique_id=319080889]
 layout_mode = 2
 mouse_default_cursor_shape = 2
