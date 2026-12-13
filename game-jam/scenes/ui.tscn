@@ -13,7 +13,9 @@
 [ext_resource type="Texture2D" uid="uid://bk8hyx5lsfr2b" path="res://assets/dial.png" id="5_p7vwb"]
 [ext_resource type="Texture2D" uid="uid://cmeygrs4pkevq" path="res://assets/overlay.png" id="6_ktti3"]
 [ext_resource type="Texture2D" uid="uid://b7eqvdn0achxd" path="res://assets/enemy/tnt.png" id="6_qsv74"]
+[ext_resource type="Script" uid="uid://bmxatej4yj5ub" path="res://scenes/tracer.gd" id="6_rlppe"]
 [ext_resource type="Texture2D" uid="uid://eoo1ovdudpgl" path="res://assets/attack/water_gun.png" id="6_vdcm2"]
+[ext_resource type="Script" uid="uid://cm3owkhkrwmd6" path="res://scenes/laser.gd" id="7_ycmcx"]
 [ext_resource type="Texture2D" uid="uid://biho6i005img8" path="res://assets/heart.png" id="10_7dvkv"]
 [ext_resource type="Texture2D" uid="uid://cr3puaxeajw45" path="res://assets/clock.webp" id="12_6rmj2"]
 [ext_resource type="Texture2D" uid="uid://bh23jwmstdvx3" path="res://assets/clock_fill.png" id="13_vsj0x"]
@@ -1091,6 +1093,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+metadata/_edit_lock_ = true
 
 [node name="DamageEffect" type="AnimatedSprite2D" parent="DamageLayer/Control" unique_id=1001898418]
 sprite_frames = SubResource("SpriteFrames_dnkej")
@@ -1135,6 +1138,7 @@ default_color = Color(0.40832943, 0.4083295, 0.40832937, 1)
 visible = false
 points = PackedVector2Array(280, 500, 580, 320)
 default_color = Color(0, 1, 1, 1)
+script = ExtResource("6_rlppe")
 
 [node name="Timer" type="Timer" parent="Tracer" unique_id=2101127588]
 wait_time = 0.05
@@ -1142,11 +1146,9 @@ one_shot = true
 
 [node name="Laser" type="Line2D" parent="." unique_id=1774201350]
 visible = false
-position = Vector2(235.80083, 472.5645)
-scale = Vector2(0.59016806, 0.4683773)
-points = PackedVector2Array(-11.690155, 1.6049805, 580, -320)
-width = 20.0
+points = PackedVector2Array(236, 468, 578, 325)
 default_color = Color(0.73215014, 0, 0.049196526, 1)
+script = ExtResource("7_ycmcx")
 
 [node name="ViewmodelWeapon" type="TextureRect" parent="." unique_id=673983543]
 custom_maximum_size = Vector2(256, 256)
