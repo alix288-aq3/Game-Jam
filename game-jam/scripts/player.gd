@@ -56,21 +56,31 @@ func _process(delta: float) -> void:
 
 func change_weapon():
 	var anim
-	var reverse = false
 	match weapon:
 		weapons.HAND:
 			weapon = weapons.GUN
-			anim = "switch_gun"
+			anim = "hand_on"
 		weapons.GUN:
 			weapon = weapons.TNT
-			anim = "switch_tnt"
+			anim = "gun_on"
 		weapons.TNT:
 			weapon = weapons.LASER
-			anim = "switch_laser"
+			anim = "tnt_on"
 		weapons.LASER:
 			weapon = weapons.HAND
-			anim = "switch_hand"
-	weapon_changed.emit(anim, reverse)
+			anim = "laser_on"
+	weapon_changed.emit(anim, true)
+	await get_tree().create_timer(0.1).timeout
+	match weapon:
+		weapons.HAND:
+			anim = "hand_on"
+		weapons.GUN:
+			anim = "gun_on"
+		weapons.TNT:
+			anim = "tnt_on"
+		weapons.LASER:
+			anim = "laser_on"
+	weapon_changed.emit(anim, false)
 
 func _ready() -> void:
 	raycast.add_exception(self)
