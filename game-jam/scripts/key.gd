@@ -5,6 +5,8 @@ class_name Key
 
 
 func _on_body_entered(body: Node3D) -> void:
+	if !visible:
+		return
 	if body is Player:
 		key_sound.play()
 		visible = false
