@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://75abykh8dsbh" path="res://scripts/ui.gd" id="1_yev5y"]
 [ext_resource type="Texture2D" uid="uid://dr6req8jq13ee" path="res://assets/damage_vignette_sheet_2048.png" id="2_f7tlh"]
 [ext_resource type="Texture2D" uid="uid://ki5yh1i3du30" path="res://assets/rubiks.png" id="3_cgfq5"]
+[ext_resource type="Script" uid="uid://c8qddo35pa2jc" path="res://scenes/damage_effect.gd" id="3_jkdwc"]
 [ext_resource type="Texture2D" uid="uid://hp12cwalnpol" path="res://assets/grap.png" id="3_p7vwb"]
 [ext_resource type="Texture2D" uid="uid://iapbppktoo7f" path="res://assets/knob.png" id="4_8dubc"]
 [ext_resource type="Texture2D" uid="uid://c51e1dj62q6xm" path="res://assets/attack/hand_punch.png" id="4_ktti3"]
@@ -1092,11 +1093,11 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="DamageEffect" type="AnimatedSprite2D" parent="DamageLayer/Control" unique_id=1001898418]
-position = Vector2(577, 323.5)
-scale = Vector2(4.5078125, 2.5351563)
 sprite_frames = SubResource("SpriteFrames_dnkej")
 frame = 62
 frame_progress = 1.0
+centered = false
+script = ExtResource("3_jkdwc")
 
 [node name="ShaderOverlay" type="ColorRect" parent="." unique_id=390185327]
 z_index = 10
