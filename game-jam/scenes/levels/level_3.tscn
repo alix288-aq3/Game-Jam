@@ -541,8 +541,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.832302, 32.101593, 33.0757
 enemy_scene = ExtResource("7_n6eey")
 spawn_interval = 4.0
 max_spawns = 5
-min_player_dist = 40.0
-max_player_dist = 60.0
+min_player_dist = 0.0
 
 [node name="Keys" type="Node3D" parent="." unique_id=1638848874]
 

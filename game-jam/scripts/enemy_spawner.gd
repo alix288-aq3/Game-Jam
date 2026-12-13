@@ -32,7 +32,7 @@ func set_collision_disable(node, collision_disable):
 
 func spawn_enemy():
 	if enemy_scene == load("res://scenes/enemies/birdeye.tscn"):
-		if ui.panic != 11:
+		if ui.panic <= 10:
 			return
 		if enemy_parent_node.find_child("Birdeye"):
 			return

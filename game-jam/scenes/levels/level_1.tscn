@@ -1875,8 +1875,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.068024, 32.101593, 60.1138
 enemy_scene = ExtResource("13_dnkej")
 spawn_interval = 4.0
 max_spawns = 5
-min_player_dist = 40.0
-max_player_dist = 60.0
+min_player_dist = 0.0
 
 [node name="Tutorial" type="Node3D" parent="." unique_id=107524421]
 
@@ -1892,8 +1891,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 50.5, -5)
 pixel_size = 0.007
 billboard = 2
 text = "Keys are scattered around the level
-Be careful not to panic when you kill enemies
-Or don't"
+Be careful not to panic when you kill enem#+$*------
+----LOOK AT IT"
 
 [node name="Label3D2" type="Label3D" parent="Tutorial" unique_id=706048442]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34191716, 50.5, -13.99)
