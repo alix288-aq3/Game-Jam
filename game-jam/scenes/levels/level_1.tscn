@@ -1928,7 +1928,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -57.911804, 78.98169, -47.225
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -63.9851, 43.65908, 47.81415)
 
 [node name="NextLevel" parent="." unique_id=1139525686 instance=ExtResource("11_iav0o")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.028158665, 55.99762, -9.114037)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.0025496, 51.226864, -4.5433407)
 next_level = ExtResource("13_mm8aj")
 keys_need = 5
 next_level_unlock = 2
