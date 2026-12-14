@@ -168,17 +168,14 @@ func grapple() -> void:
 			grapple_speed = 0.0
 
 func rotate_camera(movement: Vector2) -> void:
-	if !Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		return
-	
 	camera_rotation += movement
 	camera_rotation.y = clamp(camera_rotation.y, -1.5, 1.5)
+	rotation.y = -camera_rotation.x
+	camera.rotation.x = -camera_rotation.y
 	
-	transform.basis = Basis()
-	camera.transform.basis = Basis()
-	
-	rotate_object_local(Vector3(0,1,0), -camera_rotation.x)
-	camera.rotate_object_local(Vector3(1,0,0), -camera_rotation.y)
+
 
 func _physics_process(delta: float) -> void:
 	if using_laser:

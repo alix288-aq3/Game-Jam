@@ -12,13 +12,14 @@ func _ready() -> void:
 	setup_button($Quit)
 
 func setup_button(button: Control) -> void:
-	button.pivot_offset = button.size / 2
-	button.mouse_entered.connect(
-		func(): animate_button(button, Vector2(1.15, 1.15))
-		)
-	button.mouse_exited.connect(
-		func(): animate_button(button, Vector2.ONE)
-	)
+	if button:
+		button.pivot_offset = button.size / 2
+		button.mouse_entered.connect(
+			func(): animate_button(button, Vector2(1.15, 1.15))
+			)
+		button.mouse_exited.connect(
+			func(): animate_button(button, Vector2.ONE)
+			)
 	
 
 func animate_button(button: Control, target_scale: Vector2) -> void:
