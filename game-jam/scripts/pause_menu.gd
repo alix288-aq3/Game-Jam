@@ -4,6 +4,7 @@ var paused := false
 var hover_tween: Tween
 
 @onready var button_sound: AudioStreamPlayer = $ButtonSound
+@onready var player = get_tree().current_scene.get_node("BaseLevelNode/Player")
 
 func _ready() -> void:
 	unpause()
@@ -63,3 +64,8 @@ func _on_music_value_changed(value: float) -> void:
 func _on_sfx_slider_value_changed(value: float) -> void:
 	Music.sfx_volume = value
 	Music.update_volume()
+
+
+func _on_h_slider_value_changed(value: float) -> void:
+	player.camera_sensitivity = value
+	
